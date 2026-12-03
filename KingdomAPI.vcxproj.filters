@@ -1,0 +1,413 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="kingdom2">
+      <UniqueIdentifier>{8b209adc-5696-439d-acd9-307cc5c901d4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="kingdom2\common">
+      <UniqueIdentifier>{f911330a-af19-4fa2-b098-9de3d47a667d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="kingdom2\harata">
+      <UniqueIdentifier>{cf5a98a0-aa70-478d-868f-eabe86a2b561}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="kingdom2\ishi">
+      <UniqueIdentifier>{c24a9128-5c07-43b0-aef7-c7c1d0cb0ec8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="kingdom2\naka">
+      <UniqueIdentifier>{f87b31d1-b1d3-412e-8f07-21fbefc58bab}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="kingdom2\ohori">
+      <UniqueIdentifier>{a10201b7-9cc2-4472-98ee-d7dd73bab7b5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="kingdom2\ovl_shop">
+      <UniqueIdentifier>{9a05dc15-e5f8-433d-9da7-717d1d8d0440}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="kingdom2\ovl_title">
+      <UniqueIdentifier>{bd54544b-9e2a-4ac8-b8ff-3c9084dedd2a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="kingdom2\common\win">
+      <UniqueIdentifier>{65ea2419-48c8-408d-93d6-93f13e0f955f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="kingdom2\harata\libdk">
+      <UniqueIdentifier>{09f89982-fb6e-465e-bf60-7ad3b290404c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="kingdom2\naka\libkn">
+      <UniqueIdentifier>{5fe228b7-c90e-420d-a543-3464bdb429eb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="kingdom2\pc">
+      <UniqueIdentifier>{7ca706b0-b0a0-4b8e-b5cf-07c90465434c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="kingdom2\rikeda">
+      <UniqueIdentifier>{0afc3f7d-1f5d-484f-9825-cf01ea2f3cc7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="kingdom2\sasa">
+      <UniqueIdentifier>{bb236de1-28f5-4868-96ee-f5d853605046}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="kingdom2\tozawa">
+      <UniqueIdentifier>{5a443760-4d80-4f1e-bcce-abba96c92b3c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="kingdom2\worldmap">
+      <UniqueIdentifier>{d45dc003-2211-41e6-82ea-4cd8e6caac78}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="kingdom2\yasui">
+      <UniqueIdentifier>{a9807e9e-896d-4332-882b-f496d8c9f884}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="kingdom2\yasui\libys">
+      <UniqueIdentifier>{0e71db13-fb05-40ef-96ca-0ac25e884d12}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="axa">
+      <UniqueIdentifier>{f0f40b26-0caf-4698-bb42-14554740ea85}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="axa\common">
+      <UniqueIdentifier>{dee03cf0-e5cb-4a03-833d-59fa338af1f5}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\kingdom2\common\app.h">
+      <Filter>kingdom2\common</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\common\area.h">
+      <Filter>kingdom2\common</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\common\field.h">
+      <Filter>kingdom2\common</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\common\menu.h">
+      <Filter>kingdom2\common</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\common\region.h">
+      <Filter>kingdom2\common</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\common\saveram.h">
+      <Filter>kingdom2\common</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\common\title.h">
+      <Filter>kingdom2\common</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\common\world.h">
+      <Filter>kingdom2\common</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\common\win\taskwin.h">
+      <Filter>kingdom2\common\win</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\commanddraw.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\counter_info.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\exp.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\face.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\field2dd.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\gauge.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\info_base.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\information.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\jumpeffect.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\lockon.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\mask.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\message_info.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\missiongauge_info.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\obj2d.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\scis.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\softreset.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\sprite.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\targetcamera.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\timer_info.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\treasure_info.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\vsync.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\ishi\image.h">
+      <Filter>kingdom2\ishi</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\ishi\layout.h">
+      <Filter>kingdom2\ishi</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\ishi\sequence.h">
+      <Filter>kingdom2\ishi</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\naka\libkn\friend.h">
+      <Filter>kingdom2\naka\libkn</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\naka\libkn\friend_saveram.h">
+      <Filter>kingdom2\naka\libkn</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\naka\libkn\fvector.h">
+      <Filter>kingdom2\naka\libkn</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\ovl_title\title.h">
+      <Filter>kingdom2\ovl_title</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\ovl_shop\shop.h">
+      <Filter>kingdom2\ovl_shop</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\ovl_title\new_game.h">
+      <Filter>kingdom2\ovl_title</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\ohori\sound.h">
+      <Filter>kingdom2\ohori</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\pc\converter.h">
+      <Filter>kingdom2\pc</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\pc\egs.h">
+      <Filter>kingdom2\pc</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\pc\steam.h">
+      <Filter>kingdom2\pc</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\rikeda\pax.h">
+      <Filter>kingdom2\rikeda</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\rikeda\shake.h">
+      <Filter>kingdom2\rikeda</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\sasa\event.h">
+      <Filter>kingdom2\sasa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\tozawa\cmenu_comm.h">
+      <Filter>kingdom2\tozawa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\tozawa\cmenu_config.h">
+      <Filter>kingdom2\tozawa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\tozawa\cmenu_custom.h">
+      <Filter>kingdom2\tozawa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\tozawa\cmenu_data.h">
+      <Filter>kingdom2\tozawa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\tozawa\cmenu_equip.h">
+      <Filter>kingdom2\tozawa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\tozawa\cmenu_help.h">
+      <Filter>kingdom2\tozawa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\tozawa\cmenu_top.h">
+      <Filter>kingdom2\tozawa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\tozawa\cmenu_tutorial.h">
+      <Filter>kingdom2\tozawa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\tozawa\item_info.h">
+      <Filter>kingdom2\tozawa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\tozawa\layfile.h">
+      <Filter>kingdom2\tozawa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\tozawa\layout.h">
+      <Filter>kingdom2\tozawa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\tozawa\light_cur.h">
+      <Filter>kingdom2\tozawa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\tozawa\menu_base.h">
+      <Filter>kingdom2\tozawa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\tozawa\menu_cur.h">
+      <Filter>kingdom2\tozawa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\tozawa\menu_item.h">
+      <Filter>kingdom2\tozawa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\tozawa\menu_sound.h">
+      <Filter>kingdom2\tozawa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\tozawa\menu_util.h">
+      <Filter>kingdom2\tozawa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\tozawa\party_info.h">
+      <Filter>kingdom2\tozawa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\tozawa\scroll_bar.h">
+      <Filter>kingdom2\tozawa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\tozawa\sel_hist.h">
+      <Filter>kingdom2\tozawa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\tozawa\select.h">
+      <Filter>kingdom2\tozawa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\worldmap\lockoncamera.h">
+      <Filter>kingdom2\worldmap</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\antiform.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\areainfo.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\beadsvm.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\binarc.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\cachebuff.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\collisiondata.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\commandelem.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\commandmenu.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\enemy.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\enemybase.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\event.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\fade.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\file.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\form_level.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\friend.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\hardpad.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\item.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\itemparam.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\itempic.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\itemtable.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\limit.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\limittable.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\magic.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\member.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\message.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\messagedraw.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\mission.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\mission2d.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\obj.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\objentry.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\party.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\player.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\playerparam.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\pref.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\progress.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\sacrifice.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\saveram.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\sheet.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\sora.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\status.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\target.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\voice.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\weapon.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\axa\common\axaresourceman.h">
+      <Filter>axa\common</Filter>
+    </ClInclude>
+    <ClInclude Include="include\module_mgr.h" />
+    <ClInclude Include="include\kingdom2\tozawa\camp_menu.h">
+      <Filter>kingdom2\tozawa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\lockon.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,161 @@
+#include "module_mgr.h"
+
+#include "kingdom2/common/app.h"
+#include "kingdom2/common/win/taskwin.h"
+#include "kingdom2/ovl_title/new_game.h"
+#include "kingdom2/yasui/libys/message.h"
+
+using namespace std;
+
+bool IS_INIT;
+bool IS_STEAM;
+
+int KAPI_GAME = 0x02;
+int KAPI_VERSION = 0x02;
+
+string MOD_PATH;
+
+struct BINARY_INFO
+{
+    bool IsValid;
+    int Priority;
+    HMODULE Module;
+    void(*Execute)();
+    bool(*Initialize)(const char*);
+};
+
+vector<string> PROCESS_EXCLUSIVE;
+multimap<int, BINARY_INFO, greater<int>> PROCESS_BINARY;
+
+static void task_exec(char* task)
+{
+    while (true)
+    {
+        for (auto _fetchInfo : PROCESS_BINARY)
+            _fetchInfo.second.Execute();
+
+        TASK::sleep(task, 0x00);
+    }
+}
+
+extern "C"
+{
+    __declspec(dllexport) void OnInit(wchar_t* mod_path)
+    {
+        auto _fetchWStrPath = wstring(mod_path);
+        MOD_PATH = string(_fetchWStrPath.begin(), _fetchWStrPath.end());
+
+        IS_STEAM = GetModuleHandle(L"steam_api64.dll");
+
+        auto _saveCheckFunction = IS_STEAM ? FindSymbol<char*>("\x40\x55\x56\x57\x48\x81\xEC\xA0\x00\x00\x00\x48\xC7\x44\x24\x38\xFE\xFF\xFF\xFF\x48\x89\x9C\x24\xD0\x00\x00\x00\x48\x8B\x05\x00\x00\x00\x00\x48\x33\xC4\x48\x89\x84\x24\x90\x00\x00\x00\x8B\xF1\x89\x0D\x00\x00\x00\x00\x89\x15\x00\x00\x00\x00\x33\xED\x8D\x5D\x01\x48\x39\x2D\x00\x00\x00\x00\x0F\x85\x00\x00\x00\x00\xB9\x78\x01\x00\x00\xE8\x00\x00\x00\x00\x48\x89\x44\x24\x30\x48\x85\xC0\x74\x1D", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx????xxxxxxxxxxxxxxx????xx????xxxxxxxx????xx????xxxxxx????xxxxxxxxxx")
+                                           : FindSymbol<char*>("\x40\x57\x48\x83\xEC\x50\x48\xC7\x44\x24\x30\xFE\xFF\xFF\xFF\x48\x89\x5C\x24\x70\x48\x89\x74\x24\x78\x48\x8B\x05\x00\x00\x00\x00\x48\x33\xC4\x48\x89\x44\x24\x48\x8B\xF9\x89\x0D\x00\x00\x00\x00\x89\x15\x00\x00\x00\x00\x33\xF6\x48\x39\x35\x00\x00\x00\x00\x0F\x85\x3D\x01\x00\x00\xB9\x78\x01\x00\x00\xE8\x00\x00\x00\x00\x48\x89\x44\x24\x38\x48\x85\xC0\x74\x1D\x45\x33\xC9\x44\x8B\x05", "xxxxxxxxxxxxxxxxxxxxxxxxxxxx????xxxxxxxxxxxx????xx????xxxxx????xxxxxxxxxxxx????xxxxxxxxxxxxxxxx");
+
+        memset(_saveCheckFunction + (IS_STEAM ? 0x189 : 0x138), 0x90, 0x05);
+        memset(_saveCheckFunction + (IS_STEAM ? 0x196 : 0x145), 0x90, 0x02);
+
+        memcpy(_saveCheckFunction + (IS_STEAM ? 0x1A1 : 0x150), "\xEB", 0x01);
+    }
+
+    __declspec(dllexport) void OnFrame()
+    {
+        if (!IS_INIT)
+        {
+            auto _fetchFake = YS::MESSAGE::GetData(0x8ADC);
+
+            if (!_fetchFake)
+                return;
+
+            auto _fetchFiles = filesystem::directory_iterator(MOD_PATH + "\\dll\\kingdomapi\\");
+
+            for (auto _fetchFile : _fetchFiles)
+            {
+                if (_fetchFile.is_regular_file())
+                {
+                    auto _fetchPath = _fetchFile.path().string();
+                    auto _fetchFileName = _fetchFile.path().filename().string();
+
+                    if (_fetchFileName.rfind("dll") == -1)
+                        continue;
+
+                    auto _moduleHandle = LoadLibraryA(_fetchPath.c_str());
+
+                    if (_moduleHandle)
+                    {
+                        auto _fetchGameAPI = reinterpret_cast<int*>(GetProcAddress(_moduleHandle, "KAPI_TargetGame"));
+                        auto _fetchVersionAPI = reinterpret_cast<int*>(GetProcAddress(_moduleHandle, "KAPI_MinimumVersion"));
+
+                        if ((!_fetchGameAPI && !_fetchVersionAPI) || *_fetchGameAPI != KAPI_GAME || *_fetchVersionAPI != KAPI_VERSION)
+                        {
+                            FreeLibrary(_moduleHandle);
+                            continue;
+                        }
+
+                        auto _fetchPriorityAPI = reinterpret_cast<int*>(GetProcAddress(_moduleHandle, "KAPI_Priority"));
+
+                        auto _fetchExecute = reinterpret_cast<void(*)()>(GetProcAddress(_moduleHandle, "KAPI_Execute"));
+                        auto _fetchInitialize = reinterpret_cast<bool(*)(const char*)>(GetProcAddress(_moduleHandle, "KAPI_Initialize"));
+
+                        auto _fetchBinary = BINARY_INFO
+                        {
+                            true,
+                            _fetchPriorityAPI ? *_fetchPriorityAPI : 0x01,
+                            _moduleHandle,
+                            _fetchExecute,
+                            _fetchInitialize
+                        };
+
+                        PROCESS_BINARY.insert(PROCESS_BINARY.end(), { _fetchBinary.Priority, _fetchBinary });
+                    }
+                }
+            }
+
+            for (auto _fetchInfo : PROCESS_BINARY)
+            {
+                auto _fetchBinary = _fetchInfo.second;
+                auto _tryInit = _fetchBinary.Initialize(MOD_PATH.c_str());
+
+                if (!_tryInit)
+                {
+                    FreeLibrary(_fetchBinary.Module);
+                    _fetchBinary.IsValid = false;
+                }
+
+                else
+                {
+                    auto _fetchIntroAPI = GetProcAddress(_fetchBinary.Module, "KAPI_SubmitIntro");
+
+                    if (_fetchIntroAPI)
+                    {
+                        auto _fetchIntroPtr = reinterpret_cast<char* (*)()>(_fetchIntroAPI)();
+                        auto _fetchCount = *_fetchIntroPtr;
+
+                        for (auto _currEntry = 0x00, _childOffset = 0x00; _currEntry < _fetchCount; _currEntry++)
+                        {
+                            auto _fetchEntry = reinterpret_cast<Title::NewGame::Entry*>(_fetchIntroPtr + 0x04 + sizeof(Title::NewGame::Entry) * _currEntry + sizeof(Title::NewGame::Entry) * _childOffset);
+                            auto _fetchChild = _fetchEntry->Child;
+
+                            Title::NewGame::Children.push_back(*_fetchEntry);
+
+                            while (_fetchChild)
+                            {
+                                auto _fetchIndex = Title::NewGame::Children.size() - 0x01;
+
+                                Title::NewGame::Children.push_back(*_fetchChild);
+                                Title::NewGame::Children[_fetchIndex].Child = &Title::NewGame::Children[_fetchIndex + 0x01];
+
+                                _fetchEntry = _fetchChild;
+                                _fetchChild = _fetchEntry->Child;
+
+                                _childOffset++;
+                            }
+                        }
+                    }
+                }
+            }
+
+            TASK_MANAGER::create_thread(*Axa::MyApp::SystemTask, 0x00, 5000, task_exec);
+
+            IS_INIT = true;
+        }
+    }
+}

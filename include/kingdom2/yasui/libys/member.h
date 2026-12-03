@@ -1,0 +1,22 @@
+#pragma once
+
+#include <module_mgr.h>
+
+extern "C"
+{
+	namespace YS
+	{
+		class __declspec(dllexport) MEMBER
+		{
+			public:
+			class __declspec(dllexport) TABLE
+			{
+				public:
+				static inline auto Current = FetchRelativePointer<char*>("\x48\x89\x5C\x24\x10\x48\x89\x74\x24\x18\x57\x41\x56\x41\x57\x48\x83\xEC\x20\x0F\xB6\x35\x00\x00\x00\x00\x48\x8D\x3D\x00\x00\x00\x00\x45\x33\xF6\xB9\x12\x00\x00\x00\x41\x0F\xB7\xC6\x41\x8B\xDE\x66\xF3\xAB", "xxxxxxxxxxxxxxxxxxxxxx????xxx????xxxxxxxxxxxxxxxxxx", 0x1D);
+			};
+
+			static inline auto PartToEntryID = FetchFunctionFromCall<int(*)(int part)>("\x44\x89\x4C\x24\x20\x48\x89\x4C\x24\x08\x53\x56\x57\x41\x54\x41\x55\x41\x57\x48\x83\xEC\x38", "xxxxxxxxxxxxxxxxxxxxxxx", 0x108);
+			static inline auto Get = FindSymbol<char*(*)(int world)>("\x85\xC9\x79\x07\x0F\xB6\x0D\x00\x00\x00\x00\x48\x63\xC1", "xxxxxxx????xxx");
+		};
+	}
+}

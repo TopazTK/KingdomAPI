@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{3d5d8395-adea-4b4b-be4a-b4dcdb35428c}</ProjectGuid>
+    <RootNamespace>KingdomAPI</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;KINGDOMAPI_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>$(ProjectDir)\include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+    </Link>
+    <Manifest>
+      <EnableSegmentHeap>true</EnableSegmentHeap>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;KINGDOMAPI_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>$(ProjectDir)\include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+    </Link>
+    <Manifest>
+      <EnableSegmentHeap>true</EnableSegmentHeap>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;KINGDOMAPI_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>$(ProjectDir)\include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+    </Link>
+    <Manifest>
+      <EnableSegmentHeap>true</EnableSegmentHeap>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;KINGDOMAPI_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>$(ProjectDir)\include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+    </Link>
+    <Manifest>
+      <EnableSegmentHeap>true</EnableSegmentHeap>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\axa\common\axaresourceman.h" />
+    <ClInclude Include="include\kingdom2\common\app.h" />
+    <ClInclude Include="include\kingdom2\common\area.h" />
+    <ClInclude Include="include\kingdom2\common\field.h" />
+    <ClInclude Include="include\kingdom2\common\menu.h" />
+    <ClInclude Include="include\kingdom2\common\region.h" />
+    <ClInclude Include="include\kingdom2\common\saveram.h" />
+    <ClInclude Include="include\kingdom2\common\title.h" />
+    <ClInclude Include="include\kingdom2\common\win\taskwin.h" />
+    <ClInclude Include="include\kingdom2\common\world.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\commanddraw.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\counter_info.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\exp.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\face.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\field2dd.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\gauge.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\information.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\info_base.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\jumpeffect.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\lockon.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\mask.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\message_info.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\missiongauge_info.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\obj2d.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\scis.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\softreset.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\sprite.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\targetcamera.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\timer_info.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\treasure_info.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\vsync.h" />
+    <ClInclude Include="include\kingdom2\ishi\image.h" />
+    <ClInclude Include="include\kingdom2\ishi\layout.h" />
+    <ClInclude Include="include\kingdom2\ishi\sequence.h" />
+    <ClInclude Include="include\kingdom2\naka\libkn\friend.h" />
+    <ClInclude Include="include\kingdom2\naka\libkn\friend_saveram.h" />
+    <ClInclude Include="include\kingdom2\naka\libkn\fvector.h" />
+    <ClInclude Include="include\kingdom2\ohori\sound.h" />
+    <ClInclude Include="include\kingdom2\ovl_shop\shop.h" />
+    <ClInclude Include="include\kingdom2\ovl_title\new_game.h" />
+    <ClInclude Include="include\kingdom2\ovl_title\title.h" />
+    <ClInclude Include="include\kingdom2\pc\converter.h" />
+    <ClInclude Include="include\kingdom2\pc\egs.h" />
+    <ClInclude Include="include\kingdom2\pc\steam.h" />
+    <ClInclude Include="include\kingdom2\rikeda\pax.h" />
+    <ClInclude Include="include\kingdom2\rikeda\shake.h" />
+    <ClInclude Include="include\kingdom2\sasa\event.h" />
+    <ClInclude Include="include\kingdom2\tozawa\camp_menu.h" />
+    <ClInclude Include="include\kingdom2\tozawa\cmenu_comm.h" />
+    <ClInclude Include="include\kingdom2\tozawa\cmenu_config.h" />
+    <ClInclude Include="include\kingdom2\tozawa\cmenu_custom.h" />
+    <ClInclude Include="include\kingdom2\tozawa\cmenu_data.h" />
+    <ClInclude Include="include\kingdom2\tozawa\cmenu_equip.h" />
+    <ClInclude Include="include\kingdom2\tozawa\cmenu_help.h" />
+    <ClInclude Include="include\kingdom2\tozawa\cmenu_top.h" />
+    <ClInclude Include="include\kingdom2\tozawa\cmenu_tutorial.h" />
+    <ClInclude Include="include\kingdom2\tozawa\item_info.h" />
+    <ClInclude Include="include\kingdom2\tozawa\layfile.h" />
+    <ClInclude Include="include\kingdom2\tozawa\layout.h" />
+    <ClInclude Include="include\kingdom2\tozawa\light_cur.h" />
+    <ClInclude Include="include\kingdom2\tozawa\menu_base.h" />
+    <ClInclude Include="include\kingdom2\tozawa\menu_cur.h" />
+    <ClInclude Include="include\kingdom2\tozawa\menu_item.h" />
+    <ClInclude Include="include\kingdom2\tozawa\menu_sound.h" />
+    <ClInclude Include="include\kingdom2\tozawa\menu_util.h" />
+    <ClInclude Include="include\kingdom2\tozawa\party_info.h" />
+    <ClInclude Include="include\kingdom2\tozawa\scroll_bar.h" />
+    <ClInclude Include="include\kingdom2\tozawa\select.h" />
+    <ClInclude Include="include\kingdom2\tozawa\sel_hist.h" />
+    <ClInclude Include="include\kingdom2\worldmap\lockoncamera.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\antiform.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\areainfo.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\beadsvm.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\binarc.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\cachebuff.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\collisiondata.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\commandelem.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\commandmenu.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\enemy.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\enemybase.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\event.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\fade.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\file.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\form_level.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\friend.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\hardpad.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\item.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\itemparam.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\itempic.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\itemtable.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\limit.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\limittable.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\lockon.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\magic.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\member.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\message.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\messagedraw.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\mission.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\mission2d.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\obj.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\objentry.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\party.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\player.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\playerparam.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\pref.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\progress.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\sacrifice.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\saveram.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\sheet.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\sora.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\status.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\target.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\voice.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\weapon.h" />
+    <ClInclude Include="include\module_mgr.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
