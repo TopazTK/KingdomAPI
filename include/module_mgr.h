@@ -11,43 +11,31 @@
 #include <string_view> 
 
 #include <Windows.h>
+#include <Psapi.h>
 
 using namespace std;
 
 static char* moduleStart;
 static char* moduleEnd;
 
-static bool ReplaceFunction(const char* pattern, const char* mask, void* function)
-{
-    vector<uint8_t> _absoluteInstructionJMP =
-    {
-        0xFF, 0x25, 0x00, 0x00, 0x00, 0x00,
-        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-    };
-
-    DWORD64 _fetchImageBase;
-
-    auto _fetchFunction = FindSymbol<DWORD64>(pattern, mask);
-    auto* _fetchLookup = RtlLookupFunctionEntry(_fetchFunction, &_fetchImageBase, nullptr);
-
-    if (!_fetchLookup || _fetchImageBase + _fetchLookup->BeginAddress != _fetchFunction)
-        return false;
-
-    fill(_fetchFunction, _fetchImageBase + _fetchLookup->EndAddress, 0x90);
-
-    *reinterpret_cast<short*>(_fetchFunction) = 0x25FF;
-    *reinterpret_cast<int*>(_fetchFunction + 0x02) = 0x00;
-
-    *reinterpret_cast<void**>(_fetchFunction + 0x06) = function;
-}
-
 template <typename T>
 static T FindSymbol(const char* pattern, const char* mask)
 {
+    if (!moduleStart)
+    {
+        auto _fetchModule = GetModuleHandle(NULL);
+        moduleStart = reinterpret_cast<char*>(_fetchModule);
+
+        MODULEINFO _fetchInfo = {};
+        GetModuleInformation(GetCurrentProcess(), _fetchModule, &_fetchInfo, sizeof(_fetchInfo));
+
+        moduleEnd = moduleStart + _fetchInfo.SizeOfImage;
+    }
+
     auto _patternLen = strlen(mask);
     auto _maxSearch = moduleEnd - _patternLen;
 
-    for (unsigned char* _currPtr = moduleStart; _currPtr < _maxSearch; ++_currPtr)
+    for (char* _currPtr = moduleStart; _currPtr < _maxSearch; ++_currPtr)
     {
         size_t _procBytes = 0;
 
@@ -62,6 +50,20 @@ static T FindSymbol(const char* pattern, const char* mask)
     }
 
     return T{};
+}
+
+static void ReplaceFunction(const char* pattern, const char* mask, void* function)
+{
+    auto _fetchTarget = FindSymbol<char*>(pattern, mask);
+
+    auto _fetchSource = reinterpret_cast<char*>(function);
+    auto _fetchOffset = *reinterpret_cast<int*>(_fetchSource + 0x01);
+
+    *reinterpret_cast<short*>(_fetchTarget) = 0x25FF;
+    *reinterpret_cast<int*>(_fetchTarget + 0x02) = 0x00;
+
+    *reinterpret_cast<void**>(_fetchTarget + 0x06) = _fetchSource + _fetchOffset + 0x05;
+    *reinterpret_cast<int*>(_fetchTarget + 0x0E) = 0x909090C3;
 }
 
 template <typename T>
