@@ -15,8 +15,8 @@
 
 using namespace std;
 
-static char* moduleStart;
-static char* moduleEnd;
+static unsigned char* moduleStart;
+static unsigned char* moduleEnd;
 
 template <typename T>
 static T FindSymbol(const char* pattern, const char* mask)
@@ -24,7 +24,7 @@ static T FindSymbol(const char* pattern, const char* mask)
     if (!moduleStart)
     {
         auto _fetchModule = GetModuleHandle(NULL);
-        moduleStart = reinterpret_cast<char*>(_fetchModule);
+        moduleStart = reinterpret_cast<unsigned char*>(_fetchModule);
 
         MODULEINFO _fetchInfo = {};
         GetModuleInformation(GetCurrentProcess(), _fetchModule, &_fetchInfo, sizeof(_fetchInfo));
@@ -35,13 +35,16 @@ static T FindSymbol(const char* pattern, const char* mask)
     auto _patternLen = strlen(mask);
     auto _maxSearch = moduleEnd - _patternLen;
 
-    for (char* _currPtr = moduleStart; _currPtr < _maxSearch; ++_currPtr)
+    auto _patternUnsigned = reinterpret_cast<const unsigned char*>(pattern);
+    auto _maskUnsigned = reinterpret_cast<const unsigned char*>(mask);
+
+    for (auto _currPtr = moduleStart; _currPtr < _maxSearch; _currPtr++)
     {
         size_t _procBytes = 0;
 
-        for (; _procBytes < _patternLen; ++_procBytes)
+        for (; _procBytes < _patternLen; _procBytes++)
         {
-            if (mask[_procBytes] != '?' && pattern[_procBytes] != _currPtr[_procBytes])
+            if (_maskUnsigned[_procBytes] != '?' && _patternUnsigned[_procBytes] != _currPtr[_procBytes])
                 break;
         }
 
@@ -54,10 +57,33 @@ static T FindSymbol(const char* pattern, const char* mask)
 
 static void ReplaceFunction(const char* pattern, const char* mask, void* function)
 {
-    auto _fetchTarget = FindSymbol<char*>(pattern, mask);
+    auto _fetchTarget = FindSymbol<unsigned char*>(pattern, mask);
 
     auto _fetchSource = reinterpret_cast<char*>(function);
     auto _fetchOffset = *reinterpret_cast<int*>(_fetchSource + 0x01);
+
+    for (auto _currPtr = _fetchTarget; _currPtr < moduleEnd; _currPtr++)
+    {
+        if (*_currPtr == 0xC3)
+        {
+            auto _isProper = true;
+            auto _fetchAligned = _currPtr + (reinterpret_cast<long long>(_currPtr) & 0x0F);
+
+            for (auto _fetchPtr = _currPtr + 0x01; _fetchPtr < _fetchAligned; _fetchPtr++)
+            {
+                if (*_fetchPtr != 0xCC)
+                {
+                    _isProper = false;
+                    break;
+                }
+            }
+
+            if (_isProper)
+                memset(_fetchTarget, 0x90, _fetchAligned - _fetchTarget);
+
+            break;
+        }
+    }
 
     *reinterpret_cast<short*>(_fetchTarget) = 0x25FF;
     *reinterpret_cast<int*>(_fetchTarget + 0x02) = 0x00;
@@ -69,7 +95,7 @@ static void ReplaceFunction(const char* pattern, const char* mask, void* functio
 template <typename T>
 static T FetchFunctionFromCall(const char* pattern, const char* mask, size_t callOffset = 0)
 {
-    auto _fetchSignature = FindSymbol<char*>(pattern, mask);
+    auto _fetchSignature = FindSymbol<unsigned char*>(pattern, mask);
 
     if (!_fetchSignature)
         return nullptr;
@@ -86,7 +112,7 @@ static T FetchFunctionFromCall(const char* pattern, const char* mask, size_t cal
 template <typename T>
 static T FetchRelativePointer(const char* pattern, const char* mask, size_t relOffset = 0)
 {
-    auto _fetchSignature = FindSymbol<char*>(pattern, mask);
+    auto _fetchSignature = FindSymbol<unsigned char*>(pattern, mask);
 
     if (!_fetchSignature)
         return T{};
@@ -105,7 +131,7 @@ static T FetchRelativePointer(char* addr, size_t relOffset = 0)
 template <typename T>
 static T FetchAbsolutePointer(const char* pattern, const char* mask, size_t relOffset = 0)
 {
-    char* _fetchSignature = FindSymbol<char*>(pattern, mask);
+    char* _fetchSignature = FindSymbol<unsigned char*>(pattern, mask);
 
     if (!_fetchSignature)
         return T{};
