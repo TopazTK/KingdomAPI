@@ -15,12 +15,14 @@ extern "C"
             public:
             static int trap_obj_get_entry_id(int* bdvalue)
             {
-                if (!bdvalue || (char*)bdvalue > moduleEnd || *bdvalue == 0x00 || *bdvalue == UINT32_MAX)
+                auto _fetchEndPtr = reinterpret_cast<char*>(moduleEnd);
+
+                if (!bdvalue || bdvalue > (int*)_fetchEndPtr || *bdvalue == 0x00 || *bdvalue == UINT32_MAX)
                     return 0x00;
 
                 auto _fetchObjectPtr = PC::CONVERTER::INTPTR_TO_POINTER(*bdvalue);
 
-                if (!_fetchObjectPtr || (char*)_fetchObjectPtr > moduleEnd)
+                if (!_fetchObjectPtr || _fetchObjectPtr > _fetchEndPtr)
                     return 0x00;
 
                 auto _fetchObjectActual = *reinterpret_cast<int*>(_fetchObjectPtr + 0x04);
@@ -30,7 +32,7 @@ extern "C"
 
                 auto _acutalObjectPtr = PC::CONVERTER::INTPTR_TO_POINTER(_fetchObjectActual);
 
-                if (!_acutalObjectPtr || (char*)_acutalObjectPtr > moduleEnd)
+                if (!_acutalObjectPtr || _acutalObjectPtr > _fetchEndPtr)
                     return 0x00;
 
                 auto _fetchEntryPtr = PC::CONVERTER::INTPTR_TO_POINTER(*reinterpret_cast<int*>(_acutalObjectPtr + 0x08));
@@ -44,6 +46,8 @@ extern "C"
 
             static int trap_obj_effect_start_bind(int* bdvalue)
             {
+                auto _fetchEndPtr = reinterpret_cast<char*>(moduleEnd);
+
                 auto _id = bdvalue[2];
                 auto _flag = bdvalue[4];
                 auto _priority = bdvalue[6];
@@ -55,7 +59,7 @@ extern "C"
 
                 auto _objectPtr = PC::CONVERTER::INTPTR_TO_POINTER(_fetchArg1);
 
-                if (!_objectPtr || (char*)_objectPtr > moduleEnd)
+                if (!_objectPtr || _objectPtr > _fetchEndPtr)
                     return 0x00;
 
                 auto _fetchArg2 = *reinterpret_cast<int*>(_objectPtr + 0x04);
@@ -65,7 +69,7 @@ extern "C"
 
                 auto _objectActual = PC::CONVERTER::INTPTR_TO_POINTER(_fetchArg2);
 
-                if (!_objectActual || _objectActual > moduleEnd)
+                if (!_objectActual || _objectActual > _fetchEndPtr)
                     return 0x00;
 
                 auto _fetchPAX = reinterpret_cast<char*>(_objectActual + 0x80);
@@ -87,6 +91,8 @@ extern "C"
 
             static int trap_obj_effect_start_bind_other(int* bdvalue)
             {
+                auto _fetchEndPtr = reinterpret_cast<char*>(moduleEnd);
+
                 auto _id = bdvalue[2];
                 auto _targetObj = bdvalue[4];
                 auto _flag = bdvalue[6];
@@ -101,7 +107,7 @@ extern "C"
                 auto _objectPtr = PC::CONVERTER::INTPTR_TO_POINTER(*bdvalue);
                 auto _targetObjectPtr = PC::CONVERTER::INTPTR_TO_POINTER(_targetObj);
 
-                if (!_objectPtr || (char*)_objectPtr > moduleEnd || !_targetObjectPtr || (char*)_targetObjectPtr > moduleEnd)
+                if (!_objectPtr || _objectPtr > _fetchEndPtr || !_targetObjectPtr || _targetObjectPtr > _fetchEndPtr)
                     return 0x00;
 
                 auto _fetchActual = *reinterpret_cast<int*>(_objectPtr + 0x04);
@@ -113,7 +119,7 @@ extern "C"
                 auto _objectActual = PC::CONVERTER::INTPTR_TO_POINTER(_fetchActual);
                 auto _targetObjectActual = PC::CONVERTER::INTPTR_TO_POINTER(_fetchTargetActual);
 
-                if (!_objectActual || _objectActual > moduleEnd || !_targetObjectActual || _targetObjectActual > moduleEnd)
+                if (!_objectActual || _objectActual > _fetchEndPtr || !_targetObjectActual || _targetObjectActual > _fetchEndPtr)
                     return 0x00;
 
                 auto _fetchPAX = reinterpret_cast<char*>(_objectActual + 0x80);
@@ -135,6 +141,8 @@ extern "C"
 
             static int trap_limit_motion_start(int* bdvalue)
             {
+                auto _fetchEndPtr = reinterpret_cast<char*>(moduleEnd);
+
                 auto _motionPtr = bdvalue[4];
                 auto _targetObj = bdvalue[2];
                 auto _targetLimit = bdvalue[0];
@@ -153,12 +161,12 @@ extern "C"
 
                 auto _targetLimitPtr = PC::CONVERTER::INTPTR_TO_POINTER(_targetLimit);
 
-                if (!_targetLimitPtr || _targetLimitPtr > moduleEnd)
+                if (!_targetLimitPtr || _targetLimitPtr > _fetchEndPtr)
                     return 0x00;
 
                 auto _targetObjectPtr = PC::CONVERTER::INTPTR_TO_POINTER(_targetObj);
 
-                if (!_targetObjectPtr || _targetObjectPtr > moduleEnd)
+                if (!_targetObjectPtr || _targetObjectPtr > _fetchEndPtr)
                     return 0x00;
 
                 auto _motionQueuePtr = *reinterpret_cast<int*>(_targetObjectPtr + 0x04);
@@ -168,7 +176,7 @@ extern "C"
 
                 auto _targetMotionQueuePtr = PC::CONVERTER::INTPTR_TO_POINTER(_motionQueuePtr);
 
-                if (!_targetMotionQueuePtr || _targetMotionQueuePtr > moduleEnd)
+                if (!_targetMotionQueuePtr || _targetMotionQueuePtr > _fetchEndPtr)
                     return 0x00;
 
                 auto _dwordReturn = YS::LIMIT::motion_start(_targetLimitPtr, _targetMotionQueuePtr, _motionPtr, 0x00);

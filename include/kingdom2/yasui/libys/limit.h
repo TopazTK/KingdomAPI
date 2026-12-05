@@ -15,7 +15,7 @@ extern "C"
 			static inline auto exec = FindSymbol<void(*)(char* limit_ptr, bool is_first)>("\x48\x89\x5C\x24\x18\x57\x48\x83\xEC\x30\x8B\x41\x54\x0F\xB6\xFA\xC1\xE8\x02\x48\x8B\xD9\xA8\x01\x74\x77", "xxxxxxxxxxxxxxxxxxxxxxxxxx");
 			static inline void(*destroy)(char* limit_ptr);
 
-			static inline auto Limit = FindSymbol<char**>("\x48\x89\x5C\x24\x08\x57\x48\x83\xEC\x30\x48\x83\x3D", "xxxxxxxxxxxxx", 0x34);
+			static inline auto Limit = FindSymbol<char**>("\x48\x89\x5C\x24\x08\x57\x48\x83\xEC\x30\x48\x83\x3D", "xxxxxxxxxxxxx", 0x31);
 		};
 	}
 }
