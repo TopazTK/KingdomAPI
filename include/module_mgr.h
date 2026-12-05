@@ -45,21 +45,21 @@ static unsigned char* FetchDisplacement(unsigned char* instruction)
 
     if (_isLoadAddress || _isMoveRegister || _isCompareRegister || _isCompareFloating || _isMoveExtend)
     {
-        auto _fetchEnsure = instruction[_isOverride + _isPrefixed + 0x01];
+        auto _fetchEnsure = instruction[_isOverride + _isPrefixed + _isWideOpcode + 0x01];
 
         if ((_fetchEnsure & 0x05 || _fetchEnsure & 0x0D) && _fetchEnsure <= 0x3D)
             return *reinterpret_cast<int*>(_fetchDispOffset) + _fetchDispOffset + 0x04;
     }
 
-    else if (_isMoveImmediate && instruction[_isOverride + _isPrefixed + 0x01] == 0x05)
+    else if (_isMoveImmediate && instruction[_isOverride + _isPrefixed + _isWideOpcode + 0x01] == 0x05)
     {
-        auto _variableSize = instruction[_isOverride + _isPrefixed] == 0xC6 || instruction[_isOverride + _isPrefixed] == 0x80 ? 0x01 : (_isOverride ? 0x02 : 0x04);
+        auto _variableSize = instruction[_isOverride + _isPrefixed + _isWideOpcode] == 0xC6 || instruction[_isOverride + _isPrefixed + _isWideOpcode] == 0x80 ? 0x01 : (_isOverride ? 0x02 : 0x04);
         return *reinterpret_cast<int*>(_fetchDispOffset) + _fetchDispOffset + 0x04 + (_variableSize);
     }
 
     else if (_isCompareImmediate)
     {
-        auto _fetchEnsure = instruction[_isOverride + _isPrefixed + 0x01];
+        auto _fetchEnsure = instruction[_isOverride + _isPrefixed + _isWideOpcode + 0x01];
 
         if ((_fetchEnsure & 0x05 || _fetchEnsure & 0x0D) && _fetchEnsure <= 0x3D)
             return *reinterpret_cast<int*>(_fetchDispOffset) + _fetchDispOffset + 0x04 + 0x01;
