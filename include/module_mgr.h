@@ -18,8 +18,42 @@ using namespace std;
 static unsigned char* moduleStart;
 static unsigned char* moduleEnd;
 
+static unsigned char* FetchDisplacement(unsigned char* instruction)
+{
+    auto _isCall = instruction[0x00] == 0xE8 || instruction[0x00] == 0xE9;
+
+    if (_isCall)
+        return *reinterpret_cast<int*>(instruction + 0x01) + instruction + 0x05;
+
+    auto _isOverride = instruction[0x00] == 0x66;
+    auto _isPrefixed = instruction[_isOverride] & 0x40 && instruction[_isOverride] & 0x0C;
+
+    auto _isLoadAddress = instruction[_isOverride + _isPrefixed] == 0x8D;
+    auto _isMoveRegister = instruction[_isOverride + _isPrefixed] == 0x8B || instruction[_isOverride + _isPrefixed] == 0x89;
+    auto _isMoveImmediate = instruction[_isOverride + _isPrefixed] == 0xC6 || instruction[_isOverride + _isPrefixed] == 0xC7;
+
+    auto _fetchDispOffset = instruction + _isOverride + _isPrefixed + 0x02;
+
+    if (_isLoadAddress || _isMoveRegister)
+    {
+        auto _fetchEnsure = instruction[_isOverride + _isPrefixed + 0x01];
+
+        if ((_fetchEnsure & 0x05 || _fetchEnsure & 0x0D) && _fetchEnsure <= 0x3D)
+            return *reinterpret_cast<int*>(_fetchDispOffset) + _fetchDispOffset + 0x04;
+    }
+
+    else if (_isMoveImmediate && instruction[_isOverride + _isPrefixed + 0x01] == 0x05)
+    {
+        auto _variableSize = instruction[_isOverride + _isPrefixed] == 0xC6 ? 0x01 : (_isOverride ? 0x02 : 0x04);
+        return *reinterpret_cast<int*>(_fetchDispOffset) + _fetchDispOffset + 0x04 + (_variableSize);
+    }
+
+    else
+        throw new exception();
+}
+
 template <typename T>
-static T FindSymbol(const char* pattern, const char* mask)
+static T FindSymbol(const char* pattern, const char* mask, int offset = 0x00)
 {
     if (!moduleStart)
     {
@@ -49,7 +83,7 @@ static T FindSymbol(const char* pattern, const char* mask)
         }
 
         if (_procBytes == _patternLen)
-            return reinterpret_cast<T>(_currPtr);
+            return reinterpret_cast<T>(offset > 0x00 ? FetchDisplacement(_currPtr + offset) : _currPtr);
     }
 
     return T{};
@@ -59,7 +93,7 @@ static void ReplaceFunction(const char* pattern, const char* mask, void* functio
 {
     auto _fetchTarget = FindSymbol<unsigned char*>(pattern, mask);
 
-    auto _fetchSource = reinterpret_cast<char*>(function);
+    auto _fetchSource = reinterpret_cast<unsigned char*>(function);
     auto _fetchOffset = *reinterpret_cast<int*>(_fetchSource + 0x01);
 
     for (auto _currPtr = _fetchTarget; _currPtr < moduleEnd; _currPtr++)
@@ -89,55 +123,7 @@ static void ReplaceFunction(const char* pattern, const char* mask, void* functio
     *reinterpret_cast<int*>(_fetchTarget + 0x02) = 0x00;
 
     *reinterpret_cast<void**>(_fetchTarget + 0x06) = _fetchSource + _fetchOffset + 0x05;
-    *reinterpret_cast<int*>(_fetchTarget + 0x0E) = 0x909090C3;
-}
-
-template <typename T>
-static T FetchFunctionFromCall(const char* pattern, const char* mask, size_t callOffset = 0)
-{
-    auto _fetchSignature = FindSymbol<unsigned char*>(pattern, mask);
-
-    if (!_fetchSignature)
-        return nullptr;
-
-    _fetchSignature += callOffset;
-
-    if (_fetchSignature[0x00] != 0xE8 && _fetchSignature[0x00] != 0xE9)
-        return T{};
-
-    auto relOffset = *reinterpret_cast<int*>(_fetchSignature + 0x01);
-    return reinterpret_cast<T>(_fetchSignature + 0x05 + relOffset);
-}
-
-template <typename T>
-static T FetchRelativePointer(const char* pattern, const char* mask, size_t relOffset = 0)
-{
-    auto _fetchSignature = FindSymbol<unsigned char*>(pattern, mask);
-
-    if (!_fetchSignature)
-        return T{};
-
-    auto _fetchValue = *reinterpret_cast<int*>(_fetchSignature + relOffset);
-    return reinterpret_cast<T>(_fetchSignature + _fetchValue + relOffset + 0x04);
-}
-
-template <typename T>
-static T FetchRelativePointer(char* addr, size_t relOffset = 0)
-{
-    auto _fetchValue = *reinterpret_cast<int*>(addr + relOffset);
-    return reinterpret_cast<T>(addr + _fetchValue + relOffset + 0x04);
-}
-
-template <typename T>
-static T FetchAbsolutePointer(const char* pattern, const char* mask, size_t relOffset = 0)
-{
-    char* _fetchSignature = FindSymbol<unsigned char*>(pattern, mask);
-
-    if (!_fetchSignature)
-        return T{};
-
-    auto _fetchValue = *reinterpret_cast<int*>(_fetchSignature + relOffset);
-    return reinterpret_cast<T>(moduleStart + _fetchValue);
+    *(_fetchTarget + 0x0E) = 0xC3;
 }
 
 extern "C"
