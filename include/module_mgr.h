@@ -26,15 +26,23 @@ static unsigned char* FetchDisplacement(unsigned char* instruction)
         return *reinterpret_cast<int*>(instruction + 0x01) + instruction + 0x05;
 
     auto _isOverride = instruction[0x00] == 0x66;
-    auto _isPrefixed = instruction[_isOverride] & 0x40 && instruction[_isOverride] & 0x0C;
+    auto _isPrefixed = (instruction[_isOverride] & 0xF0) == 0x40 && instruction[_isOverride] & 0x0C;
+
+    auto _isWideOpcode = instruction[_isOverride + _isPrefixed] == 0x0F;
 
     auto _isLoadAddress = instruction[_isOverride + _isPrefixed] == 0x8D;
-    auto _isMoveRegister = instruction[_isOverride + _isPrefixed] == 0x8B || instruction[_isOverride + _isPrefixed] == 0x89;
+
+    auto _isMoveRegister = instruction[_isOverride + _isPrefixed] == 0x8B || instruction[_isOverride + _isPrefixed] == 0x89 || instruction[_isOverride + _isPrefixed] == 0x88;
     auto _isMoveImmediate = instruction[_isOverride + _isPrefixed] == 0xC6 || instruction[_isOverride + _isPrefixed] == 0xC7;
 
-    auto _fetchDispOffset = instruction + _isOverride + _isPrefixed + 0x02;
+    auto _isCompareRegister = instruction[_isOverride + _isPrefixed] == 0x38 || instruction[_isOverride + _isPrefixed] == 0x39;
+    auto _isCompareImmediate = instruction[_isOverride + _isPrefixed] == 0x80 || instruction[_isOverride + _isPrefixed] == 0x83;
 
-    if (_isLoadAddress || _isMoveRegister)
+    auto _isCompareFloating = _isWideOpcode && instruction[_isOverride + _isPrefixed + _isWideOpcode] == 0x2F;
+
+    auto _fetchDispOffset = instruction + _isOverride + _isPrefixed + _isWideOpcode + 0x02;
+
+    if (_isLoadAddress || _isMoveRegister || _isCompareRegister || _isCompareFloating)
     {
         auto _fetchEnsure = instruction[_isOverride + _isPrefixed + 0x01];
 
@@ -44,12 +52,20 @@ static unsigned char* FetchDisplacement(unsigned char* instruction)
 
     else if (_isMoveImmediate && instruction[_isOverride + _isPrefixed + 0x01] == 0x05)
     {
-        auto _variableSize = instruction[_isOverride + _isPrefixed] == 0xC6 ? 0x01 : (_isOverride ? 0x02 : 0x04);
+        auto _variableSize = instruction[_isOverride + _isPrefixed] == 0xC6 || instruction[_isOverride + _isPrefixed] == 0x80 ? 0x01 : (_isOverride ? 0x02 : 0x04);
         return *reinterpret_cast<int*>(_fetchDispOffset) + _fetchDispOffset + 0x04 + (_variableSize);
     }
 
+    else if (_isCompareImmediate)
+    {
+        auto _fetchEnsure = instruction[_isOverride + _isPrefixed + 0x01];
+
+        if ((_fetchEnsure & 0x05 || _fetchEnsure & 0x0D) && _fetchEnsure <= 0x3D)
+            return *reinterpret_cast<int*>(_fetchDispOffset) + _fetchDispOffset + 0x04;
+    }
+
     else
-        throw new exception();
+        return nullptr;
 }
 
 template <typename T>
