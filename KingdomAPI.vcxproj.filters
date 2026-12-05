@@ -357,12 +357,6 @@
     <ClInclude Include="include\kingdom2\yasui\libys\obj.h">
       <Filter>kingdom2\yasui\libys</Filter>
     </ClInclude>
-    <ClInclude Include="include\kingdom2\yasui\libys\objentry.h">
-      <Filter>kingdom2\yasui\libys</Filter>
-    </ClInclude>
-    <ClInclude Include="include\kingdom2\yasui\libys\party.h">
-      <Filter>kingdom2\yasui\libys</Filter>
-    </ClInclude>
     <ClInclude Include="include\kingdom2\yasui\libys\player.h">
       <Filter>kingdom2\yasui\libys</Filter>
     </ClInclude>
@@ -393,9 +387,6 @@
     <ClInclude Include="include\kingdom2\yasui\libys\target.h">
       <Filter>kingdom2\yasui\libys</Filter>
     </ClInclude>
-    <ClInclude Include="include\kingdom2\yasui\libys\voice.h">
-      <Filter>kingdom2\yasui\libys</Filter>
-    </ClInclude>
     <ClInclude Include="include\kingdom2\yasui\libys\weapon.h">
       <Filter>kingdom2\yasui\libys</Filter>
     </ClInclude>
@@ -407,6 +398,27 @@
       <Filter>kingdom2\tozawa</Filter>
     </ClInclude>
     <ClInclude Include="include\kingdom2\yasui\libys\lockon.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\gacha.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\tozawa\cmenu_jiminy.h">
+      <Filter>kingdom2\tozawa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\ohori\transfer.h">
+      <Filter>kingdom2\ohori</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\bgm.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\indication.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\tozawa\unit_load.h">
+      <Filter>kingdom2\tozawa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\btlobj.h">
       <Filter>kingdom2\yasui\libys</Filter>
     </ClInclude>
   </ItemGroup>

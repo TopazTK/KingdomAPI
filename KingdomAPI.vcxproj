@@ -116,7 +116,7 @@
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_DEBUG;KINGDOMAPI_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_DEBUG;KINGDOMAPI_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions);_CRT_SECURE_NO_WARNINGS</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
@@ -131,6 +131,9 @@
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
     </Manifest>
+    <PostBuildEvent>
+      <Command>xcopy /y "$(OutDir)KingdomAPI.dll" "$(USERPROFILE)\Documents\GitHub\OpenKh\OpenKh.Tools.ModManager\bin\Debug\net8.0\build\kh2\dll" </Command>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
@@ -138,7 +141,7 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>NDEBUG;KINGDOMAPI_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>NDEBUG;KINGDOMAPI_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions);_CRT_SECURE_NO_WARNINGS</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
@@ -168,6 +171,7 @@
     <ClInclude Include="include\kingdom2\common\title.h" />
     <ClInclude Include="include\kingdom2\common\win\taskwin.h" />
     <ClInclude Include="include\kingdom2\common\world.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\bgm.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\commanddraw.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\counter_info.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\exp.h" />
@@ -196,6 +200,7 @@
     <ClInclude Include="include\kingdom2\naka\libkn\friend_saveram.h" />
     <ClInclude Include="include\kingdom2\naka\libkn\fvector.h" />
     <ClInclude Include="include\kingdom2\ohori\sound.h" />
+    <ClInclude Include="include\kingdom2\ohori\transfer.h" />
     <ClInclude Include="include\kingdom2\ovl_shop\shop.h" />
     <ClInclude Include="include\kingdom2\ovl_title\new_game.h" />
     <ClInclude Include="include\kingdom2\ovl_title\title.h" />
@@ -212,6 +217,7 @@
     <ClInclude Include="include\kingdom2\tozawa\cmenu_data.h" />
     <ClInclude Include="include\kingdom2\tozawa\cmenu_equip.h" />
     <ClInclude Include="include\kingdom2\tozawa\cmenu_help.h" />
+    <ClInclude Include="include\kingdom2\tozawa\cmenu_jiminy.h" />
     <ClInclude Include="include\kingdom2\tozawa\cmenu_top.h" />
     <ClInclude Include="include\kingdom2\tozawa\cmenu_tutorial.h" />
     <ClInclude Include="include\kingdom2\tozawa\item_info.h" />
@@ -227,11 +233,13 @@
     <ClInclude Include="include\kingdom2\tozawa\scroll_bar.h" />
     <ClInclude Include="include\kingdom2\tozawa\select.h" />
     <ClInclude Include="include\kingdom2\tozawa\sel_hist.h" />
+    <ClInclude Include="include\kingdom2\tozawa\unit_load.h" />
     <ClInclude Include="include\kingdom2\worldmap\lockoncamera.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\antiform.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\areainfo.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\beadsvm.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\binarc.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\btlobj.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\cachebuff.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\collisiondata.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\commandelem.h" />
@@ -243,7 +251,9 @@
     <ClInclude Include="include\kingdom2\yasui\libys\file.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\form_level.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\friend.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\gacha.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\hardpad.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\indication.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\item.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\itemparam.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\itempic.h" />
@@ -258,8 +268,6 @@
     <ClInclude Include="include\kingdom2\yasui\libys\mission.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\mission2d.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\obj.h" />
-    <ClInclude Include="include\kingdom2\yasui\libys\objentry.h" />
-    <ClInclude Include="include\kingdom2\yasui\libys\party.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\player.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\playerparam.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\pref.h" />
@@ -270,7 +278,6 @@
     <ClInclude Include="include\kingdom2\yasui\libys\sora.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\status.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\target.h" />
-    <ClInclude Include="include\kingdom2\yasui\libys\voice.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\weapon.h" />
     <ClInclude Include="include\module_mgr.h" />
   </ItemGroup>
