@@ -7,7 +7,7 @@ extern "C"
 	class __declspec(dllexport) TASK
 	{
 		public:
-		static inline auto sleep = FetchFunctionFromCall<void(*)(char* task, int wait)>("\x85\xC9\x0F\x84\x93\x01\x00\x00\x41\x56\x48\x83\xEC\x70\x48\x8B", "xxxxxxxxxxxxxxxx", 0x169);
+		static inline auto sleep = FindSymbol<void(*)(char* task, int wait)>("\x85\xC9\x0F\x84\x93\x01\x00\x00\x41\x56\x48\x83\xEC\x70\x48\x8B", "xxxxxxxxxxxxxxxx", 0x169);
 	};
 
 	class __declspec(dllexport) TASK_MANAGER

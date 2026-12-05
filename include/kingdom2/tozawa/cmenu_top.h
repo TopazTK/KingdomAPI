@@ -9,13 +9,13 @@ extern "C"
         class __declspec(dllexport) CmTop
         {
         public:
-            static inline auto GetListBuffer = FetchFunctionFromCall<char** (*)()>("\x40\x53\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\xE8", "xxxxxxxxxxxxxxx", 0x000E);
-            static inline auto GetTopPlateSeqTbl = FetchFunctionFromCall<short* (*)(int num)>("\x40\x53\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\xE8", "xxxxxxxxxxxxxxx", 0x007C);
-            static inline auto GetFontColorSeqNum = FetchRelativePointer<int(*)(int num)>(FetchRelativePointer<char*>("\x40\x53\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\xE8", "xxxxxxxxxxxxxxx", 0x022F), 0x0076);
-            static inline auto GetItemFontColor = FetchRelativePointer<int(*)(int id, int cnt, bool special)>(FetchRelativePointer<char*>("\x40\x53\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\xE8", "xxxxxxxxxxxxxxx", 0x022F), 0x01E6);
-            static inline auto GetCurPos = FetchFunctionFromCall<int(*)(int num)>("\x40\x53\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\xE8", "xxxxxxxxxxxxxxx", 0x01D5);
+            static inline auto GetListBuffer = FindSymbol<char** (*)()>("\x40\x53\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\xE8", "xxxxxxxxxxxxxxx", 0x000E);
+            static inline auto GetTopPlateSeqTbl = FindSymbol<short* (*)(int num)>("\x40\x53\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\xE8", "xxxxxxxxxxxxxxx", 0x007C);
+            static inline auto GetFontColorSeqNum = FindSymbol<int(*)(int num)>(FindSymbol<char*>("\x40\x53\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\xE8", "xxxxxxxxxxxxxxx", 0x022F), 0x0076);
+            static inline auto GetItemFontColor = FindSymbol<int(*)(int id, int cnt, bool special)>(FindSymbol<char*>("\x40\x53\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\xE8", "xxxxxxxxxxxxxxx", 0x022F), 0x01E6);
+            static inline auto GetCurPos = FindSymbol<int(*)(int num)>("\x40\x53\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\xE8", "xxxxxxxxxxxxxxx", 0x01D5);
             static inline auto GetSelectPos = FindSymbol<int(*)(int num)>("\x48\x63\xC1\x48\x8D\x15\x00\x00\x00\x00\x48\x8D\x0C\x00\x0F\xBF\x44\x11\x4C\x0F\xBF\x0C\x11\x03\xC1\xC3", "xxxxxx????xxxxxxxxxxxxxxxx");
-            static inline auto GetScrBarSeqTbl = FetchFunctionFromCall<char* (*)()>("\x40\x53\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x68\xE8\x00\x00\x00\x00\x4C\x8B\xF8", "xxxxxxxxxxxxxxxxxx????xxx", 0x475);
+            static inline auto GetScrBarSeqTbl = FindSymbol<char* (*)()>("\x40\x53\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x68\xE8\x00\x00\x00\x00\x4C\x8B\xF8", "xxxxxxxxxxxxxxxxxx????xxx", 0x475);
             static inline auto isExistPadHelp = FindSymbol<bool (*)()>("\x48\x8B\x0D\x00\x00\x00\x00\x48\x81\xC1\x40\x0E\x00\x00\xE9", "xxx????xxxxxxxx");
             static inline auto isExistListAll = FindSymbol<bool (*)()>("\x48\x83\xEC\x28\x48\x8B\x0D\x00\x00\x00\x00\x48\x85\xC9\x0F\x84\xA5\x01\x00\x00", "xxxxxxx????xxxxxxxxx");
             static inline auto isExistNew = FindSymbol<bool (*)()>("\x40\x53\x48\x83\xEC\x20\x33\xDB\x0F\x1F\x84\x00\x00\x00\x00\x00\x48\x63\xC3\x48\x69\xC8\xF8\x01\x00\x00\x48\x8B\x05\x00\x00\x00\x00\x48\x05\x60\xA9\x00\x00", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx????xxxxxx");
@@ -25,15 +25,15 @@ extern "C"
             static inline auto FadeOutPadHelp = FindSymbol<void (*)()>("\x48\x8B\x0D\x00\x00\x00\x00\xBA\xEF\x00\x00\x00\x48\x81\xC1\x40\x0E\x00\x00\xE9\x00\x00\x00\x00\xCC\xCC\xCC\xCC\xCC\xCC\xCC\xCC", "xxx????xxxxxxxxxxxxx????xxxxxxxx");
             static inline auto SaveCurPos = FindSymbol<void (*)(int mode, short pos, short top)>("\x48\x63\xC1\x48\x8D\x0D\x00\x00\x00\x00\x66\x89\x14\x41\x66\x44\x89\x44\x41\x4C\xC3", "xxxxxx????xxxxxxxxxxx");
 
-            static inline auto m_Lay = FetchRelativePointer<char**>("\x40\x53\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\xE8", "xxxxxxxxxxxxxxx", 0x00B0);
-            static inline auto m_MenuPtr = FetchRelativePointer<char**>("\x40\x53\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\xE8", "xxxxxxxxxxxxxxx", 0x009F);
-            static inline auto m_SclBar = FetchRelativePointer<char**>("\x40\x53\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x68\xE8\x00\x00\x00\x00\x4C\x8B\xF8", "xxxxxxxxxxxxxxxxxx????xxx", 0x484);
-            static inline auto m_ItemInfo = FetchRelativePointer<char**>("\x40\x53\x41\x54\x41\x55\x41\x57\x48\x83\xEC\x28\x48\x89\x7C\x24\x60\x4C\x89\x74\x24\x20\xE8", "xxxxxxxxxxxxxxxxxxxxxxx", 0x0104);
+            static inline auto m_Lay = FindSymbol<char**>("\x40\x53\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\xE8", "xxxxxxxxxxxxxxx", 0x00B0);
+            static inline auto m_MenuPtr = FindSymbol<char**>("\x40\x53\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\xE8", "xxxxxxxxxxxxxxx", 0x009F);
+            static inline auto m_SclBar = FindSymbol<char**>("\x40\x53\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x68\xE8\x00\x00\x00\x00\x4C\x8B\xF8", "xxxxxxxxxxxxxxxxxx????xxx", 0x484);
+            static inline auto m_ItemInfo = FindSymbol<char**>("\x40\x53\x41\x54\x41\x55\x41\x57\x48\x83\xEC\x28\x48\x89\x7C\x24\x60\x4C\x89\x74\x24\x20\xE8", "xxxxxxxxxxxxxxxxxxxxxxx", 0x0104);
 
-            static inline auto m_CurPos = FetchRelativePointer<char*>("\x48\x89\x5C\x24\x08\x48\x89\x6C\x24\x10\x48\x89\x74\x24\x18\x48\x89\x7C\x24\x20\x41\x54\x41\x56\x41\x57\x48\x83\xEC\x20\x48\x8B\x0D\x00\x00\x00\x00\xE8\x00\x00\x00\x00", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx????x????", 0xF0);
-            static inline auto m_SeqUnit = FetchRelativePointer<int*>("\x40\x53\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\xE8", "xxxxxxxxxxxxxxx", 0x0098);
-            static inline auto m_ImgUnit = FetchRelativePointer<int*>("\x40\x53\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\xE8", "xxxxxxxxxxxxxxx", 0x008E);
-            static inline auto m_DummySeq = FetchRelativePointer<int*>(FetchRelativePointer<char*>("\x40\x53\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\xE8", "xxxxxxxxxxxxxxx", 0x022F), 0x0094);
+            static inline auto m_CurPos = FindSymbol<char*>("\x48\x89\x5C\x24\x08\x48\x89\x6C\x24\x10\x48\x89\x74\x24\x18\x48\x89\x7C\x24\x20\x41\x54\x41\x56\x41\x57\x48\x83\xEC\x20\x48\x8B\x0D\x00\x00\x00\x00\xE8\x00\x00\x00\x00", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx????x????", 0xF0);
+            static inline auto m_SeqUnit = FindSymbol<int*>("\x40\x53\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\xE8", "xxxxxxxxxxxxxxx", 0x0098);
+            static inline auto m_ImgUnit = FindSymbol<int*>("\x40\x53\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\xE8", "xxxxxxxxxxxxxxx", 0x008E);
+            static inline auto m_DummySeq = FindSymbol<int*>(FindSymbol<char*>("\x40\x53\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\xE8", "xxxxxxxxxxxxxxx", 0x022F), 0x0094);
         };
     }
 }

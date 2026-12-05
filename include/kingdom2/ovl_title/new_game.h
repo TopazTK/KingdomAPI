@@ -3,7 +3,10 @@
 #include <deque>
 #include <module_mgr.h>
 
+#include <kingdom2/common/menu.h>
+#include <kingdom2/common/title.h>
 #include <kingdom2/common/saveram.h>
+#include <kingdom2/common/win/taskwin.h>
 #include <kingdom2/ovl_title/title.h>
 #include <kingdom2/ishi/image.h>
 #include <kingdom2/ishi/sequence.h>
@@ -11,25 +14,28 @@
 #include <kingdom2/tozawa/layout.h>
 #include <kingdom2/tozawa/layfile.h>
 #include <kingdom2/tozawa/menu_cur.h>
-#include <kingdom2/tozawa/menu_util.h>
 #include <kingdom2/tozawa/light_cur.h>
+#include <kingdom2/tozawa/menu_util.h>
+#include <kingdom2/tozawa/menu_base.h>
 #include <kingdom2/tozawa/menu_item.h>
+#include <kingdom2/tozawa/menu_sound.h>
 #include <kingdom2/harata/libdk/obj2d.h>
 #include <kingdom2/harata/libdk/sprite.h>
+#include <kingdom2/yasui/libys/message.h>
 #include <kingdom2/yasui/libys/playerparam.h>
 
 extern "C"
 {
     namespace Title
     {
-        static inline auto s_PlateSeq = FetchRelativePointer<short*>("\x48\x89\x5C\x24\x18\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\x48\x8B\x05\x00\x00\x00\x00", "xxxxxxxxxxxxxxxxxxxxxxx????", 0x287);
-        static inline auto s_Plate2Seq = FetchRelativePointer<short*>("\x48\x89\x5C\x24\x20\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\x4C\x8B\x3D", "xxxxxxxxxxxxxxxxxxxxxxx", 0x25D);
+        static inline auto s_PlateSeq = FindSymbol<short*>("\x48\x89\x5C\x24\x18\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\x48\x8B\x05\x00\x00\x00\x00", "xxxxxxxxxxxxxxxxxxxxxxx????", 0x287);
+        static inline auto s_Plate2Seq = FindSymbol<short*>("\x48\x89\x5C\x24\x20\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\x4C\x8B\x3D", "xxxxxxxxxxxxxxxxxxxxxxx", 0x25D);
 
-        static inline auto s_LightSeqNum = FetchRelativePointer<short*>("\x48\x89\x5C\x24\x10\x57\x48\x83\xEC\x40\x48\x8B\x05\x00\x00\x00\x00\x80\x78\x0C\x00\x74\x18\xE8\x00\x00\x00\x00", "xxxxxxxxxxxxx????xxxxxxx????", 0xBA);
+        static inline auto s_LightSeqNum = FindSymbol<short*>("\x48\x89\x5C\x24\x10\x57\x48\x83\xEC\x40\x48\x8B\x05\x00\x00\x00\x00\x80\x78\x0C\x00\x74\x18\xE8\x00\x00\x00\x00", "xxxxxxxxxxxxx????xxxxxxx????", 0xBA);
 
         class __declspec(dllexport) NewGame
         {
-        public:
+            public:
             struct Entry
             {
                 bool IsVisible;
@@ -50,14 +56,14 @@ extern "C"
                 Entry { true, 0x00, 0x02, 0x4337, 0x4381, { 0x4338, 0x4339, 0x0000, 0x0000 }, { 0x433A, 0x433B, 0x0000, 0x0000 }, { 0x0001, 0x0000, 0x0000, 0x0000 }, nullptr, 0x0000 },
             };
 
-            static inline auto FadeOutWin = FetchFunctionFromCall<void(*)()>("\x48\x83\xEC\x38\x48\x8B\x0D\x00\x00\x00\x00\x48\x89\x5C\x24\x40\x48\x85\xC9\x74\x27\xE8\x00\x00\x00\x00", "xxxxxxx????xxxxxxxxxxx????", 0x285);
+            static inline auto FadeOutWin = FindSymbol<void(*)()>("\x48\x83\xEC\x38\x48\x8B\x0D\x00\x00\x00\x00\x48\x89\x5C\x24\x40\x48\x85\xC9\x74\x27\xE8\x00\x00\x00\x00", "xxxxxxx????xxxxxxxxxxx????", 0x285);
 
-            static inline auto m_Info = FetchRelativePointer<char**>("\x48\x89\x5C\x24\x18\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\x48\x8B\x05\x00\x00\x00\x00", "xxxxxxxxxxxxxxxxxxxxxxx????", 0x3EE);
-            static inline auto m_Lay = FetchRelativePointer<char**>("\x48\x89\x5C\x24\x20\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\x4C\x8B\x3D", "xxxxxxxxxxxxxxxxxxxxxxx", 0x20);
-            static inline auto m_Light = FetchRelativePointer<char**>("\x48\x83\xEC\x38\x48\x8B\x0D\x00\x00\x00\x00\x48\x89\x5C\x24\x40\x48\x85\xC9\x74\x27\xE8\x00\x00\x00\x00", "xxxxxxx????xxxxxxxxxxx????", 0x2EF);
-            static inline auto m_SeqTbl = FetchRelativePointer<char**>("\x48\x89\x5C\x24\x20\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\x4C\x8B\x3D", "xxxxxxxxxxxxxxxxxxxxxxx", 0x17);
-            static inline auto m_SelPtr = FetchRelativePointer<char**>("\x48\x89\x5C\x24\x20\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\x4C\x8B\x3D", "xxxxxxxxxxxxxxxxxxxxxxx", 0x273);
-            static inline auto m_MenuPtr = reinterpret_cast<char**>(FetchRelativePointer<char*>("\x48\x89\x5C\x24\x20\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\x4C\x8B\x3D", "xxxxxxxxxxxxxxxxxxxxxxx", 0x17) - 0x28);
+            static inline auto m_Info = FindSymbol<char**>("\x48\x89\x5C\x24\x18\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\x48\x8B\x05\x00\x00\x00\x00", "xxxxxxxxxxxxxxxxxxxxxxx????", 0x3EE);
+            static inline auto m_Lay = FindSymbol<char**>("\x48\x89\x5C\x24\x20\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\x4C\x8B\x3D", "xxxxxxxxxxxxxxxxxxxxxxx", 0x20);
+            static inline auto m_Light = FindSymbol<char**>("\x48\x83\xEC\x38\x48\x8B\x0D\x00\x00\x00\x00\x48\x89\x5C\x24\x40\x48\x85\xC9\x74\x27\xE8\x00\x00\x00\x00", "xxxxxxx????xxxxxxxxxxx????", 0x2EF);
+            static inline auto m_SeqTbl = FindSymbol<char**>("\x48\x89\x5C\x24\x20\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\x4C\x8B\x3D", "xxxxxxxxxxxxxxxxxxxxxxx", 0x17);
+            static inline auto m_SelPtr = FindSymbol<char**>("\x48\x89\x5C\x24\x20\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\x4C\x8B\x3D", "xxxxxxxxxxxxxxxxxxxxxxx", 0x273);
+            static inline auto m_MenuPtr = reinterpret_cast<char**>(FindSymbol<char*>("\x48\x89\x5C\x24\x20\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\x4C\x8B\x3D", "xxxxxxxxxxxxxxxxxxxxxxx", 0x17) - 0x28);
 
             static inline int* m_Config;
 
@@ -117,14 +123,14 @@ extern "C"
                 if (*m_SeqTbl)
                 {
                     for (int i = Children.size(); i > 0x00; i--)
-                        dk::SpriteMessage::Dispose(*m_SeqTbl + 0x660 + (0x440 * Children.size()) - 0x220 * i);
+                        // dk::SpriteMessage::Dispose(*m_SeqTbl + 0x660 + (0x440 * Children.size()) - 0x220 * i);
 
                     for (int i = Children.size(); i > 0x00; i--)
-                        dk::SpriteMessage::Dispose(*m_SeqTbl + 0x660 + (0x220 * Children.size()) - 0x220 * i);
+                        // dk::SpriteMessage::Dispose(*m_SeqTbl + 0x660 + (0x220 * Children.size()) - 0x220 * i);
 
-                    dk::SpriteMessage::Dispose(*m_SeqTbl + 0x440);
-                    dk::SpriteMessage::Dispose(*m_SeqTbl + 0x220);
-                    dk::SpriteMessage::Dispose(*m_SeqTbl);
+                    // dk::SpriteMessage::Dispose(*m_SeqTbl + 0x440);
+                    // dk::SpriteMessage::Dispose(*m_SeqTbl + 0x220);
+                    // dk::SpriteMessage::Dispose(*m_SeqTbl);
 
                     delete[] *m_SeqTbl;
                     delete[] *m_Info;
@@ -171,30 +177,30 @@ extern "C"
                 Tz::MenuItem::init(_fetchAllocMenu);
 
                 auto _fetchLayoutFile = Title::TitleFn::GetLayFile();
-                auto _fetchLayoutBinarc = Tz::LayFile::getFileAddress(_fetchLayoutFile);
+                // auto _fetchLayoutBinarc = Tz::LayFile::getFileAddress(_fetchLayoutFile);
 
-                Tz::LayFile::buildData(Tz::MenuItem::m_LayFile, _fetchLayoutBinarc);
+                // Tz::LayFile::buildData(Tz::MenuItem::m_LayFile, _fetchLayoutBinarc);
 
                 *m_Lay = Tz::Layout::Alloc(0xF8);
 
-                if (*m_Lay)
-                    Tz::Layout::_Layout(*m_Lay);
+                // if (*m_Lay)
+                    // Tz::Layout::NEW(*m_Lay);
 
                 *m_MenuPtr = Tz::Select::Alloc(0x48);
                 *m_SelPtr = Tz::Select::Alloc(0x48);
 
                 if (*m_MenuPtr)
-                    Tz::Select::_Select(*m_MenuPtr, 0x04, true);
+                    Tz::Select::NEW(*m_MenuPtr, 0x04, true);
 
                 if (*m_SelPtr)
-                    Tz::Select::_Select(*m_SelPtr, 0x02, true);
+                    Tz::Select::NEW(*m_SelPtr, 0x02, true);
 
                 Tz::Select::SetMoveKey(*m_SelPtr, 0x80, 0x40, 0x00, 0x00);
 
                 *m_Light = new char[0x220]();
 
                 if (*m_Light)
-                    Tz::LightCur::_LightCur(*m_Light);
+                    Tz::LightCur::NEW(*m_Light);
 
                 m_Config = new int[0x40]();
 
@@ -203,15 +209,15 @@ extern "C"
 
                 if (*m_SeqTbl)
                 {
-                    dk::SpriteMessage::_SpriteMessage(*m_SeqTbl);
-                    dk::SpriteMessage::_SpriteMessage(*m_SeqTbl + 0x220);
-                    dk::SpriteMessage::_SpriteMessage(*m_SeqTbl + 0x440);
+                    // dk::SpriteMessage::_SpriteMessage(*m_SeqTbl);
+                    // dk::SpriteMessage::_SpriteMessage(*m_SeqTbl + 0x220);
+                    // dk::SpriteMessage::_SpriteMessage(*m_SeqTbl + 0x440);
 
-                    for (int i = 0; i < Children.size(); i++)
-                        dk::SpriteMessage::_SpriteMessage(*m_SeqTbl + 0x660 + 0x220 * i);
+                    // for (int i = 0; i < Children.size(); i++)
+                        // dk::SpriteMessage::_SpriteMessage(*m_SeqTbl + 0x660 + 0x220 * i);
 
-                    for (int i = 0; i < Children.size(); i++)
-                        dk::SpriteMessage::_SpriteMessage(*m_SeqTbl + 0x660 + (0x220 * Children.size()) + 0x220 * i);
+                    // for (int i = 0; i < Children.size(); i++)
+                        // dk::SpriteMessage::_SpriteMessage(*m_SeqTbl + 0x660 + (0x220 * Children.size()) + 0x220 * i);
                 }
 
                 *reinterpret_cast<char*>(*m_Info + 0x0C) = 0x00;
@@ -225,7 +231,7 @@ extern "C"
                 if (*reinterpret_cast<char*>(*m_Info + 0x0C) > 0x00)
                 {
                     Tz::MenuCursor::DeleteAll();
-                    Tz::LightCur::FadeOut(*m_Light);
+                    // Tz::LightCur::FadeOut(*m_Light);
                 }
 
                 if (Tz::MenuCursor::isExist(0x00) || *reinterpret_cast<int*>(*m_Info + 0x04) != 0x01)
@@ -234,12 +240,12 @@ extern "C"
                     {
                         case 0x02:
                             Tz::MenuCursor::DeleteAll();
-                            Tz::LightCur::FadeOut(*m_Light);
+                            // Tz::LightCur::FadeOut(*m_Light);
                             break;
 
                         case 0x00:
                             Tz::MenuCursor::DeleteAll();
-                            Tz::LightCur::Leave(*m_Light);
+                            // Tz::LightCur::Leave(*m_Light);
                             break;
                     }
                 }
@@ -289,12 +295,12 @@ extern "C"
                 if (!dk::Obj2D::isExist(*m_Lay))
                 {
                     auto _fetchLayFile = Title::TitleFn::GetLayFile();
-                    auto _fetchLayout = Tz::LayFile::getLadAddress(_fetchLayFile, 0x00);
-                    auto _fetchFreeze = Tz::LayFile::getImzAddress(_fetchLayFile, 0x00);
+                    // auto _fetchLayout = Tz::LayFile::getLadAddress(_fetchLayFile, 0x00);
+                    // auto _fetchFreeze = Tz::LayFile::getImzAddress(_fetchLayFile, 0x00);
 
-                    Tz::Layout::create(*m_Lay, 0x7532, _fetchLayout, _fetchFreeze, 0x09, 0x00);
-                    Tz::Layout::setNextNum(*m_Lay, -1);
-                    Tz::Layout::SetImageCache(*m_Lay);
+                    // Tz::Layout::create(*m_Lay, 0x7532, _fetchLayout, _fetchFreeze, 0x09, 0x00);
+                    // Tz::Layout::setNextNum(*m_Lay, -1);
+                    // Tz::Layout::SetImageCache(*m_Lay);
                 }
 
                 if (!dk::Obj2D::isExist(*m_SeqTbl))
@@ -330,15 +336,15 @@ extern "C"
                 {
                     *reinterpret_cast<float*>(_constBackdrop + 0x0204) = (float)YI::SEQUENCE::GetParamY(_constBackdrop + 0x20);
 
-                    for (auto _selectorIndex = 0; _selectorIndex < Children[**m_Info].Count; _selectorIndex++)
+                    for (auto NEWorIndex = 0; NEWorIndex < Children[**m_Info].Count; NEWorIndex++)
                     {
-                        Tz::Select::SetItem(*m_MenuPtr, _selectorIndex, 0x00, 0x00, *m_Lay, Children[**m_Info].SelectorIDs[_selectorIndex], s_PlateSeq, s_PlateSeq + 0x04);
+                        Tz::Select::SetItem(*m_MenuPtr, NEWorIndex, 0x00, 0x00, *m_Lay, Children[**m_Info].SelectorIDs[NEWorIndex], s_PlateSeq, s_PlateSeq + 0x04);
 
-                        auto _fetchItemPtr = Tz::Select::GetItemPtr(*m_MenuPtr, _selectorIndex);
+                        auto _fetchItemPtr = Tz::Select::GetItemPtr(*m_MenuPtr, NEWorIndex);
                         auto _fetchOffset = YI::SEQUENCE::GetParamCr(_fetchItemPtr + 0x20) * Children[**m_Info].Count / -2;
 
                         *reinterpret_cast<int*>(_fetchItemPtr + 0x0010) &= ~0x18;
-                        *reinterpret_cast<int*>(_fetchItemPtr + 0x01CC) = (YI::SEQUENCE::GetParamCr(_fetchItemPtr + 0x20) * _selectorIndex) + _fetchOffset;
+                        *reinterpret_cast<int*>(_fetchItemPtr + 0x01CC) = (YI::SEQUENCE::GetParamCr(_fetchItemPtr + 0x20) * NEWorIndex) + _fetchOffset;
 
                         *reinterpret_cast<int*>(_fetchItemPtr + 0x0214) = 0x02;
                         *reinterpret_cast<float*>(_fetchItemPtr + 0x0200) = (float)YI::SEQUENCE::GetParamEx(_fetchItemPtr + 0x20);
@@ -354,17 +360,17 @@ extern "C"
                 {
                     *reinterpret_cast<float*>(_constBackdrop + 0x0204) = -60;
 
-                    for (auto _selectorIndex = 0x00; _selectorIndex < 0x02; _selectorIndex++)
+                    for (auto NEWorIndex = 0x00; NEWorIndex < 0x02; NEWorIndex++)
                     {
-                        Tz::Select::SetItem(*m_MenuPtr, _selectorIndex, 0, 0, *m_Lay, Children[**m_Info].SelectorIDs[_selectorIndex], s_Plate2Seq, s_Plate2Seq + 0x04);
+                        Tz::Select::SetItem(*m_MenuPtr, NEWorIndex, 0, 0, *m_Lay, Children[**m_Info].SelectorIDs[NEWorIndex], s_Plate2Seq, s_Plate2Seq + 0x04);
 
-                        auto _fetchItemPtr = Tz::Select::GetItemPtr(*m_MenuPtr, _selectorIndex);
+                        auto _fetchItemPtr = Tz::Select::GetItemPtr(*m_MenuPtr, NEWorIndex);
 
                         *reinterpret_cast<int*>(_fetchItemPtr + 0x214) = 0x02;
                         *reinterpret_cast<int*>(_fetchItemPtr + 0x010) &= ~0x18;
 
                         *reinterpret_cast<float*>(_fetchItemPtr + 0x200) = (float)YI::SEQUENCE::GetParamEx(_fetchItemPtr + 0x20);
-                        *reinterpret_cast<int*>(_fetchItemPtr + 0x1C8) = _selectorIndex * YI::SEQUENCE::GetParamCr(_fetchItemPtr + 0x20);
+                        *reinterpret_cast<int*>(_fetchItemPtr + 0x1C8) = NEWorIndex * YI::SEQUENCE::GetParamCr(_fetchItemPtr + 0x20);
 
                         Tz::MenuUtil::SetSprtParent(_fetchItemPtr, _constBackdrop);
                     }
@@ -414,17 +420,17 @@ extern "C"
                     _vauxIndex++;
                 }
 
-                for (auto _selectorIndex = 0x00; _selectorIndex < 0x02; _selectorIndex++)
+                for (auto NEWorIndex = 0x00; NEWorIndex < 0x02; NEWorIndex++)
                 {
-                    Tz::Select::SetItem(*m_SelPtr, _selectorIndex, 0, 0, *m_Lay, 0xC384 - _selectorIndex, s_Plate2Seq, s_Plate2Seq + 0x04);
+                    Tz::Select::SetItem(*m_SelPtr, NEWorIndex, 0, 0, *m_Lay, 0xC384 - NEWorIndex, s_Plate2Seq, s_Plate2Seq + 0x04);
 
-                    auto _fetchItemPtr = Tz::Select::GetItemPtr(*m_SelPtr, _selectorIndex);
+                    auto _fetchItemPtr = Tz::Select::GetItemPtr(*m_SelPtr, NEWorIndex);
 
                     *reinterpret_cast<int*>(_fetchItemPtr + 0x214) = 0x02;
                     *reinterpret_cast<int*>(_fetchItemPtr + 0x010) &= ~0x18;
 
                     *reinterpret_cast<float*>(_fetchItemPtr + 0x200) = (float)YI::SEQUENCE::GetParamEx(_fetchItemPtr + 0x20);
-                    *reinterpret_cast<int*>(_fetchItemPtr + 0x1C8) = _selectorIndex * YI::SEQUENCE::GetParamCr(_fetchItemPtr + 0x20);
+                    *reinterpret_cast<int*>(_fetchItemPtr + 0x1C8) = NEWorIndex * YI::SEQUENCE::GetParamCr(_fetchItemPtr + 0x20);
 
                     Tz::MenuUtil::SetSprtParent(_fetchItemPtr, _constBackdrop);
                 }
@@ -682,7 +688,7 @@ extern "C"
                 if (*reinterpret_cast<char*>(*m_Info + 0x0C) > 0x00)
                 {
                     Tz::MenuCursor::DeleteAll();
-                    Tz::LightCur::FadeOut(*m_Light);
+                    // Tz::LightCur::FadeOut(*m_Light);
                 }
 
                 return *reinterpret_cast<char*>(*m_Info + 0x0C) != 0x00;
