@@ -1,0 +1,15 @@
+#pragma once
+
+#include <module_mgr.h>
+
+extern "C"
+{
+	namespace YS
+	{
+		class __declspec(dllexport) EFFECT
+		{
+			public:
+			static inline auto SystemPax = FindSymbol<char*>("\x48\x83\xEC\x20\x48\x8B\x0D\x00\x00\x00\x00\xBA\xFF\xFF\xFF\xFF\xE8\x00\x00\x00\x00\x45\x33\xC0\x48\x89\x05\x00\x00\x00\x00\x48\x8B\xC8\x41\x8D\x50\x12\xE8\x00\x00\x00\x00", "xxxxxxx????xxxxxx????xxxxxx????xxxxxxxx????", 0x46);
+		};
+	}
+}

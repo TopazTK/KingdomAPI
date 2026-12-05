@@ -9,6 +9,7 @@ extern "C"
 		class __declspec(dllexport) OBJ
 		{
 			public:
+			static inline auto start_effect_bind = FindSymbol<void(*)(char* obj, int id, int flag, int priority, char* bind_obj)>("\x48\x83\xEC\x38\x4C\x8D\x91\x80\x00\x00\x00\x49\x83\x3A\x00\x75\x07\x33\xC0\x48\x83\xC4\x38\xC3\x48\x8B\x44\x24\x60", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
 			static inline auto is_hit_attack = FindSymbol<bool(*)(char* obj)>("\x8B\x81\xB8\x09\x00\x00\xC1\xE8\x02\xA8\x01\x75\x21", "xxxxxxxxxxxxx");
 			static inline auto can_lockon = FindSymbol<bool(*)(char* obj)>("\x40\x53\x48\x83\xEC\x20\x48\x8B\xD9\xE8\x00\x00\x00\x00\xA9\xFA\xFF\xFF\xFF\x75\x05\x83\xF8\x04", "xxxxxxxxxx????xxxxxxxxxx");
 			static inline auto is_exist = FindSymbol<bool(*)(char* obj)>("\x48\x89\x5C\x24\x10\x57\x48\x81\xEC\xB0\x00\x00\x00\x48\x8B\xF9", "xxxxxxxxxxxxxxxx", 0x17);
