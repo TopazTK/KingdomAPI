@@ -8,7 +8,7 @@ extern "C"
 	{
 		class __declspec(dllexport) FILE
 		{
-		public:
+			public:
 			using ReadCallback = void(*)(int*, size_t, int*);
 
 			static inline auto GetSize = FindSymbol<size_t(*)(const char* fileName)>("\x40\x53\x48\x81\xEC\x30\x01\x00\x00\x48\x8B\x05\x00\x00\x00\x00\x48\x33\xC4\x48\x89\x84\x24\x20\x01\x00\x00\x48\x8D\x15\x00\x00\x00\x00", "xxxxxxxxxxxx????xxxxxxxxxxxxxx????");

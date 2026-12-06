@@ -8,7 +8,7 @@ extern "C"
 	{
 		class __declspec(dllexport) PartyInfo
 		{
-		public:
+			public:
 			static inline auto GetSheet = FindSymbol<char* (*)(char* partyInfo, int num)>("\x48\x63\xC2\x48\xFF\xC0\x48\xC1\xE0\x05\x48\x8B\x04\x08\xC3", "xxxxxxxxxxxxxxx");
 			static inline auto GetName = FindSymbol<char* (*)(char* partyInfo, int num)>("\x48\x63\xC2\x48\xC1\xE0\x05\x48\x8B\x44\x08\x10\xC3", "xxxxxxxxxxxxx");
 		};

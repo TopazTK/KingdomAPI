@@ -208,7 +208,6 @@
     <ClInclude Include="include\kingdom2\pc\egs.h" />
     <ClInclude Include="include\kingdom2\pc\steam.h" />
     <ClInclude Include="include\kingdom2\rikeda\pax.h" />
-    <ClInclude Include="include\kingdom2\rikeda\shake.h" />
     <ClInclude Include="include\kingdom2\sasa\event.h" />
     <ClInclude Include="include\kingdom2\tozawa\camp_menu.h" />
     <ClInclude Include="include\kingdom2\tozawa\cmenu_comm.h" />

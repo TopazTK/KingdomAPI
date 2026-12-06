@@ -2,8 +2,6 @@
 
 #include <module_mgr.h>
 
-using namespace std;
-
 extern "C"
 {
     namespace YS

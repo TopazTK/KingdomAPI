@@ -198,9 +198,6 @@
     <ClInclude Include="include\kingdom2\rikeda\pax.h">
       <Filter>kingdom2\rikeda</Filter>
     </ClInclude>
-    <ClInclude Include="include\kingdom2\rikeda\shake.h">
-      <Filter>kingdom2\rikeda</Filter>
-    </ClInclude>
     <ClInclude Include="include\kingdom2\sasa\event.h">
       <Filter>kingdom2\sasa</Filter>
     </ClInclude>

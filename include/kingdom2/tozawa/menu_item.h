@@ -8,7 +8,7 @@ extern "C"
 	{
 		class __declspec(dllexport) MenuItem
 		{
-		public:
+			public:
 			static inline auto m_LayFile = FindSymbol<char*>("\x48\x89\x5C\x24\x20\x56\x57\x41\x56\x48\x83\xEC\x30\xE8\x00\x00\x00\x00\x48\x8B\xC8\xE8\x00\x00\x00\x00", "xxxxxxxxxxxxxx????xxxx????", 0x62);
 			static inline auto m_pri = FindSymbol<int*>("\x48\x89\x5C\x24\x20\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\x4C\x8B\x3D", "xxxxxxxxxxxxxxxxxxxxxxx", 0x2B);
 			static inline auto init = FindSymbol<void (*)(char* alloc)>("\x40\x53\x48\x83\xEC\x20\xB9\x00\x00\x10\x00\xE8", "xxxxxxxxxxxx", 0x37);

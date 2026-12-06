@@ -8,7 +8,7 @@ extern "C"
     {
         class __declspec(dllexport) CmTop
         {
-        public:
+            public:
             static inline auto GetListBuffer = FindSymbol<char** (*)()>("\x40\x53\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\xE8", "xxxxxxxxxxxxxxx", 0x000E);
             static inline auto GetTopPlateSeqTbl = FindSymbol<short* (*)(int num)>("\x40\x53\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\xE8", "xxxxxxxxxxxxxxx", 0x007C);
             // static inline auto GetFontColorSeqNum = FindSymbol<int(*)(int num)>(FindSymbol<char*>("\x40\x53\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x50\xE8", "xxxxxxxxxxxxxxx", 0x022F), 0x0076);

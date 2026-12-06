@@ -8,7 +8,7 @@ extern "C"
 	{
 		class __declspec(dllexport) SelHist
 		{
-		public:
+			public:
 			static inline auto Create = FindSymbol<void(*)(int num, int msg)>("\x48\x89\x6C\x24\x18\x48\x89\x74\x24\x20\x41\x54\x41\x56\x41\x57\x48\x83\xEC\x40\x48\x8B\x2D", "xxxxxxxxxxxxxxxxxxxxxxx");
 			static inline auto isExist = FindSymbol<bool(*)(int num)>("\x48\x89\x5C\x24\x10\x57\x48\x83\xEC\x20\x8B\xF9\x48\x89\x74\x24", "xxxxxxxxxxxxxxxx");
 			static inline auto Leave = FindSymbol<void(*)(int num)>("\x48\x83\xEC\x28\x48\x8B\x15\x00\x00\x00\x00\x48\x85\xD2\x74\x6C\x48\x63\xC1", "xxxxxxx????xxxxxxxx");

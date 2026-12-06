@@ -9,7 +9,7 @@ extern "C"
 		class __declspec(dllexport) MISSION_COUNT
 		{
 			public:
-				static inline void(*destroy)(char* missionCount);
+			static inline void(*destroy)(char* missionCount);
 		};
 	}
 }
