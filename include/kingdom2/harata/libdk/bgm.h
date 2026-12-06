@@ -8,7 +8,7 @@ extern "C"
 	{
 		class __declspec(dllexport) BGM
 		{
-		public:
+			public:
 			static inline auto status = FindSymbol<char*>("\x40\x53\x48\x83\xEC\x30\x0F\xB6\x05", "xxxxxxxxx", 0x65);
 		};
 	}

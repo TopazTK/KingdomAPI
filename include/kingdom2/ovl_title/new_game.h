@@ -23,6 +23,7 @@
 #include <kingdom2/harata/libdk/sprite.h>
 #include <kingdom2/yasui/libys/message.h>
 #include <kingdom2/yasui/libys/playerparam.h>
+#include <kingdom2/ishi/layout.h>
 
 extern "C"
 {
@@ -123,14 +124,14 @@ extern "C"
                 if (*m_SeqTbl)
                 {
                     for (int i = Children.size(); i > 0x00; i--)
-                        // dk::SpriteMessage::Dispose(*m_SeqTbl + 0x660 + (0x440 * Children.size()) - 0x220 * i);
+                        dk::SpriteMessage::Dispose(*m_SeqTbl + 0x660 + (0x440 * Children.size()) - 0x220 * i);
 
                     for (int i = Children.size(); i > 0x00; i--)
-                        // dk::SpriteMessage::Dispose(*m_SeqTbl + 0x660 + (0x220 * Children.size()) - 0x220 * i);
+                        dk::SpriteMessage::Dispose(*m_SeqTbl + 0x660 + (0x220 * Children.size()) - 0x220 * i);
 
-                    // dk::SpriteMessage::Dispose(*m_SeqTbl + 0x440);
-                    // dk::SpriteMessage::Dispose(*m_SeqTbl + 0x220);
-                    // dk::SpriteMessage::Dispose(*m_SeqTbl);
+                    dk::SpriteMessage::Dispose(*m_SeqTbl + 0x440);
+                    dk::SpriteMessage::Dispose(*m_SeqTbl + 0x220);
+                    dk::SpriteMessage::Dispose(*m_SeqTbl);
 
                     delete[] *m_SeqTbl;
                     delete[] *m_Info;
@@ -177,30 +178,35 @@ extern "C"
                 Tz::MenuItem::init(_fetchAllocMenu);
 
                 auto _fetchLayoutFile = Title::TitleFn::GetLayFile();
-                // auto _fetchLayoutBinarc = Tz::LayFile::getFileAddress(_fetchLayoutFile);
+                auto _fetchLayoutBinarc = Tz::LayFile::getFileAddress(_fetchLayoutFile);
 
-                // Tz::LayFile::buildData(Tz::MenuItem::m_LayFile, _fetchLayoutBinarc);
+                Tz::LayFile::buildData(Tz::MenuItem::m_LayFile, _fetchLayoutBinarc);
 
                 *m_Lay = Tz::Layout::Alloc(0xF8);
 
-                // if (*m_Lay)
-                    // Tz::Layout::NEW(*m_Lay);
+                if (*m_Lay)
+                {
+                    *reinterpret_cast<char***>(*m_Lay) = Tz::Layout::VTABLE_LAYOUT;
+
+                    YI::IMAGE_FREEZE::Constructor(*m_Lay + 0x20);
+                    YI::LAYOUT::Constructor(*m_Lay + 0x50);
+                }
 
                 *m_MenuPtr = Tz::Select::Alloc(0x48);
                 *m_SelPtr = Tz::Select::Alloc(0x48);
 
                 if (*m_MenuPtr)
-                    Tz::Select::NEW(*m_MenuPtr, 0x04, true);
+                    Tz::Select::Constructor(*m_MenuPtr, 0x04, true);
 
                 if (*m_SelPtr)
-                    Tz::Select::NEW(*m_SelPtr, 0x02, true);
+                    Tz::Select::Constructor(*m_SelPtr, 0x02, true);
 
                 Tz::Select::SetMoveKey(*m_SelPtr, 0x80, 0x40, 0x00, 0x00);
 
                 *m_Light = new char[0x220]();
 
                 if (*m_Light)
-                    Tz::LightCur::NEW(*m_Light);
+                    Tz::LightCur::Constructor(*m_Light);
 
                 m_Config = new int[0x40]();
 
@@ -209,15 +215,15 @@ extern "C"
 
                 if (*m_SeqTbl)
                 {
-                    // dk::SpriteMessage::_SpriteMessage(*m_SeqTbl);
-                    // dk::SpriteMessage::_SpriteMessage(*m_SeqTbl + 0x220);
-                    // dk::SpriteMessage::_SpriteMessage(*m_SeqTbl + 0x440);
+                    dk::SpriteMessage::Constructor(*m_SeqTbl);
+                    dk::SpriteMessage::Constructor(*m_SeqTbl + 0x220);
+                    dk::SpriteMessage::Constructor(*m_SeqTbl + 0x440);
 
-                    // for (int i = 0; i < Children.size(); i++)
-                        // dk::SpriteMessage::_SpriteMessage(*m_SeqTbl + 0x660 + 0x220 * i);
+                    for (int i = 0; i < Children.size(); i++)
+                        dk::SpriteMessage::Constructor(*m_SeqTbl + 0x660 + 0x220 * i);
 
-                    // for (int i = 0; i < Children.size(); i++)
-                        // dk::SpriteMessage::_SpriteMessage(*m_SeqTbl + 0x660 + (0x220 * Children.size()) + 0x220 * i);
+                    for (int i = 0; i < Children.size(); i++)
+                        dk::SpriteMessage::Constructor(*m_SeqTbl + 0x660 + (0x220 * Children.size()) + 0x220 * i);
                 }
 
                 *reinterpret_cast<char*>(*m_Info + 0x0C) = 0x00;
@@ -231,7 +237,7 @@ extern "C"
                 if (*reinterpret_cast<char*>(*m_Info + 0x0C) > 0x00)
                 {
                     Tz::MenuCursor::DeleteAll();
-                    // Tz::LightCur::FadeOut(*m_Light);
+                    Tz::LightCur::FadeOut(*m_Light);
                 }
 
                 if (Tz::MenuCursor::isExist(0x00) || *reinterpret_cast<int*>(*m_Info + 0x04) != 0x01)
@@ -240,12 +246,12 @@ extern "C"
                     {
                         case 0x02:
                             Tz::MenuCursor::DeleteAll();
-                            // Tz::LightCur::FadeOut(*m_Light);
+                            Tz::LightCur::FadeOut(*m_Light);
                             break;
 
                         case 0x00:
                             Tz::MenuCursor::DeleteAll();
-                            // Tz::LightCur::Leave(*m_Light);
+                            Tz::LightCur::Leave(*m_Light);
                             break;
                     }
                 }
@@ -295,12 +301,12 @@ extern "C"
                 if (!dk::Obj2D::isExist(*m_Lay))
                 {
                     auto _fetchLayFile = Title::TitleFn::GetLayFile();
-                    // auto _fetchLayout = Tz::LayFile::getLadAddress(_fetchLayFile, 0x00);
-                    // auto _fetchFreeze = Tz::LayFile::getImzAddress(_fetchLayFile, 0x00);
+                    auto _fetchLayout = Tz::LayFile::getLadAddress(_fetchLayFile, 0x00);
+                    auto _fetchFreeze = Tz::LayFile::getImzAddress(_fetchLayFile, 0x00);
 
-                    // Tz::Layout::create(*m_Lay, 0x7532, _fetchLayout, _fetchFreeze, 0x09, 0x00);
-                    // Tz::Layout::setNextNum(*m_Lay, -1);
-                    // Tz::Layout::SetImageCache(*m_Lay);
+                    Tz::Layout::create(*m_Lay, 0x7532, _fetchLayout, _fetchFreeze, 0x09, 0x00);
+                    Tz::Layout::setNextNum(*m_Lay, -1);
+                    Tz::Layout::SetImageCache(*m_Lay);
                 }
 
                 if (!dk::Obj2D::isExist(*m_SeqTbl))
@@ -688,7 +694,7 @@ extern "C"
                 if (*reinterpret_cast<char*>(*m_Info + 0x0C) > 0x00)
                 {
                     Tz::MenuCursor::DeleteAll();
-                    // Tz::LightCur::FadeOut(*m_Light);
+                    Tz::LightCur::FadeOut(*m_Light);
                 }
 
                 return *reinterpret_cast<char*>(*m_Info + 0x0C) != 0x00;
