@@ -55,18 +55,9 @@ static unsigned char* FetchDisplacement(unsigned char* instruction)
         auto _isImm32 = !_isPrefixed && (_fetchOpcode == 0x69 || _fetchOpcode == 0x81 || _fetchOpcode == 0xC7 || _fetchOpcode == 0xF7);
 
         auto _fetchDisp = _isDisp08 ? *reinterpret_cast<char*>(instruction + _fetchOffset) : *reinterpret_cast<int*>(instruction + _fetchOffset);
+        auto _fetchReturn = instruction + _fetchOffset + _fetchDisp + sizeof(_fetchDisp);
 
-        if (_isImm08)
-            return instruction + _fetchOffset + _fetchDisp + sizeof(_fetchDisp) + 0x01;
-
-        else if (_isImm16)
-            return instruction + _fetchOffset + _fetchDisp + sizeof(_fetchDisp) + 0x02;
-
-        else if (_isImm32)
-            return instruction + _fetchOffset + _fetchDisp + sizeof(_fetchDisp) + 0x04;
-
-        else
-            return instruction + _fetchOffset + _fetchDisp + sizeof(_fetchDisp);
+        return _fetchReturn + _isImm08 + (_isImm16 * 0x02) + (_isImm32 * 0x04);
     }
 
     else
