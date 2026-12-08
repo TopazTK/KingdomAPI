@@ -387,7 +387,7 @@
     <ClInclude Include="include\kingdom2\yasui\libys\weapon.h">
       <Filter>kingdom2\yasui\libys</Filter>
     </ClInclude>
-    <ClInclude Include="include\axa\common\axaresourceman.h">
+    <ClInclude Include="include\axa\common\axaresource.h">
       <Filter>axa\common</Filter>
     </ClInclude>
     <ClInclude Include="include\module_mgr.h" />
@@ -417,6 +417,33 @@
     </ClInclude>
     <ClInclude Include="include\kingdom2\yasui\libys\btlobj.h">
       <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\worldmap\libretto.h">
+      <Filter>kingdom2\worldmap</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\next_exp.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\get_munny.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\levelup_info.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\radar.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\objentry.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\voice.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\party.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\axa\common\axasound.h">
+      <Filter>axa\common</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

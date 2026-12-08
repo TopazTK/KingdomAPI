@@ -12,6 +12,7 @@
 
 #include <Windows.h>
 #include <Psapi.h>
+#include <bitset>
 
 using namespace std;
 
@@ -20,53 +21,73 @@ static unsigned char* moduleEnd;
 
 static unsigned char* FetchDisplacement(unsigned char* instruction)
 {
-    auto _isCall = instruction[0x00] == 0xE8 || instruction[0x00] == 0xE9;
+    auto _isPrefixed = instruction[0x00] >= 0x64 && instruction[0x00] <= 0x67;
+    auto _isContainREX = (instruction[_isPrefixed] & 0xF0) == 0x40;
+    auto _isOpcodeWide = instruction[_isPrefixed + _isContainREX] == 0x0F;
+    auto _fetchOpcode = instruction[_isPrefixed + _isContainREX + _isOpcodeWide];
 
-    if (_isCall)
-        return *reinterpret_cast<int*>(instruction + 0x01) + instruction + 0x05;
+    auto _fetchValueREX = bitset<4>(instruction[_isPrefixed] & 0x0F);
+    auto _fetchModResult = false;
 
-    auto _isOverride = instruction[0x00] == 0x66;
-    auto _isPrefixed = (instruction[_isOverride] & 0xF0) == 0x40 && instruction[_isOverride] & 0x0C;
+    if (_isOpcodeWide)
+        _fetchModResult = (_fetchOpcode & 0xF0) != 0x80;
 
-    auto _isWideOpcode = instruction[_isOverride + _isPrefixed] == 0x0F;
+    else
+        _fetchModResult = _fetchModResult = (_fetchOpcode & 0xF0) != 0x70 && (_fetchOpcode & 0xBC) != 0xA0 && (_fetchOpcode & 0xFE) != 0xE8 && _fetchOpcode != 0xEB;
 
-    auto _isLoadAddress = instruction[_isOverride + _isPrefixed] == 0x8D;
-
-    auto _isMoveRegister = instruction[_isOverride + _isPrefixed] == 0x8B || instruction[_isOverride + _isPrefixed] == 0x89 || instruction[_isOverride + _isPrefixed] == 0x88;
-    auto _isMoveImmediate = instruction[_isOverride + _isPrefixed] == 0xC6 || instruction[_isOverride + _isPrefixed] == 0xC7;
-
-    auto _isCompareRegister = instruction[_isOverride + _isPrefixed] == 0x38 || instruction[_isOverride + _isPrefixed] == 0x39;
-    auto _isCompareImmediate = instruction[_isOverride + _isPrefixed] == 0x80 || instruction[_isOverride + _isPrefixed] == 0x83;
-
-    auto _isMoveExtend = _isWideOpcode && (instruction[_isOverride + _isPrefixed + _isWideOpcode] == 0xB6 || instruction[_isOverride + _isPrefixed + _isWideOpcode] == 0xB7);
-    auto _isCompareFloating = _isWideOpcode && instruction[_isOverride + _isPrefixed + _isWideOpcode] == 0x2F;
-
-    auto _fetchDispOffset = instruction + _isOverride + _isPrefixed + _isWideOpcode + 0x02;
-
-    if (_isLoadAddress || _isMoveRegister || _isCompareRegister || _isCompareFloating || _isMoveExtend)
+    if (_fetchModResult)
     {
-        auto _fetchEnsure = instruction[_isOverride + _isPrefixed + _isWideOpcode + 0x01];
+        auto _fetchModRM = bitset<8>(instruction[_isPrefixed + _isContainREX + _isOpcodeWide + 0x01]);
 
-        if ((_fetchEnsure & 0x05 || _fetchEnsure & 0x0D) && _fetchEnsure <= 0x3D)
-            return *reinterpret_cast<int*>(_fetchDispOffset) + _fetchDispOffset + 0x04;
-    }
+        auto _isRelativeRIP = !_fetchModRM[0x07] && !_fetchModRM[0x06] && _fetchModRM[0x02] && !_fetchModRM[0x01] && _fetchModRM[0x00];
+        auto _isContainSIB = !(_fetchModRM[0x07] && _fetchModRM[0x06]) && _fetchModRM[0x02] && !_fetchModRM[0x01] && !_fetchModRM[0x00];
 
-    else if (_isMoveImmediate && instruction[_isOverride + _isPrefixed + _isWideOpcode + 0x01] == 0x05)
-    {
-        auto _variableSize = instruction[_isOverride + _isPrefixed + _isWideOpcode] == 0xC6 || instruction[_isOverride + _isPrefixed + _isWideOpcode] == 0x80 ? 0x01 : (_isOverride ? 0x02 : 0x04);
-        return *reinterpret_cast<int*>(_fetchDispOffset) + _fetchDispOffset + 0x04 + (_variableSize);
-    }
+        auto _isDisp08 = !_fetchModRM[0x07] && _fetchModRM[0x06];
+        auto _isDisp32 = _fetchModRM[0x07] && !_fetchModRM[0x06];
 
-    else if (_isCompareImmediate)
-    {
-        auto _fetchEnsure = instruction[_isOverride + _isPrefixed + _isWideOpcode + 0x01];
+        auto _fetchOffset = _isPrefixed + _isContainREX + _isOpcodeWide + 0x02 + _isContainSIB;
 
-        if ((_fetchEnsure & 0x05 || _fetchEnsure & 0x0D) && _fetchEnsure <= 0x3D)
-            return *reinterpret_cast<int*>(_fetchDispOffset) + _fetchDispOffset + 0x04 + 0x01;
+        if (!_isRelativeRIP && !_isDisp08 && !_isDisp32)
+            return nullptr;
+
+        auto _isImm08 = _fetchOpcode == 0x6B || _fetchOpcode == 0x80 || _fetchOpcode == 0x83 || _fetchOpcode == 0xC0 || _fetchOpcode == 0xC1 || _fetchOpcode == 0xC6 || _fetchOpcode == 0xF6;
+        auto _isImm16 = _isPrefixed && (_fetchOpcode == 0x69 || _fetchOpcode == 0x81 || _fetchOpcode == 0xC7 || _fetchOpcode == 0xF7);
+        auto _isImm32 = !_isPrefixed && (_fetchOpcode == 0x69 || _fetchOpcode == 0x81 || _fetchOpcode == 0xC7 || _fetchOpcode == 0xF7);
+
+        auto _fetchDisp = _isDisp08 ? *reinterpret_cast<char*>(instruction + _fetchOffset) : *reinterpret_cast<int*>(instruction + _fetchOffset);
+
+        if (_isImm08)
+            return instruction + _fetchOffset + _fetchDisp + sizeof(_fetchDisp) + 0x01;
+
+        else if (_isImm16)
+            return instruction + _fetchOffset + _fetchDisp + sizeof(_fetchDisp) + 0x02;
+
+        else if (_isImm32)
+            return instruction + _fetchOffset + _fetchDisp + sizeof(_fetchDisp) + 0x04;
+
+        else
+            return instruction + _fetchOffset + _fetchDisp + sizeof(_fetchDisp);
     }
 
     else
-        return nullptr;
+    {
+        auto _fetchOffset = _isPrefixed + _isContainREX + _isOpcodeWide + 0x01;
+        auto _isRel08 = (_fetchOpcode & 0xF0) == 0x70 || _fetchOpcode == 0xE3 || _fetchOpcode == 0xEB;
+        auto _isRel32 = (_fetchOpcode & 0xFE) == 0xE8 || (_isOpcodeWide && (_fetchOpcode & 0xF0) == 0x80) || (!_isPrefixed && _fetchOpcode >= 0xA0 && _fetchOpcode <= 0xA3);
+        auto _isRel64 = _isPrefixed && _fetchOpcode >= 0xA0 && _fetchOpcode <= 0xA3;
+
+        if (_isRel08)
+            return instruction + _fetchOffset + *reinterpret_cast<char*>(instruction + _fetchOffset) + 0x01;
+
+        else if (_isRel32)
+            return instruction + _fetchOffset + *reinterpret_cast<int*>(instruction + _fetchOffset) + 0x04;
+
+        else if (_isRel64)
+            return instruction + _fetchOffset + *reinterpret_cast<long long*>(instruction + _fetchOffset) + 0x08;
+
+        else
+            return nullptr;
+    }
 }
 
 template <typename T>

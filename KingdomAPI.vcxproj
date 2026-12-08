@@ -161,7 +161,8 @@
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="include\axa\common\axaresourceman.h" />
+    <ClInclude Include="include\axa\common\axaresource.h" />
+    <ClInclude Include="include\axa\common\axasound.h" />
     <ClInclude Include="include\kingdom2\common\app.h" />
     <ClInclude Include="include\kingdom2\common\area.h" />
     <ClInclude Include="include\kingdom2\common\field.h" />
@@ -178,14 +179,18 @@
     <ClInclude Include="include\kingdom2\harata\libdk\face.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\field2dd.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\gauge.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\get_munny.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\information.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\info_base.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\jumpeffect.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\levelup_info.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\lockon.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\mask.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\message_info.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\missiongauge_info.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\next_exp.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\obj2d.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\radar.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\scis.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\softreset.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\sprite.h" />
@@ -233,6 +238,7 @@
     <ClInclude Include="include\kingdom2\tozawa\select.h" />
     <ClInclude Include="include\kingdom2\tozawa\sel_hist.h" />
     <ClInclude Include="include\kingdom2\tozawa\unit_load.h" />
+    <ClInclude Include="include\kingdom2\worldmap\libretto.h" />
     <ClInclude Include="include\kingdom2\worldmap\lockoncamera.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\antiform.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\areainfo.h" />
@@ -267,6 +273,8 @@
     <ClInclude Include="include\kingdom2\yasui\libys\mission.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\mission2d.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\obj.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\objentry.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\party.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\player.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\playerparam.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\pref.h" />
@@ -277,6 +285,7 @@
     <ClInclude Include="include\kingdom2\yasui\libys\sora.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\status.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\target.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\voice.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\weapon.h" />
     <ClInclude Include="include\module_mgr.h" />
   </ItemGroup>
