@@ -1,7 +1,5 @@
 #pragma once
 
-
-
 #include <module_mgr.h>
 
 extern "C"

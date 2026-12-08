@@ -186,7 +186,7 @@ extern "C"
 
                 if (*m_Lay)
                 {
-                    *reinterpret_cast<char***>(*m_Lay) = Tz::Layout::VTABLE_LAYOUT;
+                    *reinterpret_cast<char***>(*m_Lay) = Tz::Layout::VTABLE;
 
                     YI::IMAGE_FREEZE::Constructor(*m_Lay + 0x20);
                     YI::LAYOUT::Constructor(*m_Lay + 0x50);

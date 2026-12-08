@@ -4,8 +4,8 @@
 
 extern "C"
 {
-	namespace dk {
-
+	namespace dk 
+	{
 		class __declspec(dllexport) MISSION_GAUGE
 		{
 			public:

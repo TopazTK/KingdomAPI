@@ -2,10 +2,10 @@
 
 #include <module_mgr.h>
 
+#include <axa/common/axaresource.h>
 #include <kingdom2/pc/converter.h>
 #include <kingdom2/common/saveram.h>
 #include <kingdom2/yasui/libys/file.h>
-#include <axa/common/axaresourceman.h>
 
 extern "C"
 {
@@ -53,7 +53,7 @@ extern "C"
 
 							if (_fetchSize != 0x00 && !_fetchDuplicate)
 							{
-								auto _fetchConfig = *reinterpret_cast<const short*>(SAVERAM::SaveRam + 0x41A6);
+								auto _fetchConfig = *reinterpret_cast<short*>(SAVERAM::SaveRam + 0x41A6);
 
 								string _encodedRegion = _fetchConfig & 0x0004 ? "jp" :
 													   (_fetchConfig & 0x0008 ? "es" :

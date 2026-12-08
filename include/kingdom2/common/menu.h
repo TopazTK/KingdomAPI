@@ -6,7 +6,7 @@ extern "C"
 {
 	class __declspec(dllexport) MENU
 	{
-	public:
+		public:
 		static inline auto isRunning = FindSymbol<bool(*)()>("\x48\x89\x5C\x24\x08\x57\x48\x83\xEC\x40\x8B\x41\x18\x48\x8B\xD9", "xxxxxxxxxxxxxxxx", 0x2D);
 		static inline auto GetAllocator = FindSymbol<char* (*)()>("\x40\x53\x48\x83\xEC\x20\xB9\x00\x00\x10\x00\xE8", "xxxxxxxxxxxx", 0x24);
 
