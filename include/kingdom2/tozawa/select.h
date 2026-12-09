@@ -31,49 +31,11 @@ extern "C"
 			static inline auto Dispose = FindSymbol<void (*)(char* select)>("\x48\x89\x5C\x24\x08\x57\x48\x83\xEC\x20\x48\x8B\xD9\x48\x8B\x89\x48\x03\x00\x00", "xxxxxxxxxxxxxxxxxxxx", 0x5F);
 			static inline auto Free = FindSymbol<void (*)(char* alloc)>("\x48\x89\x5C\x24\x08\x57\x48\x83\xEC\x20\x48\x8B\xD9\x48\x8B\x89\x48\x03\x00\x00", "xxxxxxxxxxxxxxxxxxxx", 0x67);
 			static inline auto End = FindSymbol<void (*)()>("\x48\x83\xEC\x28\xE8\x00\x00\x00\x00\x84\xC0\x74\x05\xE8\x00\x00\x00\x00\x0F\xB6\x05\x00\x00\x00\x00\x84\xC0\x74\x0D\xFE\xC8\x88\x05", "xxxxx????xxxxx????xxx????xxxxxxxx");
-		
-			static short GetCurrent(char* select)
-			{
-				return *reinterpret_cast<short*>(select);
-			}
-
-			static char* GetCurrentItemPtr(char* select)
-			{
-				auto _fetchIndex = GetCurrent(select);
-				auto _fetchPointer = *reinterpret_cast<char**>(select + 0x28);
-
-				return *reinterpret_cast<char**>(_fetchPointer + _fetchIndex * 0x08);
-			}
-
-			static int GetItemMax(char* select)
-			{
-				return *reinterpret_cast<short*>(select + 0x04);
-			}
-
-			static void SetMoveKey(char* select, uint16_t up, uint16_t down, uint16_t left, uint16_t right)
-			{
-				*reinterpret_cast<uint16_t*>(select + 0x0C) = right;
-				*reinterpret_cast<uint16_t*>(select + 0x0A) = left;
-				*reinterpret_cast<uint16_t*>(select + 0x06) = up;
-				*reinterpret_cast<uint16_t*>(select + 0x08) = down;
-			}
-
-			static bool isCursorMove(char* select)
-			{
-				short _fetchPrevious = -1;
-				auto _fetchCurrent = *reinterpret_cast<short*>(select + 0x02);
-
-				if (_fetchCurrent < 0x00)
-					return false;
-
-				if (*reinterpret_cast<short*>(select + 0x16) < 0x00)
-					_fetchPrevious = (*reinterpret_cast<short*>(select) + *reinterpret_cast<short*>(select + 0x12)) % *reinterpret_cast<short*>(select + 0x16);
-
-				else
-					_fetchPrevious = *reinterpret_cast<short*>(select) + *reinterpret_cast<short*>(select + 0x12);
-
-				return _fetchPrevious != _fetchCurrent;
-			}
+			static inline auto GetCurrent = FindSymbol<short(*)(char* select)>("\x48\x89\x5C\x24\x10\x57\x48\x83\xEC\x40\x48\x8B\x05\x00\x00\x00\x00\x80\x78\x0C\x00\x74\x18\xE8\x00\x00\x00\x00", "xxxxxxxxxxxxx????xxxxxxx????", 0x163);
+			static inline auto GetCurrentItemPtr = FindSymbol<char*(*)(char* select)>("\x48\x89\x5C\x24\x10\x57\x48\x83\xEC\x40\x48\x8B\x05\x00\x00\x00\x00\x80\x78\x0C\x00\x74\x18\xE8\x00\x00\x00\x00", "xxxxxxxxxxxxx????xxxxxxx????", 0x8D);
+			static inline auto GetItemMax = FindSymbol<int(*)(char* select)>("\x48\x83\xEC\x38\x48\x8B\x0D\x00\x00\x00\x00\x48\x89\x5C\x24\x40\x48\x85\xC9\x74\x27\xE8\x00\x00\x00\x00", "xxxxxxx????xxxxxxxxxxx????", 0x15);
+			static inline auto SetMoveKey = FindSymbol<void(*)(char* select, short up, short down, short left, short right)>("\x48\x89\x5C\x24\x20\x56\x57\x41\x56\x48\x83\xEC\x30\xE8\x00\x00\x00\x00\x48\x8B\xC8\xE8\x00\x00\x00\x00", "xxxxxxxxxxxxxx????xxxx????", 0x118);
+			static inline auto isCursorMove = FindSymbol<bool(*)(char* select)>("\x44\x0F\xB7\x41\x02\x66\x45\x85", "xxxxxxxx");
 		};
 	}
 }
