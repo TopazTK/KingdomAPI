@@ -144,10 +144,9 @@ static void ReplaceFunction(const char* pattern, const char* mask, void* functio
             }
 
             if (_isProper)
-            {
                 memset(_fetchTarget, 0x90, _fetchAligned - _fetchTarget);
-                break;
-            }
+                
+            break;
         }
     }
 
@@ -182,6 +181,64 @@ extern "C"
             auto _fetchModule = GetModuleHandle(L"KingdomAPI.dll");
 
             return *reinterpret_cast<void**>(GetProcAddress(_fetchModule, _fetchName.c_str()));
+        };
+
+        static bool RerouteFunction(const char* rawName, void* function)
+        {
+            #pragma comment(linker, "/EXPORT:_rerouteFunction=" __FUNCDNAME__)
+
+            auto _fetchNameRAW = string_view(rawName);
+            auto _fetchObject = _fetchNameRAW.find("1?");
+
+            if (_fetchObject == string_view::npos)
+                return false;
+
+            auto _fetchBegin = _fetchObject + 1;
+            auto _fetchEnd = _fetchNameRAW.rfind("@@YA");
+
+            if (_fetchEnd == string_view::npos || _fetchEnd < _fetchBegin)
+                return false;
+
+            auto _fetchName = string(_fetchNameRAW.substr(_fetchBegin, _fetchEnd - _fetchBegin));
+            auto _fetchModule = GetModuleHandle(L"KingdomAPI.dll");
+
+            auto _fetchTarget = *reinterpret_cast<unsigned char**>(GetProcAddress(_fetchModule, _fetchName.c_str()));
+
+            auto _fetchSource = reinterpret_cast<unsigned char*>(function);
+            auto _fetchOffset = *reinterpret_cast<int*>(_fetchSource + 0x01);
+
+            for (auto _currPtr = _fetchTarget; _currPtr < moduleEnd; _currPtr++)
+            {
+                if (*_currPtr == 0xC3)
+                {
+                    auto _isProper = true;
+
+                    auto _fetchInteger = reinterpret_cast<long long>(_currPtr);
+                    auto _fetchAligned = reinterpret_cast<unsigned char*>((_fetchInteger & ~0x0F) + (_fetchInteger & 0x0F));
+
+                    for (auto _fetchPtr = _currPtr + 0x01; _fetchPtr < _fetchAligned; _fetchPtr++)
+                    {
+                        if (*_fetchPtr != 0xCC)
+                        {
+                            _isProper = false;
+                            break;
+                        }
+                    }
+
+                    if (_isProper)
+                        memset(_fetchTarget, 0x90, _fetchAligned - _fetchTarget);
+                        
+                    break;
+                }
+            }
+
+            *reinterpret_cast<short*>(_fetchTarget) = 0x25FF;
+            *reinterpret_cast<int*>(_fetchTarget + 0x02) = 0x00;
+
+            *reinterpret_cast<void**>(_fetchTarget + 0x06) = _fetchSource + _fetchOffset + 0x05;
+            *(_fetchTarget + 0x0E) = 0xC3;
+
+            return true;
         }
     };
 }
