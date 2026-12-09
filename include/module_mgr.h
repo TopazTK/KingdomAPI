@@ -130,7 +130,9 @@ static void ReplaceFunction(const char* pattern, const char* mask, void* functio
         if (*_currPtr == 0xC3)
         {
             auto _isProper = true;
-            auto _fetchAligned = _currPtr + (reinterpret_cast<long long>(_currPtr) & 0x0F);
+
+            auto _fetchInteger = reinterpret_cast<long long>(_currPtr);
+            auto _fetchAligned = reinterpret_cast<unsigned char*>((_fetchInteger & ~0x0F) + (_fetchInteger & 0x0F));
 
             for (auto _fetchPtr = _currPtr + 0x01; _fetchPtr < _fetchAligned; _fetchPtr++)
             {
@@ -142,9 +144,10 @@ static void ReplaceFunction(const char* pattern, const char* mask, void* functio
             }
 
             if (_isProper)
+            {
                 memset(_fetchTarget, 0x90, _fetchAligned - _fetchTarget);
-
-            break;
+                break;
+            }
         }
     }
 

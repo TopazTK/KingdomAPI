@@ -348,9 +348,6 @@
     <ClInclude Include="include\kingdom2\yasui\libys\mission.h">
       <Filter>kingdom2\yasui\libys</Filter>
     </ClInclude>
-    <ClInclude Include="include\kingdom2\yasui\libys\mission2d.h">
-      <Filter>kingdom2\yasui\libys</Filter>
-    </ClInclude>
     <ClInclude Include="include\kingdom2\yasui\libys\obj.h">
       <Filter>kingdom2\yasui\libys</Filter>
     </ClInclude>

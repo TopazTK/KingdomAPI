@@ -271,7 +271,6 @@
     <ClInclude Include="include\kingdom2\yasui\libys\message.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\messagedraw.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\mission.h" />
-    <ClInclude Include="include\kingdom2\yasui\libys\mission2d.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\obj.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\objentry.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\party.h" />
