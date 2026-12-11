@@ -1,9 +1,5 @@
 #include "module_mgr.h"
-
-#include "kingdom2/common/app.h"
-#include "kingdom2/common/win/taskwin.h"
-#include "kingdom2/ovl_title/new_game.h"
-#include "kingdom2/yasui/libys/message.h"
+#include "main.h"
 
 using namespace std;
 
