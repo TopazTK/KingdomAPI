@@ -258,6 +258,7 @@
     <ClInclude Include="include\kingdom2\yasui\libys\friend.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\gacha.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\hardpad.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\history.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\indication.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\item.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\itemparam.h" />
@@ -287,6 +288,7 @@
     <ClInclude Include="include\kingdom2\yasui\libys\voice.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\weapon.h" />
     <ClInclude Include="include\module_mgr.h" />
+    <ClInclude Include="main.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

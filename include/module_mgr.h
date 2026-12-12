@@ -118,37 +118,49 @@ static T FindSymbol(const char* pattern, const char* mask, int offset = 0x00)
     return T{};
 }
 
-static void ReplaceFunction(const char* pattern, const char* mask, void* function)
+static void ReplaceFunction(const char* pattern, const char* mask, void* function, bool ignoreSize = false)
 {
     auto _fetchTarget = FindSymbol<unsigned char*>(pattern, mask);
 
     auto _fetchSource = reinterpret_cast<unsigned char*>(function);
     auto _fetchOffset = *reinterpret_cast<int*>(_fetchSource + 0x01);
 
-    for (auto _currPtr = _fetchTarget; _currPtr < moduleEnd; _currPtr++)
+    if (!ignoreSize)
     {
-        if (*_currPtr == 0xC3)
+        for (auto _currPtr = _fetchTarget; _currPtr < moduleEnd; _currPtr++)
         {
-            auto _isProper = true;
-
-            auto _fetchInteger = reinterpret_cast<long long>(_currPtr);
-            auto _fetchAligned = reinterpret_cast<unsigned char*>((_fetchInteger & ~0x0F) + (_fetchInteger & 0x0F));
-
-            for (auto _fetchPtr = _currPtr + 0x01; _fetchPtr < _fetchAligned; _fetchPtr++)
+            if (*_currPtr == 0xC3)
             {
-                if (*_fetchPtr != 0xCC)
+                auto _isProper = true;
+
+                auto _fetchInteger = reinterpret_cast<long long>(_currPtr);
+
+                auto _discardNibble = _fetchInteger & ~0x0F;
+                auto _fetchNibble = _fetchInteger & 0x0F;
+                auto _fetchDifference = 0x10 - _fetchNibble;
+
+                auto _fetchAligned = reinterpret_cast<unsigned char*>(_discardNibble + _fetchDifference + _fetchNibble);
+
+                for (auto _fetchPtr = _currPtr + 0x01; _fetchPtr < _fetchAligned; _fetchPtr++)
                 {
-                    _isProper = false;
+                    if (*_fetchPtr != 0xCC)
+                    {
+                        _isProper = false;
+                        break;
+                    }
+                }
+
+                if (_isProper)
+                {
+                    memset(_fetchTarget, 0x90, _fetchAligned - _fetchTarget);
                     break;
                 }
             }
-
-            if (_isProper)
-                memset(_fetchTarget, 0x90, _fetchAligned - _fetchTarget);
-                
-            break;
         }
     }
+
+    else
+        memset(_fetchTarget, 0x90, 0x10);
 
     *reinterpret_cast<short*>(_fetchTarget) = 0x25FF;
     *reinterpret_cast<int*>(_fetchTarget + 0x02) = 0x00;

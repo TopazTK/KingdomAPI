@@ -164,6 +164,7 @@ extern "C"
         private:
             static bool _init()
             {
+
                 auto _readRequestSub = FindSymbol<char*>("\x4D\x8D\x47\x08\x48\x8D\x15\x00\x00\x00\x00\x48\x8D\x0D\x00\x00\x00\x00\xE8\x00\x00\x00\x00\xE8\x00\x00\x00\x00\x85\xC0\x74\x00\xE8\x00\x00\x00\x00", "xxxxxxx????xxx????x????x????xxx?x????");
                 auto _cacheBuffStatus = FindSymbol<char*>("\x4C\x8D\x46\x08\x48\x8D\x15\x00\x00\x00\x00\x48\x8D\x0D\x00\x00\x00\x00\xE8\x00\x00\x00\x00\xE8\x00\x00\x00\x00\x85\xC0\x74\x00\xE8\x00\x00\x00\x00", "xxxxxxx????xxx????x????x????xxx?x????");
 
@@ -176,7 +177,9 @@ extern "C"
 
                 // lea rcx, [r15]
                 *reinterpret_cast<int*>(_readRequestSub) = 0x900F8D49;
-                *reinterpret_cast<int*>(_cacheBuffStatus) = 0x900F8D49;
+
+                // lea rcx, [rsi]
+                *reinterpret_cast<int*>(_cacheBuffStatus) = 0x900E8D48;
 
                 // xor rdx, rdx
                 *reinterpret_cast<int*>(_readRequestSub + 0x03) = 0x90D23148;
@@ -207,8 +210,10 @@ extern "C"
                 memset(_readRequestSub + 0xCA, 0x90, 0x62);
                 memset(_cacheBuffStatus + 0xDA, 0x90, 0x62);
 
+                // lea rcx, [r15]
+                *reinterpret_cast<int*>(_readRequestSub + 0xCA) = 0x900F8D49;
+
                 // lea rcx, [rsi]
-                *reinterpret_cast<int*>(_readRequestSub + 0xCA) = 0x900E8D48;
                 *reinterpret_cast<int*>(_cacheBuffStatus + 0xDA) = 0x900E8D48;
 
                 // xor rdx, rdx
@@ -218,10 +223,10 @@ extern "C"
                 // call [YS::OBJENTRY::get_apdx]
 
                 *(_readRequestSub + 0xCA + 0x06) = 0xE8;
-                *reinterpret_cast<int*>(_readRequestSub + 0xCA + 0x07) = _fetchMdlxPtr - (_readRequestSub + 0x0B);
+                *reinterpret_cast<int*>(_readRequestSub + 0xCA + 0x07) = _fetchApdxPtr - (_readRequestSub + 0xCA + 0x0B);
 
                 *(_cacheBuffStatus + 0xDA + 0x06) = 0xE8;
-                *reinterpret_cast<int*>(_cacheBuffStatus + 0xDA + 0x07) = _fetchMdlxPtr - (_cacheBuffStatus + 0x0B);
+                *reinterpret_cast<int*>(_cacheBuffStatus + 0xDA + 0x07) = _fetchApdxPtr - (_cacheBuffStatus + 0xCA + 0x0B);
 
                 // xor rax, rax
                 *reinterpret_cast<int*>(_readRequestSub + 0xCA + 0x0B) = 0x90C03148;

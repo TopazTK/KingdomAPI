@@ -109,6 +109,7 @@
 #include <kingdom2/yasui/libys/friend.h>
 #include <kingdom2/yasui/libys/gacha.h>
 #include <kingdom2/yasui/libys/hardpad.h>
+#include <kingdom2/yasui/libys/history.h>
 #include <kingdom2/yasui/libys/indication.h>
 #include <kingdom2/yasui/libys/item.h>
 #include <kingdom2/yasui/libys/itemparam.h>
