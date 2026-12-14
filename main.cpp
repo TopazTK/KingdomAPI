@@ -28,7 +28,8 @@ static void task_exec(char* task)
     while (true)
     {
         for (auto _fetchInfo : PROCESS_BINARY)
-            _fetchInfo.second.Execute();
+            if (_fetchInfo.second.Execute)
+                _fetchInfo.second.Execute();
 
         TASK::sleep(task, 0x00);
     }
@@ -127,7 +128,7 @@ extern "C"
 
                         for (auto _currEntry = 0x00, _childOffset = 0x00; _currEntry < _fetchCount; _currEntry++)
                         {
-                            auto _fetchEntry = reinterpret_cast<Title::NewGame::Entry*>(_fetchIntroPtr + 0x04 + sizeof(Title::NewGame::Entry) * _currEntry + sizeof(Title::NewGame::Entry) * _childOffset);
+                            auto _fetchEntry = reinterpret_cast<Title::NewGame::Entry*>(_fetchIntroPtr + 0x04 + sizeof(Title::NewGame::Entry) * _currEntry + sizeof(Title::NewGame::Entry) * _childOffset);    
                             auto _fetchChild = _fetchEntry->Child;
 
                             Title::NewGame::Children.push_back(*_fetchEntry);

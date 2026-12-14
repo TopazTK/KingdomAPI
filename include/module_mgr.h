@@ -195,7 +195,7 @@ extern "C"
             return *reinterpret_cast<void**>(GetProcAddress(_fetchModule, _fetchName.c_str()));
         };
 
-        static bool RerouteFunction(const char* rawName, void* function)
+        static void* RerouteFunction(const char* rawName, void* function)
         {
             #pragma comment(linker, "/EXPORT:_rerouteFunction=" __FUNCDNAME__)
 
@@ -203,13 +203,13 @@ extern "C"
             auto _fetchObject = _fetchNameRAW.find("1?");
 
             if (_fetchObject == string_view::npos)
-                return false;
+                return nullptr;
 
             auto _fetchBegin = _fetchObject + 1;
             auto _fetchEnd = _fetchNameRAW.rfind("@@YA");
 
             if (_fetchEnd == string_view::npos || _fetchEnd < _fetchBegin)
-                return false;
+                return nullptr;
 
             auto _fetchName = string(_fetchNameRAW.substr(_fetchBegin, _fetchEnd - _fetchBegin));
             auto _fetchModule = GetModuleHandle(L"KingdomAPI.dll");
@@ -217,7 +217,6 @@ extern "C"
             auto _fetchTarget = *reinterpret_cast<unsigned char**>(GetProcAddress(_fetchModule, _fetchName.c_str()));
 
             auto _fetchSource = reinterpret_cast<unsigned char*>(function);
-            auto _fetchOffset = *reinterpret_cast<int*>(_fetchSource + 0x01);
 
             for (auto _currPtr = _fetchTarget; _currPtr < moduleEnd; _currPtr++)
             {
@@ -247,10 +246,10 @@ extern "C"
             *reinterpret_cast<short*>(_fetchTarget) = 0x25FF;
             *reinterpret_cast<int*>(_fetchTarget + 0x02) = 0x00;
 
-            *reinterpret_cast<void**>(_fetchTarget + 0x06) = _fetchSource + _fetchOffset + 0x05;
+            *reinterpret_cast<void**>(_fetchTarget + 0x06) = _fetchSource;
             *(_fetchTarget + 0x0E) = 0xC3;
 
-            return true;
+            return _fetchTarget;
         }
     };
 }
