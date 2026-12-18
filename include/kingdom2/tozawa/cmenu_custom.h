@@ -19,7 +19,7 @@ extern "C"
             static inline auto SetIndiCustomDefaultPos = FindSymbol<void(*)()>("\x48\x89\x5C\x24\x20\x56\x48\x83\xEC\x30\x48\x89\x6C\x24\x40\xB9\x1A\x00\x00\x00", "xxxxxxxxxxxxxxxxxxxx");
             static inline auto UpdateIndiCustomList = FindSymbol<void(*)()>("\x40\x53\x55\x56\x57\x41\x56\x48\x83\xEC\x40\xE8", "xxxxxxxxxxxx");
 
-            static inline auto DrawItemAILv = FindSymbol<char*>("\x40\x55\x56\x57\x48\x81\xEC\xD0\x00\x00\x00\x48\x8B\x05", "xxxxxxxxxxxxxx");
+            static inline auto DrawItemAILv = FindSymbol<void(*)(int active_x, int active_y, int color, int p_color, char* message)>("\x40\x55\x56\x57\x48\x81\xEC\xD0\x00\x00\x00\x48\x8B\x05", "xxxxxxxxxxxxxx");
 
             static inline auto GetFriendInfo = FindSymbol<char* (*)(int type, int num)>("\x48\x89\x5C\x24\x08\x45\x33\xDB\x8B\xDA\x45\x8B\xD3\x45\x8B\xCB", "xxxxxxxxxxxxxxxx");
 

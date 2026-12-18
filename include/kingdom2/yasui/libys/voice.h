@@ -2,6 +2,8 @@
 
 #include <module_mgr.h>
 
+#include <kingdom2/ohori/sound.h>
+#include <kingdom2/ohori/transfer.h>
 #include <kingdom2/common/area.h>
 #include <kingdom2/common/world.h>
 #include <kingdom2/common/region.h>
@@ -27,13 +29,6 @@ extern "C"
 
             static void ReadEntryId(short entryID, char* buff)
             {
-                auto _fetchConfig = *reinterpret_cast<short*>(SAVERAM::SaveRam + 0x41A6);
-
-                string _constructPath = _fetchConfig & 0x0004 ? "voice/jp/battle/%s%d_%s.win32.scd" :
-                                       (_fetchConfig & 0x0008 ? "voice/es/battle/%s%d_%s.win32.scd" :
-                                       (_fetchConfig & 0x0010 ? "voice/de/battle/%s%d_%s.win32.scd" :
-                                       (_fetchConfig & 0x0020 ? "voice/bg/battle/%s%d_%s.win32.scd" : "voice/us/battle/%s%d_%s.win32.scd")));
-
                 char _fileNameBuff[48];
 
                 if (entryID)
@@ -46,7 +41,7 @@ extern "C"
 
                         if (_entryPart <= 0x0E)
                         {
-                            auto _areaInfo = YS::AREAINFO::Get(-1, -1);
+                            auto _areaInfo = AREAINFO::Get(-1, -1);
                             auto _areaVoice = *reinterpret_cast<short*>(_areaInfo + 0x30);
 
                             int _queueOffset = 0;
@@ -70,7 +65,7 @@ extern "C"
 
                             while (_cacheStart < _cacheFinish)
                             {
-                                if ((*(_cacheStart) & 0x01) == 0x00)
+                                if ((*_cacheStart & 1) == 0x00)
                                     break;
 
                                 _queueOffset++;
@@ -83,16 +78,20 @@ extern "C"
 
                             auto _worldName = WORLD::GetName(AREA::Current->World);
 
-                            if (REGION::Get() && REGION::Get() != 0x07)
-                            {
-                                sprintf(_fileNameBuff, _constructPath.c_str(), _worldName, _areaVoice, YS::VOICE::Part[_entryPart]);
-
-                                if (!YS::FILE::GetSize(_fileNameBuff))
-                                    sprintf(_fileNameBuff, "voice/us/battle/%s%d_%s.win32.scd", _worldName, _areaVoice, YS::VOICE::Part[_entryPart]);
-                            }
+                            if (_entryPart < 0x03)
+                                sprintf(_fileNameBuff, "voice/us/battle/%s%d_%s.win32.scd", _worldName, _areaVoice, YS::VOICE::Part[_entryPart]);
 
                             else
-                                sprintf(_fileNameBuff, "voice/jp/battle/%s%d_%s.win32.scd", _worldName, _areaVoice, YS::VOICE::Part[_entryPart]);
+                            {
+                                for (int i = 0x02; i < 0x13; i++)
+                                {
+                                    _worldName = WORLD::GetName(i);
+                                    sprintf(_fileNameBuff, "voice/us/battle/%s%d_%s.win32.scd", _worldName, _areaVoice, YS::VOICE::Part[_entryPart]);
+
+                                    if (YS::FILE::GetSize(_fileNameBuff))
+                                        break;
+                                }
+                            }
 
                             YS::FILE::ReadBack(_fileNameBuff, buff, YS::VOICE::ReadCallback, &_queueOffset);
 
@@ -103,6 +102,34 @@ extern "C"
                             {
                                 TASK::sleep(_currTask, 0);
                                 _currTask = *YS::VOICE::CurrentTask;
+                            }
+
+                            if (_entryPart >= 0x03 && AREA::Current->World != 0x0F)
+                            {
+                                auto _fetchObject = YS::OBJENTRY::Get(0x0236);
+
+                                if (_fetchObject)
+                                {
+                                    char _loadBuff[64];
+
+                                    auto _entryPart = *reinterpret_cast<short*>(_fetchObject + 0x4C);
+
+                                    auto _areaInfo = YS::AREAINFO::Get(-1, -1);
+                                    auto _areaVoice = *reinterpret_cast<short*>(_areaInfo + 0x30);
+
+                                    sprintf(_loadBuff, "voice/us/battle/%s%d_%s.win32.scd", _worldName, _areaVoice, YS::VOICE::Part[_entryPart]);
+
+                                    auto _fetchSize = YS::FILE::GetSize(_loadBuff);
+                                    auto _allocVSB = (char*)malloc(_fetchSize);
+
+                                    YS::FILE::Read(_loadBuff, _allocVSB);
+                                    SOUND::setTransfer(0x00, 0x03, _allocVSB, _fetchSize, nullptr, nullptr);
+
+                                    while (*TRANSFER::s_trList != 0x00)
+                                        TASK::sleep(_currTask, 5);
+
+                                    return;
+                                }
                             }
                         }
                     }
