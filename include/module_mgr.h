@@ -172,7 +172,7 @@ static void ReplaceFunction(const char* pattern, const char* mask, void* functio
 
 extern "C"
 {
-    static map<string, map<unsigned char*, unsigned char*>> REROUTE_LIST;
+    static map<string, map<string, unsigned char*>> REROUTE_LIST;
 
     class __declspec(dllexport) MemoryMgr
     {
@@ -249,14 +249,13 @@ extern "C"
             auto _fetchTarget = *reinterpret_cast<unsigned char**>(GetProcAddress(_fetchModule, _fetchName.c_str()));
             auto _fetchSource = reinterpret_cast<unsigned char*>(function);
 
-
             if (REROUTE_LIST.contains(_fetchCallerName))
-                REROUTE_LIST[_fetchCallerName].emplace(_fetchTarget, _fetchSource);
+                REROUTE_LIST[_fetchCallerName].emplace(_fetchName, _fetchSource);
 
             else
             {
-                auto _fetchVector = map<unsigned char*, unsigned char*>();
-                _fetchVector.emplace(_fetchTarget, _fetchSource);
+                auto _fetchVector = map<string, unsigned char*>();
+                _fetchVector.emplace(_fetchName, _fetchSource);
                 REROUTE_LIST.emplace(_fetchCallerName, _fetchVector);
             }
 

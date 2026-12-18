@@ -21,16 +21,54 @@ struct BINARY_INFO
     bool(*Initialize)(const char*);
 };
 
+struct REROUTE_INFO
+{
+    string MangledName;
+    string ModuleName;
+    vector<unsigned char> OriginalData;
+};
+
 vector<string> PROCESS_EXCLUSIVE;
+
+vector<REROUTE_INFO> PROCESS_FUNCTIONS;
 multimap<int, BINARY_INFO, greater<int>> PROCESS_BINARY;
 
 static void task_exec(char* task)
 {
     while (true)
     {
-        for (auto _fetchInfo : PROCESS_BINARY)
-            if (_fetchInfo.second.Execute)
-                _fetchInfo.second.Execute();
+        for (auto _fetchInfoPtr = PROCESS_BINARY.begin(); _fetchInfoPtr != PROCESS_BINARY.end(); )
+        {
+            try
+            {
+                if (_fetchInfoPtr->second.Execute)
+                    _fetchInfoPtr->second.Execute();
+
+                _fetchInfoPtr++;
+            }
+
+            catch (...)
+            {
+                if (_fetchInfoPtr->second.Module)
+                {
+                    FreeLibrary(_fetchInfoPtr->second.Module);
+
+                    auto _fetchIterator = PROCESS_FUNCTIONS.begin();
+                    auto _fetchPredicate = [_fetchInfoPtr](REROUTE_INFO x) { return x.ModuleName == _fetchInfoPtr->second.Name; };
+
+                    while ((_fetchIterator = find_if(_fetchIterator, PROCESS_FUNCTIONS.end(), _fetchPredicate)) != PROCESS_FUNCTIONS.end())
+                    {
+                        auto _fetchModule = GetModuleHandle(L"KingdomAPI.dll");
+                        auto _fetchTarget = *reinterpret_cast<unsigned char**>(GetProcAddress(_fetchModule, _fetchIterator->MangledName.c_str()));
+                        
+                        memcpy(_fetchTarget, _fetchIterator->OriginalData.data(), _fetchIterator->OriginalData.size());
+                        _fetchIterator = PROCESS_FUNCTIONS.erase(_fetchIterator);
+                    }
+                }
+
+                _fetchInfoPtr = PROCESS_BINARY.erase(_fetchInfoPtr);
+            }
+        }
 
         TASK::sleep(task, 0x00);
     }
@@ -156,8 +194,19 @@ extern "C"
                     {
                         for (auto _rerouteEntry : REROUTE_LIST[_fetchBinary.Name])
                         {
-                            auto _fetchTarget = _rerouteEntry.first;
+                            REROUTE_INFO _fetchInfo;
+
+                            auto _fetchName = _rerouteEntry.first;
                             auto _fetchSource = _rerouteEntry.second;
+
+                            if (find_if(PROCESS_FUNCTIONS.begin(), PROCESS_FUNCTIONS.end(), [_fetchName](REROUTE_INFO x) { return x.MangledName == _fetchName; }) != PROCESS_FUNCTIONS.end())
+                                continue;
+
+                            auto _fetchModule = GetModuleHandle(L"KingdomAPI.dll");
+                            auto _fetchTarget = *reinterpret_cast<unsigned char**>(GetProcAddress(_fetchModule, _fetchName.c_str()));
+
+                            _fetchInfo.MangledName = _fetchName;
+                            _fetchInfo.ModuleName = _fetchBinary.Name;
 
                             for (auto _currPtr = _fetchTarget; _currPtr < moduleEnd; _currPtr++)
                             {
@@ -178,8 +227,12 @@ extern "C"
                                     }
 
                                     if (_isProper)
-                                        memset(_fetchTarget, 0x90, _fetchAligned - _fetchTarget);
+                                    {
+                                        _fetchInfo.OriginalData = vector<unsigned char>(_fetchAligned - _fetchTarget);
+                                        memcpy(_fetchInfo.OriginalData.data(), _fetchTarget, _fetchAligned - _fetchTarget);
 
+                                        memset(_fetchTarget, 0x90, _fetchAligned - _fetchTarget);
+                                    }
                                     break;
                                 }
                             }
@@ -189,6 +242,8 @@ extern "C"
 
                             *reinterpret_cast<void**>(_fetchTarget + 0x06) = _fetchSource;
                             *(_fetchTarget + 0x0E) = 0xC3;
+
+                            PROCESS_FUNCTIONS.push_back(_fetchInfo);
                         }
                     }
                 }
