@@ -13,6 +13,7 @@
 #include <Windows.h>
 #include <Psapi.h>
 #include <bitset>
+#include <intrin.h>
 
 using namespace std;
 
@@ -171,13 +172,30 @@ static void ReplaceFunction(const char* pattern, const char* mask, void* functio
 
 extern "C"
 {
+    static map<string, map<unsigned char*, unsigned char*>> REROUTE_LIST;
+
     class __declspec(dllexport) MemoryMgr
     {
         static void* LinkSymbol(const char* rawName)
         {
             #pragma comment(linker, "/EXPORT:_linkSymbol=" __FUNCDNAME__)
 
-            auto _fetchNameRAW = string_view(rawName);
+            auto _fetchReturn = reinterpret_cast<char*>(_ReturnAddress());
+
+            string _fetchCallerName;
+            HMODULE _fetchCaller = nullptr;
+
+            if (GetModuleHandleExA(0x06, _fetchReturn, &_fetchCaller))
+            {
+                char _fetchPath[MAX_PATH];
+
+                GetModuleFileNameA(_fetchCaller, _fetchPath, MAX_PATH);
+                filesystem::path _fetchPathFS(_fetchPath);
+
+                _fetchCallerName = _fetchPathFS.filename().string();
+            }
+
+            auto _fetchNameRAW = string_view(rawName); 
             auto _fetchObject = _fetchNameRAW.find("1?");
 
             if (_fetchObject == string_view::npos)
@@ -199,6 +217,20 @@ extern "C"
         {
             #pragma comment(linker, "/EXPORT:_rerouteFunction=" __FUNCDNAME__)
 
+            auto _fetchReturn = reinterpret_cast<char*>(_ReturnAddress());
+
+            string _fetchCallerName;
+            HMODULE _fetchCaller = nullptr;
+
+            if (GetModuleHandleExA(0x06, _fetchReturn, &_fetchCaller))
+            {
+                char _fetchPath[MAX_PATH];
+
+                GetModuleFileNameA(_fetchCaller, _fetchPath, MAX_PATH);
+                filesystem::path _fetchPathFS(_fetchPath);
+
+                _fetchCallerName = _fetchPathFS.filename().string();
+            }
             auto _fetchNameRAW = string_view(rawName);
             auto _fetchObject = _fetchNameRAW.find("1?");
 
@@ -215,39 +247,18 @@ extern "C"
             auto _fetchModule = GetModuleHandle(L"KingdomAPI.dll");
 
             auto _fetchTarget = *reinterpret_cast<unsigned char**>(GetProcAddress(_fetchModule, _fetchName.c_str()));
-
             auto _fetchSource = reinterpret_cast<unsigned char*>(function);
 
-            for (auto _currPtr = _fetchTarget; _currPtr < moduleEnd; _currPtr++)
+
+            if (REROUTE_LIST.contains(_fetchCallerName))
+                REROUTE_LIST[_fetchCallerName].emplace(_fetchTarget, _fetchSource);
+
+            else
             {
-                if (*_currPtr == 0xC3)
-                {
-                    auto _isProper = true;
-
-                    auto _fetchInteger = reinterpret_cast<long long>(_currPtr);
-                    auto _fetchAligned = reinterpret_cast<unsigned char*>((_fetchInteger & ~0x0F) + (_fetchInteger & 0x0F));
-
-                    for (auto _fetchPtr = _currPtr + 0x01; _fetchPtr < _fetchAligned; _fetchPtr++)
-                    {
-                        if (*_fetchPtr != 0xCC)
-                        {
-                            _isProper = false;
-                            break;
-                        }
-                    }
-
-                    if (_isProper)
-                        memset(_fetchTarget, 0x90, _fetchAligned - _fetchTarget);
-                        
-                    break;
-                }
+                auto _fetchVector = map<unsigned char*, unsigned char*>();
+                _fetchVector.emplace(_fetchTarget, _fetchSource);
+                REROUTE_LIST.emplace(_fetchCallerName, _fetchVector);
             }
-
-            *reinterpret_cast<short*>(_fetchTarget) = 0x25FF;
-            *reinterpret_cast<int*>(_fetchTarget + 0x02) = 0x00;
-
-            *reinterpret_cast<void**>(_fetchTarget + 0x06) = _fetchSource;
-            *(_fetchTarget + 0x0E) = 0xC3;
 
             return _fetchTarget;
         }

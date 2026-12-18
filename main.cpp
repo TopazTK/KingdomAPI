@@ -13,6 +13,7 @@ string MOD_PATH;
 
 struct BINARY_INFO
 {
+    string Name;
     bool IsValid;
     int Priority;
     HMODULE Module;
@@ -83,6 +84,7 @@ extern "C"
 
                         if ((!_fetchGameAPI && !_fetchVersionAPI) || *_fetchGameAPI != KAPI_GAME || *_fetchVersionAPI != KAPI_VERSION)
                         {
+                            REROUTE_LIST.erase(_fetchFileName);
                             FreeLibrary(_moduleHandle);
                             continue;
                         }
@@ -94,6 +96,7 @@ extern "C"
 
                         auto _fetchBinary = BINARY_INFO
                         {
+                            _fetchFileName,
                             true,
                             _fetchPriorityAPI ? *_fetchPriorityAPI : 0x01,
                             _moduleHandle,
@@ -113,6 +116,7 @@ extern "C"
 
                 if (!_tryInit)
                 {
+                    REROUTE_LIST.erase(_fetchBinary.Name);
                     FreeLibrary(_fetchBinary.Module);
                     _fetchBinary.IsValid = false;
                 }
@@ -128,7 +132,7 @@ extern "C"
 
                         for (auto _currEntry = 0x00, _childOffset = 0x00; _currEntry < _fetchCount; _currEntry++)
                         {
-                            auto _fetchEntry = reinterpret_cast<Title::NewGame::Entry*>(_fetchIntroPtr + 0x04 + sizeof(Title::NewGame::Entry) * _currEntry + sizeof(Title::NewGame::Entry) * _childOffset);    
+                            auto _fetchEntry = reinterpret_cast<Title::NewGame::Entry*>(_fetchIntroPtr + 0x04 + sizeof(Title::NewGame::Entry) * _currEntry + sizeof(Title::NewGame::Entry) * _childOffset);
                             auto _fetchChild = _fetchEntry->Child;
 
                             Title::NewGame::Children.push_back(*_fetchEntry);
@@ -145,6 +149,46 @@ extern "C"
 
                                 _childOffset++;
                             }
+                        }
+                    }
+
+                    if (REROUTE_LIST.contains(_fetchBinary.Name))
+                    {
+                        for (auto _rerouteEntry : REROUTE_LIST[_fetchBinary.Name])
+                        {
+                            auto _fetchTarget = _rerouteEntry.first;
+                            auto _fetchSource = _rerouteEntry.second;
+
+                            for (auto _currPtr = _fetchTarget; _currPtr < moduleEnd; _currPtr++)
+                            {
+                                if (*_currPtr == 0xC3)
+                                {
+                                    auto _isProper = true;
+
+                                    auto _fetchInteger = reinterpret_cast<long long>(_currPtr);
+                                    auto _fetchAligned = reinterpret_cast<unsigned char*>((_fetchInteger & ~0x0F) + (_fetchInteger & 0x0F));
+
+                                    for (auto _fetchPtr = _currPtr + 0x01; _fetchPtr < _fetchAligned; _fetchPtr++)
+                                    {
+                                        if (*_fetchPtr != 0xCC)
+                                        {
+                                            _isProper = false;
+                                            break;
+                                        }
+                                    }
+
+                                    if (_isProper)
+                                        memset(_fetchTarget, 0x90, _fetchAligned - _fetchTarget);
+
+                                    break;
+                                }
+                            }
+
+                            *reinterpret_cast<short*>(_fetchTarget) = 0x25FF;
+                            *reinterpret_cast<int*>(_fetchTarget + 0x02) = 0x00;
+
+                            *reinterpret_cast<void**>(_fetchTarget + 0x06) = _fetchSource;
+                            *(_fetchTarget + 0x0E) = 0xC3;
                         }
                     }
                 }
