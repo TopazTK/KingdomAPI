@@ -24,13 +24,15 @@ struct BINARY_INFO
 struct REROUTE_INFO
 {
     string MangledName;
-    string ModuleName;
+    HMODULE Module;
+    void (*Destination)();
+    void (*Source)();
     vector<unsigned char> OriginalData;
 };
 
 vector<string> PROCESS_EXCLUSIVE;
+deque<REROUTE_INFO> PROCESS_FUNCTIONS;
 
-vector<REROUTE_INFO> PROCESS_FUNCTIONS;
 multimap<int, BINARY_INFO, greater<int>> PROCESS_BINARY;
 
 static void task_exec(char* task)
@@ -54,7 +56,7 @@ static void task_exec(char* task)
                     FreeLibrary(_fetchInfoPtr->second.Module);
 
                     auto _fetchIterator = PROCESS_FUNCTIONS.begin();
-                    auto _fetchPredicate = [_fetchInfoPtr](REROUTE_INFO x) { return x.ModuleName == _fetchInfoPtr->second.Name; };
+                    auto _fetchPredicate = [_fetchInfoPtr](REROUTE_INFO x) { return x.Module == _fetchInfoPtr->second.Module; };
 
                     while ((_fetchIterator = find_if(_fetchIterator, PROCESS_FUNCTIONS.end(), _fetchPredicate)) != PROCESS_FUNCTIONS.end())
                     {
@@ -71,6 +73,33 @@ static void task_exec(char* task)
         }
 
         TASK::sleep(task, 0x00);
+    }
+}
+
+static void handle_reroute(REROUTE_INFO* rerouteInfo)
+{
+    try
+    {
+        rerouteInfo->Destination();
+    }
+
+    catch (...)
+    {
+        FreeLibrary(rerouteInfo->Module);
+
+        auto _fetchIterator = PROCESS_FUNCTIONS.begin();
+        auto _fetchPredicate = [rerouteInfo](REROUTE_INFO x) { return x.Module == rerouteInfo->Module; };
+
+        while ((_fetchIterator = find_if(_fetchIterator, PROCESS_FUNCTIONS.end(), _fetchPredicate)) != PROCESS_FUNCTIONS.end())
+        {
+            auto _fetchModule = GetModuleHandle(L"KingdomAPI.dll");
+            auto _fetchTarget = *reinterpret_cast<unsigned char**>(GetProcAddress(_fetchModule, _fetchIterator->MangledName.c_str()));
+
+            memcpy(_fetchTarget, _fetchIterator->OriginalData.data(), _fetchIterator->OriginalData.size());
+            _fetchIterator = PROCESS_FUNCTIONS.erase(_fetchIterator);
+        }
+
+        rerouteInfo->Source();
     }
 }
 
@@ -206,7 +235,7 @@ extern "C"
                             auto _fetchTarget = *reinterpret_cast<unsigned char**>(GetProcAddress(_fetchModule, _fetchName.c_str()));
 
                             _fetchInfo.MangledName = _fetchName;
-                            _fetchInfo.ModuleName = _fetchBinary.Name;
+                            _fetchInfo.Module = _fetchBinary.Module;
 
                             for (auto _currPtr = _fetchTarget; _currPtr < moduleEnd; _currPtr++)
                             {
@@ -237,13 +266,25 @@ extern "C"
                                 }
                             }
 
-                            *reinterpret_cast<short*>(_fetchTarget) = 0x25FF;
-                            *reinterpret_cast<int*>(_fetchTarget + 0x02) = 0x00;
-
-                            *reinterpret_cast<void**>(_fetchTarget + 0x06) = _fetchSource;
-                            *(_fetchTarget + 0x0E) = 0xC3;
+                            _fetchInfo.Destination = reinterpret_cast<void(*)()>(_fetchSource);
+                            _fetchInfo.Source = reinterpret_cast<void(*)()>(_fetchTarget);
 
                             PROCESS_FUNCTIONS.push_back(_fetchInfo);
+
+                            *reinterpret_cast<short*>(_fetchTarget) = 0x25FF;
+                            *reinterpret_cast<int*>(_fetchTarget + 0x02) = 0x00000000;
+
+                            char* _allocRoute = reinterpret_cast<char*>(VirtualAlloc(nullptr, 0x16, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
+
+                            *reinterpret_cast<short*>(_allocRoute) = 0xB948;
+                            *reinterpret_cast<REROUTE_INFO**>(_allocRoute + 0x02) = &PROCESS_FUNCTIONS.back();
+
+                            *reinterpret_cast<short*>(_allocRoute + 0x0A) = 0xB848;
+                            *reinterpret_cast<uintptr_t*>(_allocRoute + 0x0C) = reinterpret_cast<uintptr_t>(&handle_reroute);
+
+                            *reinterpret_cast<short*>(_allocRoute + 0x14) = 0xE0FF;
+
+                            *reinterpret_cast<void**>(_fetchTarget + 0x06) = _allocRoute;
                         }
                     }
                 }
