@@ -23,10 +23,10 @@ struct BINARY_INFO
 
 struct REROUTE_INFO
 {
-    string MangledName;
     HMODULE Module;
-    void (*Destination)();
+    string MangledName;
     void (*Source)();
+    void (*Destination)();
     vector<unsigned char> OriginalData;
 };
 
@@ -280,12 +280,7 @@ extern "C"
                             *reinterpret_cast<REROUTE_INFO**>(_allocRoute + 0x02) = &PROCESS_FUNCTIONS.back();
 
                             *reinterpret_cast<short*>(_allocRoute + 0x0A) = 0xB848;
-<<<<<<< Updated upstream
-                            *reinterpret_cast<uintptr_t*>(_allocRoute + 0x0C) = reinterpret_cast<uintptr_t>(&handle_reroute);
-=======
                             *reinterpret_cast<void**>(_allocRoute + 0x0C) = &handle_reroute;
->>>>>>> Stashed changes
-
                             *reinterpret_cast<short*>(_allocRoute + 0x14) = 0xE0FF;
 
                             *reinterpret_cast<void**>(_fetchTarget + 0x06) = _allocRoute;
