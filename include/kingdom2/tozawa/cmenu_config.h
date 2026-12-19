@@ -31,7 +31,7 @@ extern "C"
 				return _fetchListBuff + 0x220 * _fetchOffset + 0x4360;
 			}
 
-			static void Setup(char* something)
+			static void Setup()
 			{
 				Tz::SelHist::Create(0x00, -1, false);
 
@@ -108,7 +108,7 @@ extern "C"
 					Tz::Select::SetItem(*Tz::CmTop::m_MenuPtr, i, *Tz::CmTop::m_SeqUnit, *Tz::CmTop::m_ImgUnit, *Tz::CmTop::m_Lay, -1, _fetchSeq, _fetchSeq);
 
 					auto _fetchItemPtr = Tz::Select::GetItemPtr(*Tz::CmTop::m_MenuPtr, i);
-					Tz::MenuUtil::SetSprtParent(_fetchItemPtr, GetSelSeq(i, 0));
+					Tz::MenuUtil::SetSprtParent(_fetchItemPtr, Tz::CmConfig::GetSelSeq(i, 0));
 
 					*reinterpret_cast<int*>(_fetchItemPtr + 0x10) &= ~0x0010;
 				}
@@ -171,10 +171,80 @@ extern "C"
 					}
 
 					auto _fetchItemPtr = Tz::Select::GetItemPtr(*Tz::CmTop::m_MenuPtr, i);
-					Tz::MenuUtil::SetSprtParent(_fetchItemPtr, GetSelSeq(i, _fetchSelectTop));
+					Tz::MenuUtil::SetSprtParent(_fetchItemPtr, Tz::CmConfig::GetSelSeq(i, _fetchSelectTop));
 				}
 
-				reinterpret_cast<void(*)()>(moduleStart + 0x3657E0)();
+				Tz::CmConfig::UpdateActive();
+			}
+
+			static void UpdateActive()
+			{
+				auto _fetchListBuff = Tz::CmTop::GetListBuffer();
+				auto _fetchSMode = Tz::MenuBase::GetSMode();
+
+				if (Tz::Select::isExist(*Tz::CmTop::m_MenuPtr))
+				{
+					if (_fetchSMode == 0x01)
+					{
+						auto _fetchCurrent = Tz::Select::GetCurrent(*Tz::CmTop::m_MenuPtr);
+						auto _fetchSelectTop = Tz::Select::GetSelectTop(*Tz::CmTop::m_MenuPtr);
+						auto _fetchSelSeq = Tz::CmConfig::GetSelSeq(_fetchCurrent, _fetchSelectTop);
+
+						auto _fetchSpriteNum = 0x0000;
+
+						switch (s_Info[10 * (_fetchSelectTop + _fetchCurrent)])
+						{
+							case 0x01:
+								_fetchSpriteNum = 0x0103;
+								break;		    
+							case 0x02:		   
+								_fetchSpriteNum = 0x00FD;
+								break;		    
+							case 0x03:		    
+								_fetchSpriteNum = 0x0100;
+								break;
+							default:
+								break;
+						}
+
+						if (dk::Obj2D::isExist(_fetchListBuff + 0x03F0))
+						{
+							auto _fetchCurrSeq = *reinterpret_cast<char**>(_fetchListBuff + 0x05D0);
+
+							if (_fetchCurrSeq != _fetchSelSeq || Tz::Select::isSelectTopMove(*Tz::CmTop::m_MenuPtr))
+							{
+								dk::Sprite::setNum(_fetchListBuff + 0x03F0, _fetchSpriteNum);
+								dk::Obj2D::commitSuicide(_fetchListBuff + 0x03F0, _fetchSelSeq);
+
+								if (dk::Obj2D::isExist(*Tz::CmTop::m_Light))
+								{
+									auto _fetchItemPtr = Tz::Select::GetCurrentItemPtr(*Tz::CmTop::m_MenuPtr);
+
+									auto _fetchTopLightPtr = *reinterpret_cast<char**>(Tz::CmTop::m_Light + 0x01E0);
+									auto _fetchItemLightPtr = *reinterpret_cast<char**>(_fetchItemPtr + 0x01E0);
+
+									if (_fetchItemLightPtr != _fetchTopLightPtr)
+										Tz::LightCur::setParent(*Tz::CmTop::m_Light, _fetchItemLightPtr);
+								}
+							}
+						}
+
+						else
+						{
+							Tz::MenuUtil::CreateSprt(_fetchListBuff + 0x03F0, *Tz::MenuItem::m_pri + 0x01, *Tz::CmTop::m_SeqUnit, *Tz::CmTop::m_ImgUnit, *Tz::CmTop::m_Lay, _fetchSpriteNum, -1, 0x00, 0x00);
+							Tz::MenuUtil::SetSprtParent(_fetchListBuff + 0x03F0, _fetchSelSeq);
+						}
+					}
+
+					else
+					{
+						if (dk::Obj2D::isExist(_fetchListBuff + 0x03F0))
+						{
+							auto _fetchFunction = reinterpret_cast<char**>(_fetchListBuff + 0x03F0) + 0x20;
+							reinterpret_cast<void(*)(char*)>(_fetchFunction)(_fetchListBuff + 0x03F0);
+						}
+					}
+				}
 			}
 
 			static void SetConfig()
@@ -187,7 +257,7 @@ extern "C"
 				
 			}
 
-			static void Init(char* menuPtr)
+			static void Init()
 			{
 				if (!*m_Sel)
 					*m_Sel = new char[0x40]();
@@ -204,6 +274,7 @@ extern "C"
 			{
 				ReplaceFunction("\x48\x89\x5C\x24\x08\x48\x89\x74\x24\x10\x57\x48\x83\xEC\x30\xE8\x00\x00\x00\x00\x45\x33\xC0\x33\xC9\x41\x8D\x50\xFF\xE8", "xxxxxxxxxxxxxxxx????xxxxxxxxxx", Setup, true);
 				ReplaceFunction("\x40\x53\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x58\xE8\xCA\xF3\xF9\xFF\x48\x8B\x0D", "xxxxxxxxxxxxxxxxxxxxxxxxx", UpdateList, true);
+				ReplaceFunction("\x48\x89\x5C\x24\x18\x57\x48\x83\xEC\x50\xE8\x00\x00\x00\x00\x48\x8B\xD8", "xxxxxxxxxxx????xxx", UpdateActive, true);
 				return true;
 			}
 
