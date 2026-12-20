@@ -35,7 +35,7 @@ extern "C"
 			static inline deque<Entry> Children = deque<Entry>
 			{
 				Entry{ true, 0x02, 0x3717, { 0x371E, 0x371F },					{ 0x3720, 0x3721 },					{ 0x0000, 0x0010 },					nullptr, 0x0000 },
-				Entry{ false, 0x02, 0x3718, { 0x3722, 0x3723 },					{ 0x3724, 0x3725 },					{ 0x0000, 0x0020 },					nullptr, 0x0000 },
+				Entry{ true, 0x02, 0x3718, { 0x3722, 0x3723 },					{ 0x3724, 0x3725 },					{ 0x0000, 0x0020 },					nullptr, 0x0000 },
 				Entry{ true, 0x02, 0x42F5, { 0x42F8, 0x42F9 },					{ 0x42FA, 0x42FB },					{ 0x0000, 0x0100 },	 				nullptr, 0x0000 },
 				Entry{ true, 0x02, 0x42F6, { 0x42FC, 0x42FD },					{ 0x42FE, 0x42FF },					{ 0x0000, 0x0080 },					nullptr, 0x0000 },
 				Entry{ true, 0x03, 0x42F7, { 0x4302, 0x4300, 0x4301 },			{ 0x4305, 0x4303, 0x4304 },			{ 0x0200, 0x0400, 0x0000 },			nullptr, 0x0000 },
@@ -94,6 +94,9 @@ extern "C"
 						case 0x03:
 							dk::Sprite::setNum(_fetchButton - 0x20, 0x0101 + (m_Sel[_fetchSelectTop + _fauxIndex] == z));
 							break;
+						case 0x04:
+							dk::Sprite::setNum(_fetchButton - 0x20, 0x0169 + (m_Sel[_fetchSelectTop + _fauxIndex] == z));
+							break;
 						default:
 							break;
 						}
@@ -143,7 +146,6 @@ extern "C"
 						auto _fetchCurrChild = find_if(Children.begin(), Children.end(), [_fetchLabel](Entry _fetchEntry) { return YS::MESSAGE::GetData(_fetchEntry.TitleID) == *_fetchLabel; });				
 						auto _fetchChildIndex = distance(Children.begin(), _fetchCurrChild);
 
-
 						switch (_fetchCurrChild->Count)
 						{
 						case 0x01:
@@ -154,6 +156,9 @@ extern "C"
 							break;
 						case 0x03:
 							_fetchSpriteNum = 0x0100;
+							break;
+						case 0x04:
+							_fetchSpriteNum = 0x0168;
 							break;
 						default:
 							break;
