@@ -227,13 +227,6 @@ extern "C"
 			{
 			}
 
-			static bool SelCheck()
-			{
-				return false;
-			}
-
-			// LeaveAll
-
 			static void Init()
 			{
 				if (!m_Sel)
@@ -255,8 +248,6 @@ extern "C"
 			{
 
 			}
-
-			// FadeOutAll
 
 			static void Exit()
 			{
