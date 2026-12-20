@@ -41,7 +41,7 @@ extern "C"
 				Entry{ true, 0x03, 0x42F7, { 0x4302, 0x4300, 0x4301 },			{ 0x4305, 0x4303, 0x4304 },			{ 0x0200, 0x0400, 0x0000 },			nullptr, 0x0000 },
 				Entry{ true, 0x02, 0x3719, { 0x3726, 0x3727 },					{ 0x3728, 0x3729 },					{ 0x0008, 0x0000 },					nullptr, 0x0000 },
 				Entry{ true, 0x02, 0x371A, { 0x372A, 0x3752 },					{ 0x372C, 0x372D },					{ 0x0001, 0x0000 },					nullptr, 0x0000 },
-				Entry{ true, 0x02, 0x371C, { 0x3734, 0x3735 },					{ 0x3736, 0x3737 },					{ 0x0000, 0x0040 },					nullptr, 0x0000 },
+				Entry{ true, 0x02, 0x371C, { 0x3734, 0x3735 },					{ 0x3736, 0x3737 },					{ 0x0000, 0x0040 },					nullptr, 0x0001 },
 				Entry{ true, 0x01, 0x371D, { 0x3738, 0x3739, 0x373A, 0x4E30 },  { 0x373B, 0x373C, 0x373D, 0x4E31 }, { 0x0000, 0x0000, 0x0000, 0x0000 }, nullptr, 0x0000 },
 			};
 
@@ -52,12 +52,9 @@ extern "C"
 			{
 				auto _fetchListBuff = Tz::CmTop::GetListBuffer();
 				auto _fetchSelectTop = Tz::Select::GetSelectTop(*Tz::CmTop::m_MenuPtr);
-				auto _fetchSelectMax = Tz::Select::GetSelectMax(*Tz::CmTop::m_MenuPtr);
 				auto _fetchSizePage = *reinterpret_cast<short*>(*Tz::CmTop::m_MenuPtr + 0x1C);
 
-				Tz::ScrollBar::SetPos(*Tz::CmTop::m_SclBar, _fetchSelectTop);
-
-				for (auto _trueIndex = 0x00, _fauxIndex = 0x00; _trueIndex < _fetchSizePage;)
+				for (auto _trueIndex = 0x00, _fauxIndex = _fetchSelectTop; _trueIndex < _fetchSizePage;)
 				{
 					for (auto z = 0x00; z < 0x04; z++)
 					{
@@ -67,7 +64,7 @@ extern "C"
 						*reinterpret_cast<char**>(_fetchSub + 0x1F8) = nullptr;
 					}
 
-					auto _fetchCurrChild = Children[_fetchSelectTop + _fauxIndex];
+					auto _fetchCurrChild = Children[_fauxIndex];
 
 					if (!_fetchCurrChild.IsVisible)
 					{
@@ -79,6 +76,28 @@ extern "C"
 
 					*_fetchLabel = YS::MESSAGE::GetData(_fetchCurrChild.TitleID);
 
+					if (_fetchCurrChild.Child)
+					{
+						_fetchCurrChild.Child->IsVisible = _fetchCurrChild.ChildSelect == m_Sel[_fauxIndex];
+
+						auto _visibleCount = ranges::count_if(Children, [](Entry _fetchEntry) { return _fetchEntry.IsVisible; });
+						_fetchSizePage = _visibleCount <= 0x09 ? _visibleCount : 0x09;
+
+						Tz::Select::SetSizeOnPage(*Tz::CmTop::m_MenuPtr, _fetchSizePage);
+						Tz::Select::SetSelectMax(*Tz::CmTop::m_MenuPtr, _visibleCount);
+
+						if (_fetchSelectTop > _visibleCount - 0x09)
+						{
+							auto _fetchDiff = _fetchSelectTop - (_visibleCount - 0x09);
+
+							_fauxIndex -= _fetchDiff;
+							_fetchSelectTop -= _fetchDiff;
+
+							Tz::Select::SetCurrent(*Tz::CmTop::m_MenuPtr, Tz::Select::GetCurrent(*Tz::CmTop::m_MenuPtr) + _fetchDiff, false, -1, -1);
+							Tz::Select::SetSelectTop(*Tz::CmTop::m_MenuPtr, _visibleCount - 0x09);
+						}
+					}
+
 					for (auto z = 0x00; z < _fetchCurrChild.Count; z++)
 					{
 						auto _fetchButton = _fetchListBuff + 0x4380 + (0x220 * z) + (0x880 * _trueIndex);
@@ -89,17 +108,19 @@ extern "C"
 							dk::Sprite::setNum(_fetchButton - 0x20, 0x0105);
 							break;
 						case 0x02:
-							dk::Sprite::setNum(_fetchButton - 0x20, 0x00FE + (m_Sel[_fetchSelectTop + _fauxIndex] == z));
+							dk::Sprite::setNum(_fetchButton - 0x20, 0x00FE + (m_Sel[_fauxIndex] == z));
 							break;
 						case 0x03:
-							dk::Sprite::setNum(_fetchButton - 0x20, 0x0101 + (m_Sel[_fetchSelectTop + _fauxIndex] == z));
+							dk::Sprite::setNum(_fetchButton - 0x20, 0x0101 + (m_Sel[_fauxIndex] == z));
 							break;
 						case 0x04:
-							dk::Sprite::setNum(_fetchButton - 0x20, 0x0169 + (m_Sel[_fetchSelectTop + _fauxIndex] == z));
+							dk::Sprite::setNum(_fetchButton - 0x20, 0x0169 + (m_Sel[_fauxIndex] == z));
 							break;
 						default:
 							break;
 						}
+
+						auto _fetchSelectMax = Tz::Select::GetSelectMax(*Tz::CmTop::m_MenuPtr);
 
 						auto _fetchParamCr = YI::SEQUENCE::GetParamCr(_fetchButton);
 						auto _fetchParamEx = YI::SEQUENCE::GetParamEx(_fetchButton);
@@ -123,6 +144,12 @@ extern "C"
 					_fauxIndex++;
 					_trueIndex++;
 				}
+
+
+				auto _visibleCount = ranges::count_if(Children, [](Entry _fetchEntry) { return _fetchEntry.IsVisible; });
+
+				Tz::ScrollBar::SetMax(*Tz::CmTop::m_SclBar, _visibleCount);
+				Tz::ScrollBar::SetPos(*Tz::CmTop::m_SclBar, _fetchSelectTop);
 
 				Tz::CmConfig::UpdateActive();
 			}
@@ -206,6 +233,8 @@ extern "C"
 			
 			static void Setup()
 			{
+				Children[7].Child = &Children[8];
+
 				auto _fetchListBuff = Tz::CmTop::GetListBuffer();
 
 				auto _visibleCount = ranges::count_if(Children, [](Entry _fetchEntry) { return _fetchEntry.IsVisible; });
@@ -231,7 +260,7 @@ extern "C"
 				auto _fetchImzPtr = *reinterpret_cast<char**>(_fetchLayout + 0x48);
 				auto _fetchImage = YI::IMAGE_FREEZE::GetImage(_fetchImzPtr, *Tz::CmTop::m_ImgUnit);
 
-				Tz::ScrollBar::Create(*Tz::CmTop::m_SclBar, *Tz::MenuItem::m_pri + 0x01, _fetchSeqUnit, _fetchImage, Tz::CmTop::GetScrBarSeqTbl(), _visibleCount, _pageSize, _fetchListBuff);
+				Tz::ScrollBar::Create(*Tz::CmTop::m_SclBar, *Tz::MenuItem::m_pri + 0x01, _fetchSeqUnit, _fetchImage, Tz::CmTop::GetScrBarSeqTbl(), _visibleCount, 0x09, _fetchListBuff);
 
 				Tz::Select::SetDisableButton(*Tz::CmTop::m_MenuPtr, 0x10);
 
