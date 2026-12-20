@@ -208,7 +208,7 @@ extern "C"
                 if (*m_Light)
                     Tz::LightCur::Constructor(*m_Light);
 
-                m_Config = new int[0x40]();
+                m_Config = new int[Children.size()]();
 
                 *m_Info = new char[0x10]();
                 *m_SeqTbl = new char[0x660 + 0x440 * Children.size()]();

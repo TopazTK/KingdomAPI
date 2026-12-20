@@ -19,6 +19,7 @@ extern "C"
 			static inline auto GetItemPtr = FindSymbol<char*(*)(char* select, int pos)>("\x48\x8B\x41\x28\x48\x63\xD2\x48\x8B\x04\xD0\xC3", "xxxxxxxxxxxx");
 			static inline auto GetSelectPos = FindSymbol<int(*)(char* select)>("\x0F\xB7\x51\x16\x0F\xBF\x41\x12\x0F\xBF\x09\x03\xC1\x66\x85\xD2\x74\x08\x0F\xBF\xCA\x99\xF7\xF9\x8B\xC2\xC3", "xxxxxxxxxxxxxxxxxxxxxxxxxxx");
 			static inline auto GetSelectTop = FindSymbol<int(*)(char* select)>("\x0F\xBF\x41\x12\xC3\xCC", "xxxxxx");
+			static inline auto GetSelectMax = FindSymbol<int(*)(char* select)>("\x0F\xBF\x41\x16\xC3\xCC", "xxxxxx");
 			static inline auto DelAll = FindSymbol<void(*)(char* select)>("\x45\x33\xD2\x45\x8B\xC2\x66\x44\x3B\x51\x04\x0F\x8D\x7C\x00\x00", "xxxxxxxxxxxxxxxx");
 			static inline auto SetExOffset = FindSymbol<void(*)(char* select, int pos, int x, int y)>("\x48\x89\x5C\x24\x08\x48\x89\x6C\x24\x10\x48\x89\x74\x24\x18\x57\x48\x83\xEC\x20\x48\x8B\x41\x28", "xxxxxxxxxxxxxxxxxxxxxxxx");
 			static inline auto SetPageMode = FindSymbol<void(*)(char* select, int mode)>("\x44\x8B\x41\x40\x41\x8B\xC0\x25\xFF\xCF\xFF\xFF\x88\x51\x27\x41", "xxxxxxxxxxxxxxxx");
