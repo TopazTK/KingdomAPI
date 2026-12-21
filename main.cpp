@@ -25,12 +25,12 @@ struct REROUTE_INFO
 {
     HMODULE Module;
     string MangledName;
-    void (*Source)();
-    void (*Destination)();
+    void (*Source)(void*, void*, void*, void*);
+    void (*Destination)(void*, void*, void*, void*);
     vector<unsigned char> OriginalData;
 };
 
-vector<string> PROCESS_EXCLUSIVE;
+set<string> PROCESS_LABELS;
 deque<REROUTE_INFO> PROCESS_FUNCTIONS;
 
 multimap<int, BINARY_INFO, greater<int>> PROCESS_BINARY;
@@ -76,11 +76,11 @@ static void task_exec(char* task)
     }
 }
 
-static void handle_reroute(REROUTE_INFO* rerouteInfo)
+static void handle_reroute(void* _firstArg, void* _secondArg, void* _thirdArg, void* _fourthArg, REROUTE_INFO* rerouteInfo)
 {
     try
     {
-        rerouteInfo->Destination();
+        rerouteInfo->Destination(_firstArg, _secondArg, _thirdArg, _fourthArg);
     }
 
     catch (...)
@@ -99,7 +99,7 @@ static void handle_reroute(REROUTE_INFO* rerouteInfo)
             _fetchIterator = PROCESS_FUNCTIONS.erase(_fetchIterator);
         }
 
-        rerouteInfo->Source();
+        rerouteInfo->Source(_firstArg, _secondArg, _thirdArg, _fourthArg);
     }
 }
 
@@ -195,6 +195,33 @@ extern "C"
 
                     auto _fetchIntroAPI = GetProcAddress(_fetchBinary.Module, "KAPI_SubmitIntro");
                     auto _fetchConfigAPI = GetProcAddress(_fetchBinary.Module, "KAPI_SubmitConfig");
+                    auto _fetchLabelsAPI = GetProcAddress(_fetchBinary.Module, "KAPI_BinaryLabels");
+
+                    if (_fetchLabelsAPI)
+                    {
+                        auto _fetchLabelsPtr = *reinterpret_cast<char**>(_fetchLabelsAPI);
+                        auto _fetchLabelsStr = string(_fetchLabelsPtr);
+
+                        size_t _fetchLabelPos = _fetchLabelsStr.find('|');
+
+                        while (_fetchLabelPos != std::string::npos)
+                        {
+                            auto _fetchCurrLabel = _fetchLabelsStr.substr(0, _fetchLabelPos);
+
+                            if (PROCESS_LABELS.find(_fetchCurrLabel) != PROCESS_LABELS.end())
+                                goto FREE_BINARY;
+
+                            PROCESS_LABELS.insert(_fetchCurrLabel);
+                            _fetchLabelsStr.erase(0x00, _fetchLabelPos + 0x01);
+
+                            _fetchLabelPos = _fetchLabelsStr.find('|');
+                        }
+
+                        if (PROCESS_LABELS.find(_fetchLabelsStr) != PROCESS_LABELS.end())
+                            goto FREE_BINARY;
+
+                        PROCESS_LABELS.insert(_fetchLabelsStr);
+                    }
 
                     if (_fetchIntroAPI)
                     {
@@ -209,12 +236,12 @@ extern "C"
                             auto _fetchChild = _fetchEntry->Child;
 
                             auto _isFakePred = [_fetchFake](short _fetchId) { return YS::MESSAGE::GetData(_fetchId) == _fetchFake; };
-                            auto _isExistPred = [_fetchChild](Title::NewGame::Entry _fetchEntry) { return _fetchEntry.TitleID == _fetchChild->TitleID; };
+                            auto _isExistPred = [_fetchEntry](Title::NewGame::Entry _checkEntry) { return _checkEntry.TitleID == _fetchEntry->TitleID; };
 
-                            auto _isSelectorFake = ranges::any_of(_fetchChild->SelectorIDs, _isFakePred);
-                            auto _isHelpMsgFake = ranges::any_of(_fetchChild->HelpMessageIDs, _isFakePred);
+                            auto _isSelectorFake = any_of(_fetchEntry->SelectorIDs, _fetchEntry->SelectorIDs + _fetchEntry->Count, _isFakePred);
+                            auto _isHelpMsgFake = any_of(_fetchEntry->HelpMessageIDs, _fetchEntry->HelpMessageIDs + _fetchEntry->Count, _isFakePred);
 
-                            auto _isTitleFake = YS::MESSAGE::GetData(_fetchChild->TitleID) == _fetchFake;
+                            auto _isTitleFake = YS::MESSAGE::GetData(_fetchEntry->TitleID) == _fetchFake;
 
                             if (_isTitleFake || _isSelectorFake || _isHelpMsgFake)
                                 goto FREE_BINARY;
@@ -255,12 +282,12 @@ extern "C"
                             auto _fetchChild = _fetchEntry->Child;
 
                             auto _isFakePred = [_fetchFake](short _fetchId) { return YS::MESSAGE::GetData(_fetchId) == _fetchFake; };
-                            auto _isExistPred = [_fetchChild](Tz::CmConfig::Entry _fetchEntry) { return _fetchEntry.TitleID == _fetchChild->TitleID; };
+                            auto _isExistPred = [_fetchEntry](Tz::CmConfig::Entry _checkEntry) { return _checkEntry.TitleID == _fetchEntry->TitleID; };
 
-                            auto _isSelectorFake = ranges::any_of(_fetchChild->SelectorIDs, _isFakePred);
-                            auto _isHelpMsgFake = ranges::any_of(_fetchChild->HelpMessageIDs, _isFakePred);
+                            auto _isSelectorFake = any_of(_fetchEntry->SelectorIDs, _fetchEntry->SelectorIDs + _fetchEntry->Count, _isFakePred);
+                            auto _isHelpMsgFake = any_of(_fetchEntry->HelpMessageIDs, _fetchEntry->HelpMessageIDs + _fetchEntry->Count, _isFakePred);
 
-                            auto _isTitleFake = YS::MESSAGE::GetData(_fetchChild->TitleID) == _fetchFake;
+                            auto _isTitleFake = YS::MESSAGE::GetData(_fetchEntry->TitleID) == _fetchFake;
 
                             if (_isTitleFake || _isSelectorFake || _isHelpMsgFake)
                                 goto FREE_BINARY;
@@ -271,13 +298,13 @@ extern "C"
                                 *_fetchExist = *_fetchEntry;
 
                             else
-                                _fetchConfigList.push_back(*_fetchEntry);
+                                _fetchConfigList.insert(_fetchConfigList.end() - 0x03, *_fetchEntry);
 
                             while (_fetchChild)
                             {
                                 auto _fetchIndex = _fetchConfigList.size() - 0x01;
 
-                                _fetchConfigList.push_back(*_fetchChild);
+                                _fetchConfigList.insert(_fetchConfigList.end() - 0x03, *_fetchChild);
                                 _fetchConfigList[_fetchIndex].Child = &_fetchConfigList[_fetchIndex + 0x01];
 
                                 _fetchEntry = _fetchChild;
@@ -335,8 +362,8 @@ extern "C"
                                 }
                             }
 
-                            _fetchInfo.Destination = reinterpret_cast<void(*)()>(_fetchSource);
-                            _fetchInfo.Source = reinterpret_cast<void(*)()>(_fetchTarget);
+                            _fetchInfo.Destination = reinterpret_cast<void(*)(void*, void*, void*, void*)>(_fetchSource);
+                            _fetchInfo.Source = reinterpret_cast<void(*)(void*, void*, void*, void*)>(_fetchTarget);
 
                             PROCESS_FUNCTIONS.push_back(_fetchInfo);
 
@@ -345,12 +372,14 @@ extern "C"
 
                             char* _allocRoute = reinterpret_cast<char*>(VirtualAlloc(nullptr, 0x16, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
 
-                            *reinterpret_cast<short*>(_allocRoute) = 0xB948;
+                            *reinterpret_cast<short*>(_allocRoute) = 0xB848;
                             *reinterpret_cast<REROUTE_INFO**>(_allocRoute + 0x02) = &PROCESS_FUNCTIONS.back();
+                            *reinterpret_cast<int*>(_allocRoute + 0x0A) = 0x24448948;
+                            *reinterpret_cast<char*>(_allocRoute + 0x0E) = 0x28;
 
-                            *reinterpret_cast<short*>(_allocRoute + 0x0A) = 0xB848;
-                            *reinterpret_cast<void**>(_allocRoute + 0x0C) = &handle_reroute;
-                            *reinterpret_cast<short*>(_allocRoute + 0x14) = 0xE0FF;
+                            *reinterpret_cast<short*>(_allocRoute + 0x0F) = 0xB848;
+                            *reinterpret_cast<void**>(_allocRoute + 0x11) = &handle_reroute;
+                            *reinterpret_cast<short*>(_allocRoute + 0x19) = 0xE0FF;
 
                             *reinterpret_cast<void**>(_fetchTarget + 0x06) = _allocRoute;
                         }
