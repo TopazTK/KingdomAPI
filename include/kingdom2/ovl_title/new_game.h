@@ -340,6 +340,7 @@ extern "C"
 
                 if (Children[**m_Info].Type == 0x00 || Children[**m_Info].Count > 0x02)
                 {
+                    Tz::Select::SetMoveKey(*m_MenuPtr, 0x10, 0x20, 0x00, 0x00);
                     *reinterpret_cast<float*>(_constBackdrop + 0x0204) = (float)YI::SEQUENCE::GetParamY(_constBackdrop + 0x20);
 
                     for (auto NEWorIndex = 0; NEWorIndex < Children[**m_Info].Count; NEWorIndex++)
@@ -364,6 +365,7 @@ extern "C"
 
                 else if (Children[**m_Info].Type == 0x01)
                 {
+                    Tz::Select::SetMoveKey(*m_MenuPtr, 0x80, 0x40, 0x00, 0x00);
                     *reinterpret_cast<float*>(_constBackdrop + 0x0204) = -60;
 
                     for (auto NEWorIndex = 0x00; NEWorIndex < 0x02; NEWorIndex++)
@@ -376,12 +378,12 @@ extern "C"
                         *reinterpret_cast<int*>(_fetchItemPtr + 0x010) &= ~0x18;
 
                         *reinterpret_cast<float*>(_fetchItemPtr + 0x200) = (float)YI::SEQUENCE::GetParamEx(_fetchItemPtr + 0x20);
-                        *reinterpret_cast<int*>(_fetchItemPtr + 0x1C8) = NEWorIndex * YI::SEQUENCE::GetParamCr(_fetchItemPtr + 0x20);
+                        *reinterpret_cast<int*>(_fetchItemPtr + 0x1C8) = (0x01 - NEWorIndex) * YI::SEQUENCE::GetParamCr(_fetchItemPtr + 0x20);
 
                         Tz::MenuUtil::SetSprtParent(_fetchItemPtr, _constBackdrop);
                     }
 
-                    Tz::Select::SetCurrent(*m_MenuPtr, 0x01, true, 0x00, 0x02);
+                    Tz::Select::SetCurrent(*m_MenuPtr, m_Config[**m_Info], true, 0x00, 0x02);
                     Title::NewGame::UpdateHelpMsg();
                 }
 
