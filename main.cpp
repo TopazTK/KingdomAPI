@@ -125,7 +125,7 @@ extern "C"
     {
         if (!IS_INIT)
         {
-            auto _fetchFake = YS::MESSAGE::GetData(0x4ADC);
+            auto _fetchFake = YS::MESSAGE::GetData(0x0ADC);
 
             if (!_fetchFake)
                 return;
@@ -191,7 +191,7 @@ extern "C"
 
                 else
                 {
-                    auto _fetchFake = YS::MESSAGE::GetData(0x4ADC);
+                    auto _fetchFake = YS::MESSAGE::GetData(0x0ADC);
 
                     auto _fetchIntroAPI = GetProcAddress(_fetchBinary.Module, "KAPI_SubmitIntro");
                     auto _fetchConfigAPI = GetProcAddress(_fetchBinary.Module, "KAPI_SubmitConfig");
