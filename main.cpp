@@ -213,9 +213,8 @@ extern "C"
                             auto _isHelpMsgFake = ranges::find_if(_fetchChild->HelpMessageIDs, _isFakePred);
 
                             auto _isTitleFake = YS::MESSAGE::GetData(_fetchChild->TitleID);
-                            auto _isFlairFake = YS::MESSAGE::GetData(_fetchChild->FlairID);
 
-                            if (_isTitleFake || _isFlairFake || _isSelectorFake || _isHelpMsgFake)
+                            if (_isTitleFake || _isSelectorFake || _isHelpMsgFake)
                                 goto FREE_BINARY;
 
                             auto _fetchExist = ranges::find_if(_fetchIntroList, _isExistPred);
