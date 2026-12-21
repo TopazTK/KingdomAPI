@@ -367,20 +367,26 @@ extern "C"
 
                             PROCESS_FUNCTIONS.push_back(_fetchInfo);
 
+                            char* _allocRoute = reinterpret_cast<char*>(VirtualAlloc(nullptr, 0x40, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
+
+                            *reinterpret_cast<int*>(_allocRoute) = 0x28EC8348;
+
+                            *reinterpret_cast<short*>(_allocRoute + 0x04) = 0xB848;
+                            *reinterpret_cast<REROUTE_INFO**>(_allocRoute + 0x06) = &PROCESS_FUNCTIONS.back();
+
+                            *reinterpret_cast<int*>(_allocRoute + 0x0E) = 0x24448948;
+                            *reinterpret_cast<char*>(_allocRoute + 0x12) = 0x20;
+
+                            *reinterpret_cast<short*>(_allocRoute + 0x13) = 0xB848;
+                            *reinterpret_cast<void**>(_allocRoute + 0x15) = &handle_reroute;
+
+                            *reinterpret_cast<short*>(_allocRoute + 0x1D) = 0xD0FF;
+
+                            *reinterpret_cast<int*>(_allocRoute + 0x1F) = 0x28C48348;
+                            *reinterpret_cast<char*>(_allocRoute + 0x23) = 0xC3;
+
                             *reinterpret_cast<short*>(_fetchTarget) = 0x25FF;
                             *reinterpret_cast<int*>(_fetchTarget + 0x02) = 0x00000000;
-
-                            char* _allocRoute = reinterpret_cast<char*>(VirtualAlloc(nullptr, 0x16, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
-
-                            *reinterpret_cast<short*>(_allocRoute) = 0xB848;
-                            *reinterpret_cast<REROUTE_INFO**>(_allocRoute + 0x02) = &PROCESS_FUNCTIONS.back();
-                            *reinterpret_cast<int*>(_allocRoute + 0x0A) = 0x24448948;
-                            *reinterpret_cast<char*>(_allocRoute + 0x0E) = 0x28;
-
-                            *reinterpret_cast<short*>(_allocRoute + 0x0F) = 0xB848;
-                            *reinterpret_cast<void**>(_allocRoute + 0x11) = &handle_reroute;
-                            *reinterpret_cast<short*>(_allocRoute + 0x19) = 0xE0FF;
-
                             *reinterpret_cast<void**>(_fetchTarget + 0x06) = _allocRoute;
                         }
                     }
