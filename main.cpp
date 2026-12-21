@@ -183,6 +183,7 @@ extern "C"
 
                 if (!_tryInit)
                 {
+                    FREE_BINARY:
                     REROUTE_LIST.erase(_fetchBinary.Name);
                     FreeLibrary(_fetchBinary.Module);
                     _fetchBinary.IsValid = false;
@@ -191,9 +192,12 @@ extern "C"
                 else
                 {
                     auto _fetchIntroAPI = GetProcAddress(_fetchBinary.Module, "KAPI_SubmitIntro");
+                    auto _fetchConfigAPI = GetProcAddress(_fetchBinary.Module, "KAPI_SubmitConfig");
 
                     if (_fetchIntroAPI)
                     {
+                        auto _fetchIntroList = Title::NewGame::Children;
+
                         auto _fetchIntroPtr = reinterpret_cast<char* (*)()>(_fetchIntroAPI)();
                         auto _fetchCount = *_fetchIntroPtr;
 
@@ -202,14 +206,78 @@ extern "C"
                             auto _fetchEntry = reinterpret_cast<Title::NewGame::Entry*>(_fetchIntroPtr + 0x04 + sizeof(Title::NewGame::Entry) * _currEntry + sizeof(Title::NewGame::Entry) * _childOffset);
                             auto _fetchChild = _fetchEntry->Child;
 
-                            Title::NewGame::Children.push_back(*_fetchEntry);
+                            auto _isFakePred = [](short _fetchId) { return YS::MESSAGE::GetData(_fetchId) == YS::MESSAGE::GetData(0x4ADC); };
+                            auto _isExistPred = [_fetchChild](Title::NewGame::Entry _fetchEntry) { return _fetchEntry.TitleID == _fetchChild->TitleID; };
+
+                            auto _isSelectorFake = ranges::find_if(_fetchChild->SelectorIDs, _isFakePred);
+                            auto _isHelpMsgFake = ranges::find_if(_fetchChild->HelpMessageIDs, _isFakePred);
+
+                            auto _isTitleFake = YS::MESSAGE::GetData(_fetchChild->TitleID);
+                            auto _isFlairFake = YS::MESSAGE::GetData(_fetchChild->FlairID);
+
+                            if (_isTitleFake || _isFlairFake || _isSelectorFake || _isHelpMsgFake)
+                                goto FREE_BINARY;
+
+                            auto _fetchExist = ranges::find_if(_fetchIntroList, _isExistPred);
+
+                            if (_fetchExist != _fetchIntroList.end())
+                                *_fetchExist = *_fetchEntry;
+
+                            else
+                                _fetchIntroList.push_back(*_fetchEntry);
 
                             while (_fetchChild)
                             {
-                                auto _fetchIndex = Title::NewGame::Children.size() - 0x01;
+                                auto _fetchIndex = _fetchIntroList.size() - 0x01;
 
-                                Title::NewGame::Children.push_back(*_fetchChild);
-                                Title::NewGame::Children[_fetchIndex].Child = &Title::NewGame::Children[_fetchIndex + 0x01];
+                                _fetchIntroList.push_back(*_fetchChild);
+                                _fetchIntroList[_fetchIndex].Child = &_fetchIntroList[_fetchIndex + 0x01];
+
+                                _fetchEntry = _fetchChild;
+                                _fetchChild = _fetchEntry->Child;
+
+                                _childOffset++;
+                            }
+                        }
+                    }
+
+                    if (_fetchConfigAPI)
+                    {
+                        auto _fetchConfigList = Tz::CmConfig::Children;
+
+                        auto _fetchConfigPtr = reinterpret_cast<char* (*)()>(_fetchConfigAPI)();
+                        auto _fetchCount = *_fetchConfigPtr;
+
+                        for (auto _currEntry = 0x00, _childOffset = 0x00; _currEntry < _fetchCount; _currEntry++)
+                        {
+                            auto _fetchEntry = reinterpret_cast<Tz::CmConfig::Entry*>(_fetchConfigPtr + 0x04 + sizeof(Tz::CmConfig::Entry) * _currEntry + sizeof(Tz::CmConfig::Entry) * _childOffset);
+                            auto _fetchChild = _fetchEntry->Child;
+
+                            auto _isFakePred = [](short _fetchId) { return YS::MESSAGE::GetData(_fetchId) == YS::MESSAGE::GetData(0x4ADC); };
+                            auto _isExistPred = [_fetchChild](Tz::CmConfig::Entry _fetchEntry) { return _fetchEntry.TitleID == _fetchChild->TitleID; };
+
+                            auto _isSelectorFake = ranges::find_if(_fetchChild->SelectorIDs, _isFakePred);
+                            auto _isHelpMsgFake = ranges::find_if(_fetchChild->HelpMessageIDs, _isFakePred);
+
+                            auto _isTitleFake = YS::MESSAGE::GetData(_fetchChild->TitleID);
+
+                            if (_isTitleFake || _isSelectorFake || _isHelpMsgFake)
+                                goto FREE_BINARY;
+
+                            auto _fetchExist = ranges::find_if(_fetchConfigList, _isExistPred);
+
+                            if (_fetchExist != _fetchConfigList.end())
+                                *_fetchExist = *_fetchEntry;
+
+                            else
+                                _fetchConfigList.push_back(*_fetchEntry);
+
+                            while (_fetchChild)
+                            {
+                                auto _fetchIndex = _fetchConfigList.size() - 0x01;
+
+                                _fetchConfigList.push_back(*_fetchChild);
+                                _fetchConfigList[_fetchIndex].Child = &_fetchConfigList[_fetchIndex + 0x01];
 
                                 _fetchEntry = _fetchChild;
                                 _fetchChild = _fetchEntry->Child;
