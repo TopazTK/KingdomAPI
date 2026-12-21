@@ -25,8 +25,8 @@ struct REROUTE_INFO
 {
     HMODULE Module;
     string MangledName;
-    void (*Source)(void*, void*, void*, void*);
-    void (*Destination)(void*, void*, void*, void*);
+    void* (*Source)(void*, void*, void*, void*);
+    void* (*Destination)(void*, void*, void*, void*);
     vector<unsigned char> OriginalData;
 };
 
@@ -76,11 +76,11 @@ static void task_exec(char* task)
     }
 }
 
-static void handle_reroute(void* _firstArg, void* _secondArg, void* _thirdArg, void* _fourthArg, REROUTE_INFO* rerouteInfo)
+static void* handle_reroute(void* _arg1, void* _arg2, void* _arg3, void* _arg4, REROUTE_INFO* rerouteInfo)
 {
     try
     {
-        rerouteInfo->Destination(_firstArg, _secondArg, _thirdArg, _fourthArg);
+        return rerouteInfo->Destination(_arg1, _arg2, _arg3, _arg4);
     }
 
     catch (...)
@@ -99,7 +99,7 @@ static void handle_reroute(void* _firstArg, void* _secondArg, void* _thirdArg, v
             _fetchIterator = PROCESS_FUNCTIONS.erase(_fetchIterator);
         }
 
-        rerouteInfo->Source(_firstArg, _secondArg, _thirdArg, _fourthArg);
+        return rerouteInfo->Source(_arg1, _arg2, _arg3, _arg4);
     }
 }
 
@@ -362,8 +362,8 @@ extern "C"
                                 }
                             }
 
-                            _fetchInfo.Destination = reinterpret_cast<void(*)(void*, void*, void*, void*)>(_fetchSource);
-                            _fetchInfo.Source = reinterpret_cast<void(*)(void*, void*, void*, void*)>(_fetchTarget);
+                            _fetchInfo.Destination = reinterpret_cast<void*(*)(void*, void*, void*, void*)>(_fetchSource);
+                            _fetchInfo.Source = reinterpret_cast<void*(*)(void*, void*, void*, void*)>(_fetchTarget);
 
                             PROCESS_FUNCTIONS.push_back(_fetchInfo);
 
