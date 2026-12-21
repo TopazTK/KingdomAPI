@@ -48,6 +48,64 @@ extern "C"
 			static inline char* m_Sel = nullptr;
 			static inline auto FadeOutAll = FindSymbol<void(*)()>("\x48\x83\xEC\x28\xE8\x00\x00\x00\x00\x83\xF8\x24\x75\x32\x48\x89\x5C\x24\x20", "xxxxx????xxxxxxxxxx");
 
+			static int GetVisibleCount()
+			{
+				auto _fetchReturn = 0;
+
+				for (auto _fetchEntry : Children)
+					_fetchReturn += _fetchEntry.IsVisible;
+
+				return _fetchReturn;
+			}
+
+			static int GetSelect(short titleId)
+			{
+				for (auto _fetchIndex = 0x00; _fetchIndex < Children.size(); _fetchIndex++)
+				{
+					auto _fetchTitle = Children[_fetchIndex].TitleID;
+
+					if (_fetchTitle == titleId)
+						return m_Sel[_fetchIndex];
+				}
+
+				return -1;
+			}
+
+
+			static Entry* GetEntryFromSelect(int idx)
+			{
+				auto _fetchListBuff = Tz::CmTop::GetListBuffer();
+				auto _fetchButtonLabel = *reinterpret_cast<char**>(_fetchListBuff + 0x1258 + 0x220 * idx);
+
+				for (auto _fetchIndex = 0x00; _fetchIndex < Children.size(); _fetchIndex++)
+				{
+					auto _fetchTitle = Children[_fetchIndex].TitleID;
+					auto _fetchTitleData = YS::MESSAGE::GetData(_fetchTitle);
+
+					if (_fetchTitleData == _fetchButtonLabel)
+						return &Children[_fetchIndex];
+				}
+
+				return nullptr;
+			}
+
+			static int GetIndexFromSelect(int idx)
+			{
+				auto _fetchListBuff = Tz::CmTop::GetListBuffer();
+				auto _fetchButtonLabel = *reinterpret_cast<char**>(_fetchListBuff + 0x1258 + 0x220 * idx);
+
+				for (auto _fetchIndex = 0x00; _fetchIndex < Children.size(); _fetchIndex++)
+				{
+					auto _fetchTitle = Children[_fetchIndex].TitleID;
+					auto _fetchTitleData = YS::MESSAGE::GetData(_fetchTitle);
+
+					if (_fetchTitleData == _fetchButtonLabel)
+						return _fetchIndex;
+				}
+
+				return -1;
+			}
+
 			static void UpdateList()
 			{
 				auto _fetchListBuff = Tz::CmTop::GetListBuffer();
@@ -56,6 +114,8 @@ extern "C"
 
 				for (auto _trueIndex = 0x00, _fauxIndex = _fetchSelectTop; _trueIndex < _fetchSizePage;)
 				{
+					auto _fetchEntry = Children[_fauxIndex];
+
 					for (auto z = 0x00; z < 0x04; z++)
 					{
 						auto _fetchSub = _fetchListBuff + 0x4360 + (0x220 * z) + (0x880 * _trueIndex);
@@ -64,60 +124,58 @@ extern "C"
 						*reinterpret_cast<char**>(_fetchSub + 0x1F8) = nullptr;
 					}
 
-					auto _fetchCurrChild = Children[_fauxIndex];
-
-					if (!_fetchCurrChild.IsVisible)
+					if (!_fetchEntry.IsVisible)
 					{
 						_fauxIndex++;
 						continue;
 					}
 
-					auto _fetchLabel = reinterpret_cast<char**>(_fetchListBuff + 0x1258 + (0x220 * _trueIndex));
+					*reinterpret_cast<char**>(_fetchListBuff + 0x1258 + 0x220 * _trueIndex) = YS::MESSAGE::GetData(_fetchEntry.TitleID);
 
-					*_fetchLabel = YS::MESSAGE::GetData(_fetchCurrChild.TitleID);
-
-					if (_fetchCurrChild.Child)
+					if (_fetchEntry.Child)
 					{
-						_fetchCurrChild.Child->IsVisible = _fetchCurrChild.ChildSelect == m_Sel[_fauxIndex];
+						_fetchEntry.Child->IsVisible = _fetchEntry.ChildSelect == m_Sel[_fauxIndex];
 
-						auto _visibleCount = ranges::count_if(Children, [](Entry _fetchEntry) { return _fetchEntry.IsVisible; });
+						auto _visibleCount = Tz::CmConfig::GetVisibleCount();
+						auto _maxSelectTop = _visibleCount - 0x09;
+
 						_fetchSizePage = _visibleCount <= 0x09 ? _visibleCount : 0x09;
 
 						Tz::Select::SetSizeOnPage(*Tz::CmTop::m_MenuPtr, _fetchSizePage);
 						Tz::Select::SetSelectMax(*Tz::CmTop::m_MenuPtr, _visibleCount);
 
-						if (_fetchSelectTop > _visibleCount - 0x09)
+						if (_fetchSelectTop > _maxSelectTop)
 						{
-							auto _fetchDiff = _fetchSelectTop - (_visibleCount - 0x09);
+							auto _fetchDiff = _fetchSelectTop - _maxSelectTop;
+							auto _fetchCurrent = Tz::Select::GetCurrent(*Tz::CmTop::m_MenuPtr);
 
 							_fauxIndex -= _fetchDiff;
 							_fetchSelectTop -= _fetchDiff;
 
-							Tz::Select::SetCurrent(*Tz::CmTop::m_MenuPtr, Tz::Select::GetCurrent(*Tz::CmTop::m_MenuPtr) + _fetchDiff, false, -1, -1);
-							Tz::Select::SetSelectTop(*Tz::CmTop::m_MenuPtr, _visibleCount - 0x09);
+							Tz::Select::SetCurrent(*Tz::CmTop::m_MenuPtr, _fetchCurrent + _fetchDiff, false, -1, -1);
+							Tz::Select::SetSelectTop(*Tz::CmTop::m_MenuPtr, _maxSelectTop);
 						}
 					}
 
-					for (auto z = 0x00; z < _fetchCurrChild.Count; z++)
+					for (auto z = 0x00; z < _fetchEntry.Count; z++)
 					{
 						auto _fetchButton = _fetchListBuff + 0x4380 + (0x220 * z) + (0x880 * _trueIndex);
+						auto _isButtonActive = m_Sel[_fauxIndex] == z;
 
-						switch (_fetchCurrChild.Count)
+						switch (_fetchEntry.Count)
 						{
-						case 0x01:
-							dk::Sprite::setNum(_fetchButton - 0x20, 0x0105);
-							break;
-						case 0x02:
-							dk::Sprite::setNum(_fetchButton - 0x20, 0x00FE + (m_Sel[_fauxIndex] == z));
-							break;
-						case 0x03:
-							dk::Sprite::setNum(_fetchButton - 0x20, 0x0101 + (m_Sel[_fauxIndex] == z));
-							break;
-						case 0x04:
-							dk::Sprite::setNum(_fetchButton - 0x20, 0x0169 + (m_Sel[_fauxIndex] == z));
-							break;
-						default:
-							break;
+							case 0x01:
+								dk::Sprite::setNum(_fetchButton - 0x20, 0x0105);
+								break;
+							case 0x02:
+								dk::Sprite::setNum(_fetchButton - 0x20, 0x00FE + _isButtonActive);
+								break;
+							case 0x03:
+								dk::Sprite::setNum(_fetchButton - 0x20, 0x0101 + _isButtonActive);
+								break;
+							case 0x04:
+								dk::Sprite::setNum(_fetchButton - 0x20, 0x0169 + _isButtonActive);
+								break;
 						}
 
 						auto _fetchSelectMax = Tz::Select::GetSelectMax(*Tz::CmTop::m_MenuPtr);
@@ -131,9 +189,9 @@ extern "C"
 						dk::Sprite::getOffsetPos(_fetchButton - 0x20, &_fetchOffsetX, &_fetchOffsetY);
 						dk::Sprite::setOffsetPos(_fetchButton - 0x20, z * _fetchParamCr, _fetchOffsetY);
 
-						*reinterpret_cast<char**>(_fetchButton + 0x1D8) = YS::MESSAGE::GetData(_fetchCurrChild.SelectorIDs[_fetchSelectTop + _trueIndex == _fetchSelectMax - 0x01 ? m_Sel[Children.size() - 0x01] : z]);
+						*reinterpret_cast<char**>(_fetchButton + 0x1D8) = YS::MESSAGE::GetData(_fetchEntry.SelectorIDs[_fetchSelectTop + _trueIndex == _fetchSelectMax - 0x01 ? m_Sel[Children.size() - 0x01] : z]);
 
-						*reinterpret_cast<float*>(_fetchButton + 0x1E4) = 0x00;
+						*reinterpret_cast<float*>(_fetchButton + 0x1E4) = 0.00;
 						*reinterpret_cast<float*>(_fetchButton + 0x1E0) = static_cast<float>(_fetchParamEx);
 					}
 
@@ -145,10 +203,7 @@ extern "C"
 					_trueIndex++;
 				}
 
-
-				auto _visibleCount = ranges::count_if(Children, [](Entry _fetchEntry) { return _fetchEntry.IsVisible; });
-
-				Tz::ScrollBar::SetMax(*Tz::CmTop::m_SclBar, _visibleCount);
+				Tz::ScrollBar::SetMax(*Tz::CmTop::m_SclBar, Tz::CmConfig::GetVisibleCount());
 				Tz::ScrollBar::SetPos(*Tz::CmTop::m_SclBar, _fetchSelectTop);
 
 				Tz::CmConfig::UpdateActive();
@@ -168,12 +223,9 @@ extern "C"
 						auto _fetchSelectMax = Tz::Select::GetSelectMax(*Tz::CmTop::m_MenuPtr);
 
 						auto _fetchSpriteNum = 0x0000;
+						auto _fetchEntry = Tz::CmConfig::GetEntryFromSelect(_fetchCurrent);
 
-						auto _fetchLabel = reinterpret_cast<char**>(_fetchListBuff + 0x1258 + (0x220 * _fetchCurrent));
-						auto _fetchCurrChild = find_if(Children.begin(), Children.end(), [_fetchLabel](Entry _fetchEntry) { return YS::MESSAGE::GetData(_fetchEntry.TitleID) == *_fetchLabel; });				
-						auto _fetchChildIndex = distance(Children.begin(), _fetchCurrChild);
-
-						switch (_fetchCurrChild->Count)
+						switch (_fetchEntry->Count)
 						{
 						case 0x01:
 							_fetchSpriteNum = 0x0103;
@@ -303,11 +355,10 @@ extern "C"
 				auto _fetchSelectTop = Tz::Select::GetSelectTop(*Tz::CmTop::m_MenuPtr);
 				auto _fetchSelectMax = Tz::Select::GetSelectMax(*Tz::CmTop::m_MenuPtr);
 
-				auto _fetchLabel = reinterpret_cast<char**>(_fetchListBuff + 0x1258 + (0x220 * _fetchCurrent));
-				auto _fetchCurrChild = find_if(Children.begin(), Children.end(), [_fetchLabel](Entry _fetchEntry) { return YS::MESSAGE::GetData(_fetchEntry.TitleID) == *_fetchLabel; });
-				auto _fetchChildIndex = distance(Children.begin(), _fetchCurrChild);
+				auto _fetchEntry = Tz::CmConfig::GetEntryFromSelect(_fetchCurrent);
+				auto _fetchIndex = Tz::CmConfig::GetIndexFromSelect(_fetchCurrent);
 
-				auto _fetchOffset = (_fetchCurrent + _fetchSelectTop) == _fetchSelectMax - 0x01 ? 0x00 : m_Sel[_fetchChildIndex];
+				auto _fetchOffset = (_fetchCurrent + _fetchSelectTop) == _fetchSelectMax - 0x01 ? 0x00 : m_Sel[_fetchIndex];
 
 				return _fetchListBuff + 0x220 * ((_fetchCurrent * 0x04) + _fetchOffset) + 0x4360;
 			}
@@ -359,13 +410,11 @@ extern "C"
 				auto _fetchCurrent = Tz::Select::GetCurrent(*Tz::CmTop::m_MenuPtr);
 				auto _fetchSelectMax = Tz::Select::GetSelectMax(*Tz::CmTop::m_MenuPtr);
 
-				auto _fetchLabel = reinterpret_cast<char**>(_fetchListBuff + 0x1258 + (0x220 * _fetchCurrent));
+				auto _fetchEntry = Tz::CmConfig::GetEntryFromSelect(_fetchCurrent);
+				auto _fetchIndex = Tz::CmConfig::GetIndexFromSelect(_fetchCurrent);
+				auto _fetchSelected = m_Sel[_fetchIndex];
 
-				auto _fetchCurrChild = find_if(Children.begin(), Children.end(), [_fetchLabel](Entry _fetchEntry) { return YS::MESSAGE::GetData(_fetchEntry.TitleID) == *_fetchLabel; });
-				auto _fetchChildIndex = distance(Children.begin(), _fetchCurrChild);
-				auto _fetchCurrOption = m_Sel[_fetchChildIndex];
-
-				Tz::CMenuHelp::CreateLit(_fetchCurrChild->HelpMessageIDs[_fetchCurrOption], true);
+				Tz::CMenuHelp::CreateLit(_fetchEntry->HelpMessageIDs[_fetchSelected], true);
 				Tz::CmConfig::UpdateActive();
 
 				auto _fetchEnable = Tz::Select::GetEnableButton(*Tz::CmTop::m_MenuPtr);
@@ -441,13 +490,11 @@ extern "C"
 							auto _fetchCurrent = Tz::Select::GetCurrent(*Tz::CmTop::m_MenuPtr);
 							auto _fetchSelectTop = Tz::Select::GetSelectTop(*Tz::CmTop::m_MenuPtr);
 
-							auto _fetchLabel = reinterpret_cast<char**>(_fetchListBuff + 0x1258 + (0x220 * _fetchCurrent));
+							auto _fetchEntry = Tz::CmConfig::GetEntryFromSelect(_fetchCurrent);
+							auto _fetchIndex = Tz::CmConfig::GetIndexFromSelect(_fetchCurrent);
+							auto _fetchSelected = m_Sel[_fetchIndex];
 
-							auto _fetchCurrChild = find_if(Children.begin(), Children.end(), [_fetchLabel](Entry _fetchEntry) { return YS::MESSAGE::GetData(_fetchEntry.TitleID) == *_fetchLabel; });
-							auto _fetchChildIndex = distance(Children.begin(), _fetchCurrChild);
-							auto _fetchCurrOption = m_Sel[_fetchChildIndex];
-
-							Tz::CMenuHelp::CreateLit(_fetchCurrChild->HelpMessageIDs[_fetchCurrOption], true);
+							Tz::CMenuHelp::CreateLit(_fetchEntry->HelpMessageIDs[_fetchSelected], true);
 
 							Tz::CmConfig::UpdateActive();
 						}
@@ -467,13 +514,11 @@ extern "C"
 						auto _fetchCurrent = Tz::Select::GetCurrent(*Tz::CmTop::m_MenuPtr);
 						auto _fetchSelectTop = Tz::Select::GetSelectTop(*Tz::CmTop::m_MenuPtr);
 
-						auto _fetchLabel = reinterpret_cast<char**>(_fetchListBuff + 0x1258 + (0x220 * _fetchCurrent));
+						auto _fetchEntry = Tz::CmConfig::GetEntryFromSelect(_fetchCurrent);
+						auto _fetchIndex = Tz::CmConfig::GetIndexFromSelect(_fetchCurrent);
+						auto _fetchSelected = m_Sel[_fetchIndex];
 
-						auto _fetchCurrChild = find_if(Children.begin(), Children.end(), [_fetchLabel](Entry _fetchEntry) { return YS::MESSAGE::GetData(_fetchEntry.TitleID) == *_fetchLabel; });
-						auto _fetchChildIndex = distance(Children.begin(), _fetchCurrChild);
-						auto _fetchCurrOption = m_Sel[_fetchChildIndex];
-
-						Tz::CMenuHelp::CreateLit(_fetchCurrChild->HelpMessageIDs[_fetchCurrOption], true);
+						Tz::CMenuHelp::CreateLit(_fetchEntry->HelpMessageIDs[_fetchSelected], true);
 
 						if (Tz::MenuBase::isSavePad())
 							Tz::MenuBase::ResetPad();
@@ -579,27 +624,26 @@ extern "C"
 				auto _fetchListBuff = Tz::CmTop::GetListBuffer();
 				auto _fetchCurrent = Tz::Select::GetCurrent(*Tz::CmTop::m_MenuPtr);
 
-				auto _fetchLabel = reinterpret_cast<char**>(_fetchListBuff + 0x1258 + (0x220 * _fetchCurrent));
-				auto _fetchCurrChild = find_if(Children.begin(), Children.end(), [_fetchLabel](Entry _fetchEntry) { return YS::MESSAGE::GetData(_fetchEntry.TitleID) == *_fetchLabel; });
-				auto _fetchChildIndex = distance(Children.begin(), _fetchCurrChild);
+				auto _fetchEntry = Tz::CmConfig::GetEntryFromSelect(_fetchCurrent);
+				auto _fetchIndex = Tz::CmConfig::GetIndexFromSelect(_fetchCurrent);
 
 				if (isLeft)
-					m_Sel[_fetchChildIndex] = m_Sel[_fetchChildIndex] == 0x00 ? _fetchCurrChild->Count - 0x01 : m_Sel[_fetchChildIndex] - 0x01;
+					m_Sel[_fetchIndex] = m_Sel[_fetchIndex] == 0x00 ? _fetchEntry->Count - 0x01 : m_Sel[_fetchIndex] - 0x01;
 
 				else
-					m_Sel[_fetchChildIndex] = m_Sel[_fetchChildIndex] == _fetchCurrChild->Count - 0x01 ? 0x00 : m_Sel[_fetchChildIndex] + 0x01;
+					m_Sel[_fetchIndex] = m_Sel[_fetchIndex] == _fetchEntry->Count - 0x01 ? 0x00 : m_Sel[_fetchIndex] + 0x01;
 			}
 
 			private:
 			static bool _init()
 			{
-				ReplaceFunction("\x48\x89\x5C\x24\x08\x48\x89\x74\x24\x10\x57\x48\x83\xEC\x30\xE8\x00\x00\x00\x00\x45\x33\xC0\x33\xC9\x41\x8D\x50\xFF\xE8", "xxxxxxxxxxxxxxxx????xxxxxxxxxx", Setup, true);
-				ReplaceFunction("\x40\x53\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x58\xE8\xCA\xF3\xF9\xFF\x48\x8B\x0D", "xxxxxxxxxxxxxxxxxxxxxxxxx", UpdateList, true);
 				ReplaceFunction("\x48\x89\x5C\x24\x18\x57\x48\x83\xEC\x50\xE8\x00\x00\x00\x00\x48\x8B\xD8", "xxxxxxxxxxx????xxx", UpdateActive, true);
-				ReplaceFunction("\x40\x53\x48\x83\xEC\x20\x48\x8B\xD9\xE8\x00\x00\x00\x00\x48\x8B\x0D\x00\x00\x00\x00\xE8\x00\x00\x00\x00\x4C\x63\xC0\x48\x8B\x05\x00\x00\x00\x00\x49\x0F\xBE\x14\x00\x4B\x8D\x04\x80", "xxxxxxxxxx????xxx????x????xxxxxx????xxxxxxxxx", DrawUpdate, true);
-				ReplaceFunction("\x48\x89\x5C\x24\x08\x48\x89\x74\x24\x10\x57\x48\x83\xEC\x30\x48\x8B\x0D\x00\x00\x00\x00\xE8\x00\x00\x00\x00\x8B\xF8\xE8\x00\x00\x00\x00\x8B\xF0\x83\xF8\x02\x0F\x85\xBD\x00\x00", "xxxxxxxxxxxxxxxxxx????x????xxx????xxxxxxxxxx", Ctrl, true);
+				ReplaceFunction("\x40\x53\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57\x48\x83\xEC\x58\xE8\xCA\xF3\xF9\xFF\x48\x8B\x0D", "xxxxxxxxxxxxxxxxxxxxxxxxx", UpdateList, true);
+				ReplaceFunction("\x48\x89\x5C\x24\x08\x48\x89\x74\x24\x10\x57\x48\x83\xEC\x30\xE8\x00\x00\x00\x00\x45\x33\xC0\x33\xC9\x41\x8D\x50\xFF\xE8", "xxxxxxxxxxxxxxxx????xxxxxxxxxx", Setup, true);
 				ReplaceFunction("\x48\x83\xEC\x28\xE8\x00\x00\x00\x00\xB9\x08\x00\x00\x00\xE8\x00\x00\x00\x00\x48\x89\x05\x00\x00\x00\x00\x48\x83\xC4\x28\xC3", "xxxxx????xxxxxx????xxx????xxxxx", Init, true);
 				ReplaceFunction("\x48\x83\xEC\x28\x48\x8B\x0D\x00\x00\x00\x00\x48\x85\xC9\x74\x10\xE8\x00\x00\x00\x00\x48\xC7\x05\x00\x00\x00\x00\x00\x00\x00\x00\x48\x83\xC4\x28\xC3", "xxxxxxx????xxxxxx????xxx????xxxxxxxxx", Exit, true);
+				ReplaceFunction("\x48\x89\x5C\x24\x08\x48\x89\x74\x24\x10\x57\x48\x83\xEC\x30\x48\x8B\x0D\x00\x00\x00\x00\xE8\x00\x00\x00\x00\x8B\xF8\xE8\x00\x00\x00\x00\x8B\xF0\x83\xF8\x02\x0F\x85\xBD\x00\x00", "xxxxxxxxxxxxxxxxxx????x????xxx????xxxxxxxxxx", Ctrl, true);
+				ReplaceFunction("\x40\x53\x48\x83\xEC\x20\x48\x8B\xD9\xE8\x00\x00\x00\x00\x48\x8B\x0D\x00\x00\x00\x00\xE8\x00\x00\x00\x00\x4C\x63\xC0\x48\x8B\x05\x00\x00\x00\x00\x49\x0F\xBE\x14\x00\x4B\x8D\x04\x80", "xxxxxxxxxx????xxx????x????xxxxxx????xxxxxxxxx", DrawUpdate, true);
 				return true;
 			}
 
