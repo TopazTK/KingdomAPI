@@ -12,7 +12,7 @@ extern "C"
 			static inline auto start = FindSymbol<char*(*)(char* pax, int EffectID, int Flags, int Type, int Priority, char* Object)>("\x40\x56\x41\x57\x48\x83\xEC\x58\x48\x8B\x01\x48\x8B\xF1\x45\x33\xFF\x48\x63\x48\x08\x85\xC9\x0F\x8E", "xxxxxxxxxxxxxxxxxxxxxxxxx");
 			static inline auto PaxList = FindSymbol<char*>("\x40\x53\x48\x83\xEC\x20\x4C\x8B\x02\x48\x8B\xD9\x4C\x89\x01\x49\x8D\x40\x10\x48\x89\x41\x08\x48\x83\xC1\x10\x49\x63\x50\x0C\x49\x03\xD0\xE8\x00\x00\x00\x00\x48\x83\x3D\x00\x00\x00\x00\x00", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx????xxx????x", 0x28);
 		
-			static void Init(char* PAX, char* Data)
+			static void _doInit(char* PAX, char* Data)
 			{
 				*reinterpret_cast<char**>(PAX) = Data;
 				*reinterpret_cast<char**>(PAX + 0x08) = Data + 0x10;
@@ -29,6 +29,8 @@ extern "C"
 					*reinterpret_cast<char**>(ryj::PAX::PaxList) = PAX;
 				}
 			}
+
+			static inline auto Init = &_doInit;
 		};
 	}
 }
