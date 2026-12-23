@@ -55,7 +55,7 @@
 #include <kingdom2/ovl_title/title.h>
 #include <kingdom2/ovl_title/new_game.h>
 
-#include <kingdom2/pc/egs.h>
+#include <kingdom2/pc/epic.h>
 #include <kingdom2/pc/steam.h>
 #include <kingdom2/pc/converter.h>
 
