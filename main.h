@@ -57,6 +57,7 @@
 
 #include <kingdom2/pc/epic.h>
 #include <kingdom2/pc/steam.h>
+#include <kingdom2/pc/common.h>
 #include <kingdom2/pc/converter.h>
 
 #include <kingdom2/rikeda/pax.h>

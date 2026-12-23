@@ -446,5 +446,8 @@
       <Filter>kingdom2\yasui\libys</Filter>
     </ClInclude>
     <ClInclude Include="main.h" />
+    <ClInclude Include="include\kingdom2\pc\common.h">
+      <Filter>kingdom2\pc</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
