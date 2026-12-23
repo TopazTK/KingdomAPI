@@ -2,6 +2,7 @@
 
 #include <set>
 #include <map>
+#include <deque>
 #include <string>
 #include <vector>
 #include <locale>
@@ -70,7 +71,7 @@ static unsigned char* FetchDisplacement(unsigned char* instruction)
         auto _isRel64 = _isPrefixed && _fetchOpcode >= 0xA0 && _fetchOpcode <= 0xA3;
 
         if (_isRel08)
-            return instruction + _fetchOffset + *reinterpret_cast<char*>(instruction + _fetchOffset) + 0x01;
+            return instruction + _fetchOffset + *reinterpret_cast<char*>(instruction + _fetchOffset) + 0x01; 
 
         else if (_isRel32)
             return instruction + _fetchOffset + *reinterpret_cast<int*>(instruction + _fetchOffset) + 0x04;
@@ -125,7 +126,7 @@ static void ReplaceFunction(const char* pattern, const char* mask, void* functio
     auto _fetchTarget = FindSymbol<unsigned char*>(pattern, mask);
 
     auto _fetchSource = reinterpret_cast<unsigned char*>(function);
-    auto _fetchOffset = *reinterpret_cast<int*>(_fetchSource + 0x01);
+    auto _fetchOffset = *_fetchSource == 0xE9 ? FetchDisplacement(_fetchSource) : nullptr;
 
     if (!ignoreSize)
     {
@@ -167,7 +168,7 @@ static void ReplaceFunction(const char* pattern, const char* mask, void* functio
     *reinterpret_cast<short*>(_fetchTarget) = 0x25FF;
     *reinterpret_cast<int*>(_fetchTarget + 0x02) = 0x00;
 
-    *reinterpret_cast<void**>(_fetchTarget + 0x06) = _fetchSource + _fetchOffset + 0x05;
+    *reinterpret_cast<void**>(_fetchTarget + 0x06) = _fetchOffset == nullptr ? _fetchSource : _fetchOffset;
     *(_fetchTarget + 0x0E) = 0xC3;
 }
 
