@@ -212,7 +212,7 @@
     <ClInclude Include="include\kingdom2\ovl_title\new_game.h" />
     <ClInclude Include="include\kingdom2\ovl_title\title.h" />
     <ClInclude Include="include\kingdom2\pc\converter.h" />
-    <ClInclude Include="include\kingdom2\pc\egs.h" />
+    <ClInclude Include="include\kingdom2\pc\epic.h" />
     <ClInclude Include="include\kingdom2\pc\steam.h" />
     <ClInclude Include="include\kingdom2\rikeda\pax.h" />
     <ClInclude Include="include\kingdom2\sasa\event.h" />
