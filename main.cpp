@@ -119,6 +119,32 @@ extern "C"
         memset(_saveCheckFunction + (IS_STEAM ? 0x196 : 0x145), 0x90, 0x02);
 
         memcpy(_saveCheckFunction + (IS_STEAM ? 0x1A1 : 0x150), "\xEB", 0x01);
+
+        if (IS_STEAM)
+        {
+            auto _campSwitcherFunction = FindSymbol<char*>("\x40\x53\x55\x56\x57\x41\x57\x48\x83\xEC\x40\xE8\x00\x00\x00\x00\x48\x8B\x3D", "xxxxxxxxxxxx????xxx");
+            auto _campCopierFunction = FindSymbol<char*>("\x48\x89\x5C\x24\x08\x48\x89\x6C\x24\x10\x48\x89\x74\x24\x18\x48\x89\x7C\x24\x20\x41\x56\x48\x83\xEC\x40\x4C\x8D\x05", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
+
+            memset(_campSwitcherFunction + 0xAF, 0xEB, 0x01);
+            memset(_campCopierFunction + 0x1A, 0x90, 0x4E);
+
+            auto _titleCopierFunction = FindSymbol<char*>("\x48\x89\x5C\x24\x10\x57\x48\x81\xEC\xB0\x00\x00\x00\x48\x8B\x05", "xxxxxxxxxxxxxxxx");
+            auto _titleSwitcherFunction = FindSymbol<char*>("\x48\x89\x5C\x24\x08\x48\x89\x74\x24\x10\x57\x48\x83\xEC\x20\xE8\x00\x00\x00\x00\x48\x8B\x3D", "xxxxxxxxxxxxxxxx????xxx");
+
+            memset(_titleSwitcherFunction + 0xAE, 0xEB, 0x01);
+            memset(_titleCopierFunction + 0x2C, 0x90, 0x4E);
+        }
+
+        auto _hotpatchNullTask = FindSymbol<char*>("\x49\x8B\x40\x18\xC7\x40\x04\x40\x3F\x3F\x3F\x49\x8B\x48\x18\x48\x8D\x41\x08\x49\x89\x40\x18\x8B\x02\x89\x01\xC3", "xxxxxxxxxxxxxxxxxxxxxxxxxxxx");
+
+        memcpy(_hotpatchNullTask + 0x17, "\xEB\x22\x89\x01\xC3", 0x05);
+        memcpy(_hotpatchNullTask + 0x3B, "\x83\xFA\x04\x74\xDB\x8B\x02\xEB\xD5", 0x09);
+
+        auto _voiceLinePatch = FindSymbol<char*>("\x40\x55\x56\x57\x41\x54\x41\x55\x41\x56\x41\x57\x48\x8D\x6C\x24\xE0\x48\x81\xEC\x20\x01\x00\x00\x48\xC7\x44\x24\x60\xFE\xFF\xFF\xFF\x48\x89\x9C\x24\x60\x01\x00\x00\x48\x8B\x05\x00\x00\x00\x00", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx????");
+        memcpy(_voiceLinePatch + 0x162, "\x31\xC0\x90\x90\x90", 0x05);
+
+        auto _fetchVolumeFloats = FindSymbol<float*>("\xCD\xCC\xCC\x3D\xCD\xCC\x4C\x3E", "xxxxxxxx");
+        *_fetchVolumeFloats = 0.00F;
     }
 
     __declspec(dllexport) void OnFrame()
