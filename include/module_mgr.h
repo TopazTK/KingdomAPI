@@ -24,7 +24,7 @@ static unsigned char* moduleEnd;
 
 static unsigned char* FetchDisplacement(unsigned char* instruction)
 {
-    auto _isPrefixed = instruction[0x00] >= 0x64 && instruction[0x00] <= 0x67;
+    auto _isPrefixed = instruction[0x00] == 0xF3 || (instruction[0x00] >= 0x64 && instruction[0x00] <= 0x67);
     auto _isContainREX = (instruction[_isPrefixed] & 0xF0) == 0x40;
     auto _isOpcodeWide = instruction[_isPrefixed + _isContainREX] == 0x0F;
     auto _fetchOpcode = instruction[_isPrefixed + _isContainREX + _isOpcodeWide];
