@@ -132,6 +132,7 @@
 #include <kingdom2/yasui/libys/pref.h>
 #include <kingdom2/yasui/libys/progress.h>
 #include <kingdom2/yasui/libys/sacrifice.h>
+#include <kingdom2/yasui/libys/savepoint.h>
 #include <kingdom2/yasui/libys/saveram.h>
 #include <kingdom2/yasui/libys/sheet.h>
 #include <kingdom2/yasui/libys/sora.h>

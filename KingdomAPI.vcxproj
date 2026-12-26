@@ -283,6 +283,7 @@
     <ClInclude Include="include\kingdom2\yasui\libys\pref.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\progress.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\sacrifice.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\savepoint.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\saveram.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\sheet.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\sora.h" />
