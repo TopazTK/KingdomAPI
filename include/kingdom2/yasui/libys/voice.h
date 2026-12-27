@@ -20,6 +20,7 @@ extern "C"
         class __declspec(dllexport) VOICE
         {
             public:
+            static inline auto Stop = FindSymbol<void(*)(char* voice) >("\x40\x53\x48\x83\xEC\x20\x48\x8B\xD9\x8B\x49\x14", "xxxxxxxxxxxx");
             static inline auto Cache = FindSymbol<char*>("\x85\xC9\x0F\x84\x93\x01\x00\x00\x41\x56\x48\x83\xEC\x70\x48\x8B", "xxxxxxxxxxxxxxxx", 0x059);
             static inline auto CurrentTask = FindSymbol<char**>("\x85\xC9\x0F\x84\x93\x01\x00\x00\x41\x56\x48\x83\xEC\x70\x48\x8B", "xxxxxxxxxxxxxxxx", 0x149);
 
