@@ -28,12 +28,9 @@ extern "C"
 	namespace YS
 	{
 		class __declspec(dllexport) FIELD_COMMAND
-		{			
-        public:
-            static inline auto LS_63_list = FindSymbol<short*>("\x40\x57\x48\x83\xEC\x40\x48\x8B\x91\xD8\x0B\x00\x00", "xxxxxxxxxxxxx", 0x43A);
-
+		{
 			private:
-            static bool make_override_top(char* field_command, char* command_menu)
+            static bool _make_override_top(char* field_command, char* command_menu)
             {
                 if (*reinterpret_cast<short*>(field_command + 0x0A1E) != 0x00)
                 {
@@ -67,7 +64,7 @@ extern "C"
                     return false;
             }
 
-            static void make_attack(char* field_command, char* command_menu)
+            static void _make_attack(char* field_command, char* command_menu)
             {
                 auto _fetchCommandId = 0x0001;
 
@@ -97,7 +94,7 @@ extern "C"
                 YS::COMMAND_MENU::add(command_menu, _fetchCommandId, nullptr, 0x01);
             }
 
-            static void make_genie_form(char* field_command)
+            static void _make_genie_form(char* field_command)
             {
                 auto _fetchSearch = YS::OBJ::SearchByPart(0x00C9);
 
@@ -124,7 +121,7 @@ extern "C"
                 }
             }
 
-            static void make_party(char* field_command)
+            static void _make_party(char* field_command)
             {
                 *reinterpret_cast<int*>(field_command + 0x238) = 0x00;
 
@@ -150,7 +147,7 @@ extern "C"
                 }
             };
 
-            static void make_changein(char* field_command)
+            static void _make_changein(char* field_command)
             {
                 *reinterpret_cast<int*>(field_command + 0x438) = 0x00;
 
@@ -180,7 +177,7 @@ extern "C"
                 YS::COMMAND_MENU::check_cursor(field_command + 0x428);
             };
 
-            static void make_magic(char* field_command)
+            static void _make_magic(char* field_command)
             {
                 *reinterpret_cast<int*>(field_command + 0x0B8) = 0x00;
 
@@ -193,7 +190,7 @@ extern "C"
                 }
             };
 
-            static void make_item(char* field_command)
+            static void _make_item(char* field_command)
             {
                 *reinterpret_cast<int*>(field_command + 0x138) = 0x00;
 
@@ -244,7 +241,7 @@ extern "C"
                 YS::COMMAND_MENU::check_cursor(field_command + 0x128);
             };
 
-            static void make_form(char* field_command)
+            static void _make_form(char* field_command)
             {
                 auto _checkFormFlag = (*reinterpret_cast<uint32_t*>(field_command + 0x24) & 0x20) == 0x00;
 
@@ -291,12 +288,12 @@ extern "C"
                 }
             };
 
-            static void make_limit(char* field_command)
+            static void _make_limit(char* field_command)
             {
                 YS::LIMIT_TABLE::MakeMenu(field_command + 0x4A8);
             };
 
-            static void make_summon(char* field_command)
+            static void _make_summon(char* field_command)
             {
                 auto _fetchObjectPtr = *reinterpret_cast<char**>(field_command + 0x0AE0);
 
@@ -314,7 +311,7 @@ extern "C"
                 }
             };
 
-            static void make_top_a(char* field_command)
+            static void _make_top_a(char* field_command)
             {
                 *reinterpret_cast<int*>(field_command + 0x0038) = 0x00;
 
@@ -352,7 +349,7 @@ extern "C"
                 }
             };
 
-            static void make_top_b(char* field_command)
+            static void _make_top_b(char* field_command)
             {
                 *reinterpret_cast<int*>(field_command + 0x0338) = 0x00;
 
@@ -388,7 +385,7 @@ extern "C"
                 }
             };
 
-            static void make_shortcut(char* field_command)
+            static void _make_shortcut(char* field_command)
             {
                 *reinterpret_cast<int*>(field_command + 0x2B8) = 0x00;
 
@@ -486,7 +483,25 @@ extern "C"
 				return true;
 			}
 
-			    static inline bool _doInit = _init();
+			static inline bool _doInit = _init();
+
+            public:
+            static inline auto LS_63_list = FindSymbol<short*>("\x40\x57\x48\x83\xEC\x40\x48\x8B\x91\xD8\x0B\x00\x00", "xxxxxxxxxxxxx", 0x43A);
+
+            static inline auto make_override_top = &_make_override_top;
+            static inline auto make_attack = &_make_attack;
+            static inline auto make_genie_form = &_make_genie_form;
+            static inline auto make_party = &_make_party;
+            static inline auto make_changein = &_make_changein;
+            static inline auto make_magic = &_make_magic;
+            static inline auto make_item = &_make_item;
+            static inline auto make_form = &_make_form;
+            static inline auto make_limit = &_make_limit;
+            static inline auto make_summon = &_make_summon;
+            static inline auto make_top_a = &_make_top_a;
+            static inline auto make_top_b = &_make_top_b;
+            static inline auto make_shortcut = &_make_shortcut;
+            static inline auto make = &_make;
 		};
 	}
 }
