@@ -35,6 +35,8 @@ deque<REROUTE_INFO> PROCESS_FUNCTIONS;
 
 multimap<int, BINARY_INFO, greater<int>> PROCESS_BINARY;
 
+HMODULE MAIN_MODULE = GetModuleHandle(L"KingdomAPI.dll");
+
 static void task_exec(char* task)
 {
     while (true)
@@ -60,8 +62,7 @@ static void task_exec(char* task)
 
                     while ((_fetchIterator = find_if(_fetchIterator, PROCESS_FUNCTIONS.end(), _fetchPredicate)) != PROCESS_FUNCTIONS.end())
                     {
-                        auto _fetchModule = GetModuleHandle(L"KingdomAPI.dll");
-                        auto _fetchTarget = *reinterpret_cast<unsigned char**>(GetProcAddress(_fetchModule, _fetchIterator->MangledName.c_str()));
+                        auto _fetchTarget = *reinterpret_cast<unsigned char**>(GetProcAddress(MAIN_MODULE, _fetchIterator->MangledName.c_str()));
                         
                         memcpy(_fetchTarget, _fetchIterator->OriginalData.data(), _fetchIterator->OriginalData.size());
                         _fetchIterator = PROCESS_FUNCTIONS.erase(_fetchIterator);
@@ -92,8 +93,7 @@ static void* handle_reroute(void* _arg1, void* _arg2, void* _arg3, void* _arg4, 
 
         while ((_fetchIterator = find_if(_fetchIterator, PROCESS_FUNCTIONS.end(), _fetchPredicate)) != PROCESS_FUNCTIONS.end())
         {
-            auto _fetchModule = GetModuleHandle(L"KingdomAPI.dll");
-            auto _fetchTarget = *reinterpret_cast<unsigned char**>(GetProcAddress(_fetchModule, _fetchIterator->MangledName.c_str()));
+            auto _fetchTarget = *reinterpret_cast<unsigned char**>(GetProcAddress(MAIN_MODULE, _fetchIterator->MangledName.c_str()));
 
             memcpy(_fetchTarget, _fetchIterator->OriginalData.data(), _fetchIterator->OriginalData.size());
             _fetchIterator = PROCESS_FUNCTIONS.erase(_fetchIterator);
@@ -222,6 +222,7 @@ extern "C"
                     auto _fetchIntroAPI = GetProcAddress(_fetchBinary.Module, "KAPI_SubmitIntro");
                     auto _fetchConfigAPI = GetProcAddress(_fetchBinary.Module, "KAPI_SubmitConfig");
                     auto _fetchLabelsAPI = GetProcAddress(_fetchBinary.Module, "KAPI_BinaryLabels");
+                    auto _fetchCommandAPI = GetProcAddress(_fetchBinary.Module, "KAPI_RegisterCommand");
 
                     if (_fetchLabelsAPI)
                     {
@@ -341,6 +342,11 @@ extern "C"
                         }
                     }
 
+                    if (_fetchCommandAPI)
+                    {
+
+                    }
+
                     if (REROUTE_LIST.contains(_fetchBinary.Name))
                     {
                         for (auto _rerouteEntry : REROUTE_LIST[_fetchBinary.Name])
@@ -353,8 +359,7 @@ extern "C"
                             if (find_if(PROCESS_FUNCTIONS.begin(), PROCESS_FUNCTIONS.end(), [_fetchName](REROUTE_INFO x) { return x.MangledName == _fetchName; }) != PROCESS_FUNCTIONS.end())
                                 continue;
 
-                            auto _fetchModule = GetModuleHandle(L"KingdomAPI.dll");
-                            auto _fetchTarget = *reinterpret_cast<unsigned char**>(GetProcAddress(_fetchModule, _fetchName.c_str()));
+                            auto _fetchTarget = *reinterpret_cast<unsigned char**>(GetProcAddress(MAIN_MODULE, _fetchName.c_str()));
 
                             _fetchInfo.MangledName = _fetchName;
                             _fetchInfo.Module = _fetchBinary.Module;
