@@ -247,13 +247,17 @@
     <ClInclude Include="include\kingdom2\worldmap\lockoncamera.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\antiform.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\areainfo.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\battlereport.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\beadsvm.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\binarc.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\btlobj.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\cachebuff.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\changeform.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\changein.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\collisiondata.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\commandelem.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\commandmenu.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\effect.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\enemy.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\enemybase.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\event.h" />
@@ -277,6 +281,7 @@
     <ClInclude Include="include\kingdom2\yasui\libys\message.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\messagedraw.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\mission.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\motion.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\obj.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\objentry.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\party.h" />
@@ -290,6 +295,7 @@
     <ClInclude Include="include\kingdom2\yasui\libys\sheet.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\sora.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\status.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\summon.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\target.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\voice.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\weapon.h" />

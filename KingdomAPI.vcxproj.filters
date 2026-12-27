@@ -452,5 +452,23 @@
     <ClInclude Include="include\kingdom2\yasui\libys\savepoint.h">
       <Filter>kingdom2\yasui\libys</Filter>
     </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\motion.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\effect.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\battlereport.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\summon.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\changein.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\changeform.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

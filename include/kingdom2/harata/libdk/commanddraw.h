@@ -2,6 +2,9 @@
 
 #include <module_mgr.h>
 
+#include <kingdom2/ishi/sequence.h>
+#include <kingdom2/harata/libdk/sprite.h>
+
 extern "C"
 {
 	namespace dk
@@ -16,6 +19,34 @@ extern "C"
 		{
 			public:
 			static inline auto draw = FindSymbol<void(*)(char* Command)>("\x40\x57\x48\x83\xEC\x20\x33\xC0\x48\x8B\xF9\x89\x44\x24\x30\x89", "xxxxxxxxxxxxxxxx");
+
+		    private:
+            static void _draw(char* Command)
+            {
+                if (!YI::SEQUENCE::CAN_DRAW && !MENU::isRunning())
+                    return;
+
+                dk::Sprite::draw(Command);
+                dk::SpriteMessage::drawMessage(Command);
+
+                if (*reinterpret_cast<int*>(Command + 0x03C0) > 1)
+                {
+                    auto _applyAspect = (YI::SEQUENCE::DRAW_OFFSET * -1);
+
+                    *reinterpret_cast<int*>(Command + 0x018C + 0x0220) = YI::SEQUENCE::GetActiveX(Command + 0x0020) + *reinterpret_cast<int*>(Command + 0x01C0) + YI::SEQUENCE::GetParamX(Command + 0x0020) + _applyAspect;
+                    *reinterpret_cast<int*>(Command + 0x0190 + 0x0220) = YI::SEQUENCE::GetActiveY(Command + 0x0020) + *reinterpret_cast<int*>(Command + 0x01C4) + YI::SEQUENCE::GetParamY(Command + 0x0020);
+
+                    YI::SEQUENCE::Draw(Command + 0x0220);
+                }
+            }
+
+            static bool _init()
+            {
+                ReplaceFunction("\x40\x57\x48\x83\xEC\x20\x33\xC0\x48\x8B\xF9\x89\x44\x24\x30\x89", "xxxxxxxxxxxxxxxx", _draw);
+                return true;
+            }
+
+            static inline bool _doInit = _init();
 		};
 	}
 }

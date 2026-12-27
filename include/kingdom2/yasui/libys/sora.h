@@ -5,11 +5,12 @@
 #include <kingdom2/yasui/libys/changein.h>
 #include <kingdom2/yasui/libys/motion.h>
 #include <kingdom2/yasui/libys/effect.h>
-#include <kingdom2/yasui/libys/party.h>
 #include <kingdom2/yasui/libys/limit.h>
 #include <kingdom2/yasui/libys/summon.h>
+#include <kingdom2/yasui/libys/player.h>
 #include <kingdom2/yasui/libys/battlereport.h>
 #include <kingdom2/yasui/libys/changeform.h>
+#include <kingdom2/yasui/libys/party.h>
 
 extern "C"
 {
@@ -68,7 +69,7 @@ extern "C"
 					YS::MOTION::start(player + 0x158, 0x8A, 0.00, 0.00);
 					*reinterpret_cast<char**>(player + 0xE08) = ryj::PAX::start(YS::EFFECT::SystemPax, 19, 0, 1, 0, player);
 					YS::SHEET::sub_drive_count(_fetchArgPtr0, elem[0x1C]);
-					YS::SUMMON::Start(player, *elem);
+					YS::SUMMON::Start(player, _fetchId);
 					return;
 				}
 
@@ -93,11 +94,10 @@ extern "C"
 				return;
 			}
 
-
 			private:
 			static bool _init()
 			{
-				ReplaceFunction("\x48\x89\x5C\x24\x10\x56\x48\x83\xEC\x30\x44\x0F\xB7\x42\x02\x48", "xxxxxxxxxxxxxxxx", _OVR_exec_command_player);
+				ReplaceFunction("\x48\x89\x5C\x24\x10\x56\x48\x83\xEC\x30\x44\x0F\xB7\x42\x02\x48", "xxxxxxxxxxxxxxxx", _OVR_exec_command_player, true);
 				return true;
 			}
 
