@@ -140,3 +140,9 @@
 #include <kingdom2/yasui/libys/target.h>
 #include <kingdom2/yasui/libys/voice.h>
 #include <kingdom2/yasui/libys/weapon.h>
+#include <kingdom2/yasui/libys/summon.h>
+#include <kingdom2/yasui/libys/mutex.h>
+#include <kingdom2/yasui/libys/playercommand.h>
+#include <kingdom2/yasui/libys/summontable.h>
+#include <kingdom2/yasui/libys/objpart.h>
+#include <kingdom2/yasui/libys/fieldcommand.h>

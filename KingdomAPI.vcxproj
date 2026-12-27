@@ -217,6 +217,7 @@
     <ClInclude Include="include\kingdom2\pc\converter.h" />
     <ClInclude Include="include\kingdom2\pc\epic.h" />
     <ClInclude Include="include\kingdom2\pc\steam.h" />
+    <ClInclude Include="include\kingdom2\rikeda\effect.h" />
     <ClInclude Include="include\kingdom2\rikeda\pax.h" />
     <ClInclude Include="include\kingdom2\sasa\event.h" />
     <ClInclude Include="include\kingdom2\tozawa\camp_menu.h" />
@@ -250,6 +251,7 @@
     <ClInclude Include="include\kingdom2\yasui\libys\battlereport.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\beadsvm.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\binarc.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\objpart.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\btlobj.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\cachebuff.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\changeform.h" />
@@ -262,6 +264,7 @@
     <ClInclude Include="include\kingdom2\yasui\libys\enemybase.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\event.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\fade.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\fieldcommand.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\file.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\form_level.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\friend.h" />
@@ -282,10 +285,12 @@
     <ClInclude Include="include\kingdom2\yasui\libys\messagedraw.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\mission.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\motion.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\mutex.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\obj.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\objentry.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\party.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\player.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\playercommand.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\playerparam.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\pref.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\progress.h" />
@@ -296,11 +301,13 @@
     <ClInclude Include="include\kingdom2\yasui\libys\sora.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\status.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\summon.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\summontable.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\target.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\voice.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\weapon.h" />
     <ClInclude Include="include\module_mgr.h" />
     <ClInclude Include="main.h" />
+    <ClInclude Include="timer.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
