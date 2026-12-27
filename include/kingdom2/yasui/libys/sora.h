@@ -24,13 +24,13 @@ extern "C"
 
 			static void _OVR_exec_command_player(char* player, char* elem)
 			{
-				auto _fetchId = *reinterpret_cast<uint16_t*>(elem);
+				auto _fetchId = *reinterpret_cast<short*>(elem);
 
-				auto _fetchExec = *reinterpret_cast<uint16_t*>(elem + 0x02);
-				auto _fetchArg = *reinterpret_cast<uint16_t*>(elem + 0x04);
+				auto _fetchExec = *reinterpret_cast<short*>(elem + 0x02);
+				auto _fetchArg = *reinterpret_cast<short*>(elem + 0x04);
 
-				auto _fetchScore = *reinterpret_cast<uint16_t*>(elem + 0x2A);
-				auto _fetchGroup = *reinterpret_cast<uint8_t*>(elem + 0x2E);
+				auto _fetchScore = *reinterpret_cast<short*>(elem + 0x2A);
+				auto _fetchGroup = elem[0x2E];
 
 				auto _fetchArgPtr0 = *reinterpret_cast<char**>(player + 0x5C0);
 				auto _fetchArgPtr1 = *reinterpret_cast<char**>(player + 0xDD0);
@@ -44,19 +44,22 @@ extern "C"
 				if (_fetchExec == 316)
 				{
 					YS::SUMMON::End();
-					*(_fetchArgPtr0 + 0x1AF) = 0x01;
+					_fetchArgPtr0[0x1AF] = 0x01;
 					return;
 				}
 
 				if (_fetchExec == 73)
 				{
-					auto _fetchParam = PC::CONVERTER::INTPTR_TO_POINTER(*reinterpret_cast<uint32_t*>(_fetchArgPtr1 + 0x10));
-					YS::MOTION::start(player + 0x158, 0x89, 0.00, 0.00);
-					YS::MOTION::push(player + 0x158, 0, 0.00, 0.00, nullptr);
 					auto _fetchMember = YS::MEMBER::Get(UINT32_MAX);
 					auto _fetchPart = YS::MEMBER::get_part(_fetchMember, 0x03);
+					auto _fetchParamIntPtr = *reinterpret_cast<int*>(_fetchArgPtr1 + 0x10);
+					auto _fetchParamPtr = PC::CONVERTER::INTPTR_TO_POINTER(_fetchParamIntPtr);
+
+					YS::MOTION::start(player + 0x158, 0x89, 0.00, 0.00);
+					YS::MOTION::push(player + 0x158, 0x00, 0.00, 0.00, nullptr);
+
 					YS::PARTY::voice_part(player, _fetchPart);
-					YS::CHANGEIN::Start(_fetchParam);
+					YS::CHANGEIN::Start(_fetchParamPtr);
 					return;
 				}
 
@@ -64,7 +67,7 @@ extern "C"
 				{
 					YS::MOTION::start(player + 0x158, 0x8A, 0.00, 0.00);
 					*reinterpret_cast<char**>(player + 0xE08) = ryj::PAX::start(YS::EFFECT::SystemPax, 19, 0, 1, 0, player);
-					YS::SHEET::sub_drive_count(_fetchArgPtr0, *(reinterpret_cast<char*>(elem) + 0x1C));
+					YS::SHEET::sub_drive_count(_fetchArgPtr0, elem[0x1C]);
 					YS::SUMMON::Start(player, *elem);
 					return;
 				}
@@ -72,7 +75,7 @@ extern "C"
 				if (_fetchExec == 0x05)
 				{
 					YS::CHANGEFORM::Start(player, 0x00);
-					*reinterpret_cast<uint32_t*>(player + 0x120) |= 0x100;
+					*reinterpret_cast<int*>(player + 0x120) |= 0x100;
 					return;
 				}
 
@@ -80,7 +83,7 @@ extern "C"
 				{
 					auto _fetchAnti = YS::ANTI_FORM::CheckForm(player, elem[0x04]);
 					auto _fetchForm = YS::COMMAND_ELEM::GetForm(_fetchAnti);
-					YS::SHEET::sub_drive_count(_fetchArgPtr0, *reinterpret_cast<char*>(_fetchForm + 0x1C));
+					YS::SHEET::sub_drive_count(_fetchArgPtr0, _fetchForm[0x1C]);
 					YS::BATTLE_REPORT::IncrementFormCount(_fetchAnti);
 					YS::CHANGEFORM::Start(player, _fetchAnti);
 					return;
