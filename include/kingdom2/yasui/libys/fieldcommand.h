@@ -1,9 +1,14 @@
 #pragma once
 
 #include <module_mgr.h>
+
 #include <kingdom2/common/area.h>
 #include <kingdom2/common/saveram.h>
+
+#include <kingdom2/pc/converter.h>
+
 #include <kingdom2/tozawa/cmenu_custom.h>
+
 #include <kingdom2/yasui/libys/commandmenu.h>
 #include <kingdom2/yasui/libys/obj.h>
 #include <kingdom2/yasui/libys/summon.h>
@@ -21,7 +26,6 @@
 #include <kingdom2/yasui/libys/playercommand.h>
 #include <kingdom2/yasui/libys/summontable.h>
 #include <kingdom2/yasui/libys/objpart.h>
-#include <kingdom2/pc/converter.h>
 
 extern "C"
 {
