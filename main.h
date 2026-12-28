@@ -36,9 +36,11 @@
 #include <kingdom2/harata/libdk/softreset.h>
 #include <kingdom2/harata/libdk/sprite.h>
 #include <kingdom2/harata/libdk/targetcamera.h>
+#include <kingdom2/harata/libdk/timer.h>
 #include <kingdom2/harata/libdk/timer_info.h>
 #include <kingdom2/harata/libdk/treasure_info.h>
 #include <kingdom2/harata/libdk/vsync.h>
+#include <kingdom2/harata/libdk/gauge_friend.h>
 
 #include <kingdom2/ishi/image.h>
 #include <kingdom2/ishi/layout.h>
@@ -61,6 +63,7 @@
 #include <kingdom2/pc/converter.h>
 
 #include <kingdom2/rikeda/pax.h>
+#include <kingdom2/rikeda/effect.h>
 
 #include <kingdom2/sasa/event.h>
 
@@ -145,4 +148,5 @@
 #include <kingdom2/yasui/libys/playercommand.h>
 #include <kingdom2/yasui/libys/summontable.h>
 #include <kingdom2/yasui/libys/objpart.h>
+#include <kingdom2/yasui/libys/motion.h>
 #include <kingdom2/yasui/libys/fieldcommand.h>

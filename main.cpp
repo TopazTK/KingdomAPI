@@ -7,7 +7,7 @@ bool IS_INIT;
 bool IS_STEAM;
 
 int KAPI_GAME = 0x02;
-int KAPI_VERSION = 0x02;
+int KAPI_VERSION = 0x03;
 
 string MOD_PATH;
 
@@ -55,18 +55,19 @@ static void task_exec(char* task)
             {
                 if (_fetchInfoPtr->second.Module)
                 {
-                    FreeLibrary(_fetchInfoPtr->second.Module);
+                    auto _fetchModule = _fetchInfoPtr->second.Module;
+                    auto _fetchPredicate = [_fetchModule](auto& _fetchEntry) { return _fetchEntry.Module == _fetchModule; };
 
-                    auto _fetchIterator = PROCESS_FUNCTIONS.begin();
-                    auto _fetchPredicate = [_fetchInfoPtr](REROUTE_INFO x) { return x.Module == _fetchInfoPtr->second.Module; };
-
-                    while ((_fetchIterator = find_if(_fetchIterator, PROCESS_FUNCTIONS.end(), _fetchPredicate)) != PROCESS_FUNCTIONS.end())
+                    for (auto _fetchEntry : PROCESS_FUNCTIONS)
                     {
-                        auto _fetchTarget = *reinterpret_cast<unsigned char**>(GetProcAddress(MAIN_MODULE, _fetchIterator->MangledName.c_str()));
-                        
-                        memcpy(_fetchTarget, _fetchIterator->OriginalData.data(), _fetchIterator->OriginalData.size());
-                        _fetchIterator = PROCESS_FUNCTIONS.erase(_fetchIterator);
+                        if (_fetchEntry.Module == _fetchInfoPtr->second.Module)
+                            memcpy(_fetchEntry.Source, _fetchEntry.OriginalData.data(), _fetchEntry.OriginalData.size());
                     }
+
+                    erase_if(PROCESS_FUNCTIONS, _fetchPredicate);
+                    erase_if(YS::SORA::REGISTER_COMMAND, _fetchPredicate);
+
+                    FreeLibrary(_fetchModule);
                 }
 
                 _fetchInfoPtr = PROCESS_BINARY.erase(_fetchInfoPtr);
@@ -86,18 +87,19 @@ static void* handle_reroute(void* _arg1, void* _arg2, void* _arg3, void* _arg4, 
 
     catch (...)
     {
-        FreeLibrary(rerouteInfo->Module);
+        auto _fetchModule = rerouteInfo->Module;
+        auto _fetchPredicate = [_fetchModule](auto& _fetchEntry) { return _fetchEntry.Module == _fetchModule; };
 
-        auto _fetchIterator = PROCESS_FUNCTIONS.begin();
-        auto _fetchPredicate = [rerouteInfo](REROUTE_INFO x) { return x.Module == rerouteInfo->Module; };
-
-        while ((_fetchIterator = find_if(_fetchIterator, PROCESS_FUNCTIONS.end(), _fetchPredicate)) != PROCESS_FUNCTIONS.end())
+        for (auto _fetchEntry : PROCESS_FUNCTIONS)
         {
-            auto _fetchTarget = *reinterpret_cast<unsigned char**>(GetProcAddress(MAIN_MODULE, _fetchIterator->MangledName.c_str()));
-
-            memcpy(_fetchTarget, _fetchIterator->OriginalData.data(), _fetchIterator->OriginalData.size());
-            _fetchIterator = PROCESS_FUNCTIONS.erase(_fetchIterator);
+            if (_fetchEntry.Module == rerouteInfo->Module)
+                memcpy(_fetchEntry.Source, _fetchEntry.OriginalData.data(), _fetchEntry.OriginalData.size());
         }
+
+        erase_if(PROCESS_FUNCTIONS, _fetchPredicate);
+        erase_if(YS::SORA::REGISTER_COMMAND, _fetchPredicate);
+
+        FreeLibrary(_fetchModule);
 
         return rerouteInfo->Source(_arg1, _arg2, _arg3, _arg4);
     }
@@ -113,7 +115,7 @@ extern "C"
         IS_STEAM = GetModuleHandle(L"steam_api64.dll");
 
         auto _saveCheckFunction = IS_STEAM ? FindSymbol<char*>("\x40\x55\x56\x57\x48\x81\xEC\xA0\x00\x00\x00\x48\xC7\x44\x24\x38\xFE\xFF\xFF\xFF\x48\x89\x9C\x24\xD0\x00\x00\x00\x48\x8B\x05\x00\x00\x00\x00\x48\x33\xC4\x48\x89\x84\x24\x90\x00\x00\x00\x8B\xF1\x89\x0D\x00\x00\x00\x00\x89\x15\x00\x00\x00\x00\x33\xED\x8D\x5D\x01\x48\x39\x2D\x00\x00\x00\x00\x0F\x85\x00\x00\x00\x00\xB9\x78\x01\x00\x00\xE8\x00\x00\x00\x00\x48\x89\x44\x24\x30\x48\x85\xC0\x74\x1D", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx????xxxxxxxxxxxxxxx????xx????xxxxxxxx????xx????xxxxxx????xxxxxxxxxx")
-                                           : FindSymbol<char*>("\x40\x57\x48\x83\xEC\x50\x48\xC7\x44\x24\x30\xFE\xFF\xFF\xFF\x48\x89\x5C\x24\x70\x48\x89\x74\x24\x78\x48\x8B\x05\x00\x00\x00\x00\x48\x33\xC4\x48\x89\x44\x24\x48\x8B\xF9\x89\x0D\x00\x00\x00\x00\x89\x15\x00\x00\x00\x00\x33\xF6\x48\x39\x35\x00\x00\x00\x00\x0F\x85\x3D\x01\x00\x00\xB9\x78\x01\x00\x00\xE8\x00\x00\x00\x00\x48\x89\x44\x24\x38\x48\x85\xC0\x74\x1D\x45\x33\xC9\x44\x8B\x05", "xxxxxxxxxxxxxxxxxxxxxxxxxxxx????xxxxxxxxxxxx????xx????xxxxx????xxxxxxxxxxxx????xxxxxxxxxxxxxxxx");
+            : FindSymbol<char*>("\x40\x57\x48\x83\xEC\x50\x48\xC7\x44\x24\x30\xFE\xFF\xFF\xFF\x48\x89\x5C\x24\x70\x48\x89\x74\x24\x78\x48\x8B\x05\x00\x00\x00\x00\x48\x33\xC4\x48\x89\x44\x24\x48\x8B\xF9\x89\x0D\x00\x00\x00\x00\x89\x15\x00\x00\x00\x00\x33\xF6\x48\x39\x35\x00\x00\x00\x00\x0F\x85\x3D\x01\x00\x00\xB9\x78\x01\x00\x00\xE8\x00\x00\x00\x00\x48\x89\x44\x24\x38\x48\x85\xC0\x74\x1D\x45\x33\xC9\x44\x8B\x05", "xxxxxxxxxxxxxxxxxxxxxxxxxxxx????xxxxxxxxxxxx????xx????xxxxx????xxxxxxxxxxxx????xxxxxxxxxxxxxxxx");
 
         memset(_saveCheckFunction + (IS_STEAM ? 0x189 : 0x138), 0x90, 0x05);
         memset(_saveCheckFunction + (IS_STEAM ? 0x196 : 0x145), 0x90, 0x02);
@@ -156,7 +158,7 @@ extern "C"
             if (!_fetchFake)
                 return;
 
-            auto _fetchFiles = filesystem::directory_iterator(MOD_PATH + "\\dll\\kingdomapi\\");
+            auto _fetchFiles = filesystem::directory_iterator(MOD_PATH + "\\dll\\binaries\\");
 
             for (auto _fetchFile : _fetchFiles)
             {
@@ -210,9 +212,17 @@ extern "C"
                 if (!_tryInit)
                 {
                     FREE_BINARY:
+                    auto _fetchPredicate = [_fetchBinary](auto& _fetchEntry) { return _fetchEntry.Module == _fetchBinary.Module; };
+
+                    erase_if(PROCESS_FUNCTIONS, _fetchPredicate);
+                    erase_if(YS::SORA::REGISTER_COMMAND, _fetchPredicate);
+
                     REROUTE_LIST.erase(_fetchBinary.Name);
+
                     FreeLibrary(_fetchBinary.Module);
                     _fetchBinary.IsValid = false;
+
+                    continue;
                 }
 
                 else
@@ -344,7 +354,25 @@ extern "C"
 
                     if (_fetchCommandAPI)
                     {
+                        auto& _fetchCommandList = YS::SORA::REGISTER_COMMAND;
 
+                        auto _fetchCommandPtr = reinterpret_cast<char* (*)()>(_fetchCommandAPI)();
+                        auto _fetchCount = *_fetchCommandPtr;
+
+                        for (auto _currEntry = 0x00; _currEntry < _fetchCount; _currEntry++)
+                        {
+                            auto _fetchId = *reinterpret_cast<short*>(_fetchCommandPtr + 0x04 + 0x0A * _currEntry);
+                            auto _fetchExecute = *reinterpret_cast<void(**)(short*)>(_fetchCommandPtr + 0x04 + 0x0A * _currEntry + 0x02);
+
+                            auto _isExistPred = [_fetchId](YS::SORA::COMMAND_INFO _checkEntry) { return _checkEntry.ID == _fetchId; };
+                            auto _isExistFetch = any_of(_fetchCommandList.begin(), _fetchCommandList.end(), _isExistPred);
+
+                            if (_isExistFetch)
+                                goto FREE_BINARY;
+
+                            auto _fetchEntry = YS::SORA::COMMAND_INFO { _fetchBinary.Module, _fetchId, _fetchExecute };
+                            _fetchCommandList.push_back(_fetchEntry);
+                        }
                     }
 
                     if (REROUTE_LIST.contains(_fetchBinary.Name))
@@ -360,6 +388,12 @@ extern "C"
                                 continue;
 
                             auto _fetchTarget = *reinterpret_cast<unsigned char**>(GetProcAddress(MAIN_MODULE, _fetchName.c_str()));
+
+                            if (*_fetchTarget == 0xE9)
+                                _fetchTarget = FetchDisplacement(_fetchTarget);
+
+                            unsigned long _oldProtect = NULL;
+                            VirtualProtect(_fetchTarget, 0x10, PAGE_EXECUTE_READWRITE, &_oldProtect);
 
                             _fetchInfo.MangledName = _fetchName;
                             _fetchInfo.Module = _fetchBinary.Module;
@@ -393,8 +427,14 @@ extern "C"
                                 }
                             }
 
-                            _fetchInfo.Destination = reinterpret_cast<void*(*)(void*, void*, void*, void*)>(_fetchSource);
-                            _fetchInfo.Source = reinterpret_cast<void*(*)(void*, void*, void*, void*)>(_fetchTarget);
+                            if (_fetchInfo.OriginalData.size() == 0x00)
+                            {
+                                _fetchInfo.OriginalData = vector<unsigned char>(0x10);
+                                memcpy(_fetchInfo.OriginalData.data(), _fetchTarget, 0x10);
+                            }
+
+                            _fetchInfo.Destination = reinterpret_cast<void* (*)(void*, void*, void*, void*)>(_fetchSource);
+                            _fetchInfo.Source = reinterpret_cast<void* (*)(void*, void*, void*, void*)>(_fetchTarget);
 
                             PROCESS_FUNCTIONS.push_back(_fetchInfo);
 
@@ -419,6 +459,7 @@ extern "C"
                             *reinterpret_cast<short*>(_fetchTarget) = 0x25FF;
                             *reinterpret_cast<int*>(_fetchTarget + 0x02) = 0x00000000;
                             *reinterpret_cast<void**>(_fetchTarget + 0x06) = _allocRoute;
+                            *reinterpret_cast<char*>(_fetchTarget + 0x0E) = 0xC3;
                         }
                     }
                 }

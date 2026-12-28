@@ -169,7 +169,7 @@ static void ReplaceFunction(const char* pattern, const char* mask, void* functio
     *reinterpret_cast<int*>(_fetchTarget + 0x02) = 0x00;
 
     *reinterpret_cast<void**>(_fetchTarget + 0x06) = _fetchOffset == nullptr ? _fetchSource : _fetchOffset;
-    *(_fetchTarget + 0x0E) = 0xC3;
+    _fetchTarget[0x0E] = 0xC3;
 }
 
 extern "C"
