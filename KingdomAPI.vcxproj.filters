@@ -470,9 +470,6 @@
     <ClInclude Include="include\kingdom2\yasui\libys\changeform.h">
       <Filter>kingdom2\yasui\libys</Filter>
     </ClInclude>
-    <ClInclude Include="timer.h">
-      <Filter>kingdom2\harata\libdk</Filter>
-    </ClInclude>
     <ClInclude Include="include\kingdom2\rikeda\effect.h">
       <Filter>kingdom2\rikeda</Filter>
     </ClInclude>
@@ -490,6 +487,12 @@
     </ClInclude>
     <ClInclude Include="include\kingdom2\yasui\libys\objpart.h">
       <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\gauge_friend.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\timer.h">
+      <Filter>kingdom2\harata\libdk</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

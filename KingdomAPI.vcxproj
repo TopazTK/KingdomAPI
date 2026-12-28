@@ -124,6 +124,8 @@
       <AdditionalIncludeDirectories>$(ProjectDir)\include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <ExceptionHandling>Async</ExceptionHandling>
       <EnableEnhancedInstructionSet>StreamingSIMDExtensions2</EnableEnhancedInstructionSet>
+      <IntrinsicFunctions />
+      <EnableParallelCodeGeneration>true</EnableParallelCodeGeneration>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -140,8 +142,10 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
-      <FunctionLevelLinking>true</FunctionLevelLinking>
-      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <FunctionLevelLinking>
+      </FunctionLevelLinking>
+      <IntrinsicFunctions>
+      </IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;KINGDOMAPI_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions);_CRT_SECURE_NO_WARNINGS;_USE_STD_VECTOR_ALGORITHMS=0</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
@@ -151,6 +155,7 @@
       <AdditionalIncludeDirectories>$(ProjectDir)\include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <ExceptionHandling>Async</ExceptionHandling>
       <EnableEnhancedInstructionSet>StreamingSIMDExtensions2</EnableEnhancedInstructionSet>
+      <EnableParallelCodeGeneration>true</EnableParallelCodeGeneration>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -183,6 +188,7 @@
     <ClInclude Include="include\kingdom2\harata\libdk\face.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\field2dd.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\gauge.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\gauge_friend.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\get_munny.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\information.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\info_base.h" />
@@ -199,6 +205,7 @@
     <ClInclude Include="include\kingdom2\harata\libdk\softreset.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\sprite.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\targetcamera.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\timer.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\timer_info.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\treasure_info.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\vsync.h" />
@@ -307,7 +314,6 @@
     <ClInclude Include="include\kingdom2\yasui\libys\weapon.h" />
     <ClInclude Include="include\module_mgr.h" />
     <ClInclude Include="main.h" />
-    <ClInclude Include="timer.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
