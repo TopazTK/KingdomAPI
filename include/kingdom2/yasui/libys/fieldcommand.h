@@ -468,16 +468,16 @@ extern "C"
 
                 else if (_fetchValidPtr)
                 {
-                    make_party(field_command);
-                    make_changein(field_command);
-                    make_magic(field_command);
-                    make_item(field_command);
-                    make_form(field_command);
-                    make_limit(field_command);
-                    make_summon(field_command);
-                    make_top_a(field_command);
-                    make_top_b(field_command);
-                    make_shortcut(field_command);
+                    YS::FIELD_COMMAND::make_party(field_command);
+                    YS::FIELD_COMMAND::make_changein(field_command);
+                    YS::FIELD_COMMAND::make_magic(field_command);
+                    YS::FIELD_COMMAND::make_item(field_command);
+                    YS::FIELD_COMMAND::make_form(field_command);
+                    YS::FIELD_COMMAND::make_limit(field_command);
+                    YS::FIELD_COMMAND::make_summon(field_command);
+                    YS::FIELD_COMMAND::make_top_a(field_command);
+                    YS::FIELD_COMMAND::make_top_b(field_command);
+                    YS::FIELD_COMMAND::make_shortcut(field_command);
                 }
             }
 
@@ -486,8 +486,6 @@ extern "C"
 				ReplaceFunction("\x40\x57\x48\x83\xEC\x40\x48\x8B\x91\xD8\x0B\x00\x00", "xxxxxxxxxxxxx", _make);
 				return true;
 			}
-
-			static inline bool _doInit = _init();
 
             public:
             static inline auto LS_63_list = FindSymbol<short*>("\x40\x57\x48\x83\xEC\x40\x48\x8B\x91\xD8\x0B\x00\x00", "xxxxxxxxxxxxx", 0x43A);
@@ -506,6 +504,9 @@ extern "C"
             static inline auto make_top_b = &_make_top_b;
             static inline auto make_shortcut = &_make_shortcut;
             static inline auto make = &_make;
+
+            private:
+            static inline bool _doInit = _init();
 		};
 	}
 }

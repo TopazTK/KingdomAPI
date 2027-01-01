@@ -10,7 +10,6 @@ extern "C"
 {
 	namespace YS
 	{
-		
 		union __declspec(dllexport) SUMMON_ARGS {
 			unsigned char IsTinkExist;
 			unsigned char GenieForm;
