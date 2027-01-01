@@ -8,7 +8,7 @@ extern "C"
 {
     namespace Tz
     {
-        struct __declspec(dllexport) MenuSramSaveLst
+        struct __declspec(dllexport) MenuSRamSaveLst
         {
             public:
             int Filler : 0x17;
@@ -16,7 +16,7 @@ extern "C"
             int FileFace : 0x08;
         };
 
-        struct __declspec(dllexport) MenuSramConfig
+        struct __declspec(dllexport) MenuSRamConfig
         {
             public:
             short DispX;
@@ -33,7 +33,7 @@ extern "C"
             int Vibration : 0x01;
         };
 
-        struct __declspec(dllexport) MenuSramCamp
+        struct __declspec(dllexport) MenuSRamCamp
         {
             char StockItemFlg[0x50];
             char SoraAbilityFlg[0x0C];
@@ -46,14 +46,14 @@ extern "C"
             short FormAbilityNum[0x120];
         };
 
-        struct __declspec(dllexport) MenuSramShop
+        struct __declspec(dllexport) MenuSRamShop
         {
             char ItemSaw[0x10];
             char DrawInfoFlg;
             char Padding[0x03];
         };
 
-        struct __declspec(dllexport) MenuSramSynthesis
+        struct __declspec(dllexport) MenuSRamSynthesis
         {
             char ItemFindFlg[0x08];
             char ClearConditionFlg[0x08];
@@ -69,7 +69,7 @@ extern "C"
             char Padding[0x02];
         };
 
-        struct __declspec(dllexport) MenuSramJiminy
+        struct __declspec(dllexport) MenuSRamJiminy
         {
             char DicFindFlg[0x40];
             char WorldFindFlg[0x04];
@@ -89,16 +89,16 @@ extern "C"
             Tz::PuzzlePiece PuzzleImageInfo[0x1E0];
         };
 
-        struct __declspec(dllexport) MenuSram
+        struct __declspec(dllexport) MenuSRam
         {
             public:
-            Tz::MenuSramSaveLst SaveLst;
-            Tz::MenuSramConfig Config;
-            Tz::MenuSramCamp Camp;
+            Tz::MenuSRamSaveLst SaveLst;
+            Tz::MenuSRamConfig Config;
+            Tz::MenuSRamCamp Camp;
             char SMenu[0x08];
-            Tz::MenuSramShop Shop;
-            Tz::MenuSramSynthesis Synthesis;
-            Tz::MenuSramJiminy Jiminy;
+            Tz::MenuSRamShop Shop;
+            Tz::MenuSRamSynthesis Synthesis;
+            Tz::MenuSRamJiminy Jiminy;
         };
     };
 }
