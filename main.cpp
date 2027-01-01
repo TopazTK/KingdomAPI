@@ -17,7 +17,7 @@ struct BINARY_INFO
     bool IsValid;
     int Priority;
     HMODULE Module;
-    void(*Execute)();
+    void(*Execute)(char*);
     bool(*Initialize)(const char*);
 };
 
@@ -46,7 +46,7 @@ static void task_exec(char* task)
             try
             {
                 if (_fetchInfoPtr->second.Execute)
-                    _fetchInfoPtr->second.Execute();
+                    _fetchInfoPtr->second.Execute(task);
 
                 _fetchInfoPtr++;
             }
@@ -177,7 +177,7 @@ extern "C"
                         auto _fetchGameAPI = reinterpret_cast<int*>(GetProcAddress(_moduleHandle, "KAPI_TargetGame"));
                         auto _fetchVersionAPI = reinterpret_cast<int*>(GetProcAddress(_moduleHandle, "KAPI_MinimumVersion"));
 
-                        if ((!_fetchGameAPI && !_fetchVersionAPI) || *_fetchGameAPI != KAPI_GAME || *_fetchVersionAPI != KAPI_VERSION)
+                        if ((!_fetchGameAPI && !_fetchVersionAPI) || *_fetchGameAPI != KAPI_GAME || *_fetchVersionAPI > KAPI_VERSION)
                         {
                             REROUTE_LIST.erase(_fetchFileName);
                             FreeLibrary(_moduleHandle);
@@ -186,7 +186,7 @@ extern "C"
 
                         auto _fetchPriorityAPI = reinterpret_cast<int*>(GetProcAddress(_moduleHandle, "KAPI_Priority"));
 
-                        auto _fetchExecute = reinterpret_cast<void(*)()>(GetProcAddress(_moduleHandle, "KAPI_Execute"));
+                        auto _fetchExecute = reinterpret_cast<void(*)(char*)>(GetProcAddress(_moduleHandle, "KAPI_Execute"));
                         auto _fetchInitialize = reinterpret_cast<bool(*)(const char*)>(GetProcAddress(_moduleHandle, "KAPI_Initialize"));
 
                         auto _fetchBinary = BINARY_INFO

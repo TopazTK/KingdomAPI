@@ -6,9 +6,10 @@ extern "C"
 {
 	namespace YS
 	{
-		class __declspec(dllexport) MEMBER
+		struct __declspec(dllexport) MEMBER
 		{
 			public:
+
 			class __declspec(dllexport) TABLE
 			{
 				public:

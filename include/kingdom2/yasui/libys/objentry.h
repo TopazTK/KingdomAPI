@@ -14,13 +14,14 @@ extern "C"
         class __declspec(dllexport) OBJENTRY
         {
             public:
-            static inline auto Get = FindSymbol<char*(*)(int)>("\x44\x89\x4C\x24\x20\x48\x89\x4C\x24\x08\x53\x56\x57\x41\x54\x41\x55\x41\x57\x48\x83\xEC\x38", "xxxxxxxxxxxxxxxxxxxxxxx", 0x1E2);
-            static inline auto GetFriendPriority = FindSymbol<int(*)(short)>("\x44\x89\x4C\x24\x20\x48\x89\x4C\x24\x08\x53\x56\x57\x41\x54\x41\x55\x41\x57\x48\x83\xEC\x38", "xxxxxxxxxxxxxxxxxxxxxxx", 0x111);
+            static inline auto Get = FindSymbol<char*(*)(int objentryId)>("\x44\x89\x4C\x24\x20\x48\x89\x4C\x24\x08\x53\x56\x57\x41\x54\x41\x55\x41\x57\x48\x83\xEC\x38", "xxxxxxxxxxxxxxxxxxxxxxx", 0x1E2);
+            static inline auto GetFriendPriority = FindSymbol<int(*)(short objentryId)>("\x44\x89\x4C\x24\x20\x48\x89\x4C\x24\x08\x53\x56\x57\x41\x54\x41\x55\x41\x57\x48\x83\xEC\x38", "xxxxxxxxxxxxxxxxxxxxxxx", 0x111);
             static inline auto ReadRequestWeapon = FindSymbol<char*(*)(int part, int hand, short id, int pri, int bank)>("\x44\x89\x4C\x24\x20\x48\x89\x4C\x24\x08\x53\x56\x57\x41\x54\x41\x55\x41\x57\x48\x83\xEC\x38", "xxxxxxxxxxxxxxxxxxxxxxx", 0x169);
 
             static inline auto get_apdx = FindSymbol<char*(*)(char* objentryEntry, char* buff)>("\x40\x57\x48\x83\xEC\x20\x0F\xB6\x41\x48", "xxxxxxxxxx");
             static inline auto get_mdlx = FindSymbol<char*(*)(char* objentryEntry, char* buff)>("\x48\x89\x5C\x24\x08\x57\x48\x83\xEC\x20\x48\x85\xD2\x48\x8D\x79\x08", "xxxxxxxxxxxxxxxxx");
             static inline auto get_mset = FindSymbol<char*(*)(char* objentryEntry, int objectID, char* buff)>("\x48\x89\x5C\x24\x10\x48\x89\x6C\x24\x18\x48\x89\x74\x24\x20\x57\x48\x83\xEC\x20\x4D\x85\xC0\x48\x8D\x3D", "xxxxxxxxxxxxxxxxxxxxxxxxxx");
+            static inline auto get_weapon_entry = FindSymbol<long long(*)(char* objentryEntry, int hand)>("\x48\x89\x5C\x24\x08\x57\x48\x83\xEC\x20\x66\x83\x79\x4E\x00", "xxxxxxxxxxxxxxx");
 
             static inline char* LS_43__buff = FindSymbol<char*>("\x40\x57\x48\x83\xEC\x20\x0F\xB6\x41\x48", "xxxxxxxxxx", 0x23);
             static inline char* LS_41__buff = FindSymbol<char*>("\x48\x89\x5C\x24\x10\x48\x89\x6C\x24\x18\x48\x89\x74\x24\x20\x57\x48\x83\xEC\x20\x4D\x85\xC0\x48\x8D\x3D", "xxxxxxxxxxxxxxxxxxxxxxxxxx", 0x17);

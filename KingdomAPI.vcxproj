@@ -172,6 +172,8 @@
   <ItemGroup>
     <ClInclude Include="include\axa\common\axaresource.h" />
     <ClInclude Include="include\axa\common\axasound.h" />
+    <ClInclude Include="include\axa\common\fmatrix44.h" />
+    <ClInclude Include="include\axa\common\fvector4.h" />
     <ClInclude Include="include\kingdom2\common\app.h" />
     <ClInclude Include="include\kingdom2\common\area.h" />
     <ClInclude Include="include\kingdom2\common\field.h" />
@@ -258,6 +260,7 @@
     <ClInclude Include="include\kingdom2\yasui\libys\battlereport.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\beadsvm.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\binarc.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\math.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\objpart.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\btlobj.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\cachebuff.h" />

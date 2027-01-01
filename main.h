@@ -2,6 +2,8 @@
 
 #include <axa/common/axasound.h>
 #include <axa/common/axaresource.h>
+#include <axa/common/fvector4.h>
+#include <axa/common/fmatrix44.h>
 
 #include <kingdom2/common/win/taskwin.h>
 #include <kingdom2/common/app.h>
@@ -149,4 +151,5 @@
 #include <kingdom2/yasui/libys/summontable.h>
 #include <kingdom2/yasui/libys/objpart.h>
 #include <kingdom2/yasui/libys/motion.h>
+#include <kingdom2/yasui/libys/math.h>
 #include <kingdom2/yasui/libys/fieldcommand.h>

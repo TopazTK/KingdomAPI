@@ -274,7 +274,7 @@ extern "C"
 
 						// Get the target weapon's objentry and initialize swap.
 						auto _wpnEntry = YS::WEAPON_ENTRY::Get(_wpnPart, _currentStack[2]);
-						YS::PARTY::SetWeapon(_charPtr, _wpnEntry, _currentStack[1]);
+						YS::PARTY::set_weapon(_charPtr, _wpnEntry, _currentStack[1]);
 
 						// Fetch the necessary pointers.
 

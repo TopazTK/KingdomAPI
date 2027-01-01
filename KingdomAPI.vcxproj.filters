@@ -494,5 +494,14 @@
     <ClInclude Include="include\kingdom2\harata\libdk\timer.h">
       <Filter>kingdom2\harata\libdk</Filter>
     </ClInclude>
+    <ClInclude Include="include\axa\common\fmatrix44.h">
+      <Filter>axa\common</Filter>
+    </ClInclude>
+    <ClInclude Include="include\axa\common\fvector4.h">
+      <Filter>axa\common</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\math.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
