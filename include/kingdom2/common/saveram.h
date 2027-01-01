@@ -31,7 +31,7 @@ extern "C"
 			AREA::SET Set[0x4C0];
 			char ProgressFlag[0x260];
 			char WorldPoint[0x08];
-			short DisArea[0x400];
+			short DisArea[0x200];
 			char VisitArea[0x98];
 			char MenuFlag[0x1C];
 			char TreasureFlag[0x40];

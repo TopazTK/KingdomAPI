@@ -25,7 +25,7 @@ extern "C"
 				short AppearCount;
 			};
 
-			YS::PARTRAM PartRam[0x0B];
+			YS::PARTRAM PartRam[0x0D];
 			YS::FORMRAM FormRam[0x0A];
 			char Form;
 			char Summon;
