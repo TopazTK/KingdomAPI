@@ -53,7 +53,8 @@ extern "C"
 
 							if (_fetchSize != 0x00 && !_fetchDuplicate)
 							{
-								auto _fetchConfig = *reinterpret_cast<short*>(SAVERAM::SaveRam + 0x41A6);
+								auto _fetchSave = reinterpret_cast<char*>(SAVERAM::SaveRam);
+								auto _fetchConfig = *reinterpret_cast<short*>(_fetchSave + 0x41A6);
 
 								string _encodedRegion = _fetchConfig & 0x0004 ? "jp" :
 													   (_fetchConfig & 0x0008 ? "es" :

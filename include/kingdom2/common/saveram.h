@@ -8,6 +8,7 @@
 #include <kingdom2/tozawa/menu_sram.h>
 #include <kingdom2/sugi/editsave.h>
 #include <kingdom2/rikeda/saveram_gumibattle.h>
+#include <kingdom2/yasui/libys/saveram.h>
 
 extern "C"
 {

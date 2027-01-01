@@ -395,7 +395,7 @@ extern "C"
 
                 for (int i = 0x00; i < 0x04; i++)
                 {
-                    auto _fetchShortcut = *reinterpret_cast<short*>(SAVERAM::SaveRam + 0x36F8 + 0x02 * i);
+                    auto _fetchShortcut = SAVERAM::SaveRam->Battle.ShortcutCommand[i];
                     auto _fetchCmdElem = YS::COMMAND_ELEM::Get(_fetchShortcut);
 
                     auto _itemCount = 0;

@@ -212,6 +212,7 @@
     <ClInclude Include="include\kingdom2\harata\libdk\timer_info.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\treasure_info.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\vsync.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\wm_saveram.h" />
     <ClInclude Include="include\kingdom2\ishi\image.h" />
     <ClInclude Include="include\kingdom2\ishi\layout.h" />
     <ClInclude Include="include\kingdom2\ishi\sequence.h" />
@@ -220,6 +221,7 @@
     <ClInclude Include="include\kingdom2\naka\libkn\fvector.h" />
     <ClInclude Include="include\kingdom2\ohori\sound.h" />
     <ClInclude Include="include\kingdom2\ohori\transfer.h" />
+    <ClInclude Include="include\kingdom2\ovl_gumibattle\record.h" />
     <ClInclude Include="include\kingdom2\ovl_shop\shop.h" />
     <ClInclude Include="include\kingdom2\ovl_title\new_game.h" />
     <ClInclude Include="include\kingdom2\ovl_title\title.h" />
@@ -229,7 +231,9 @@
     <ClInclude Include="include\kingdom2\pc\steam.h" />
     <ClInclude Include="include\kingdom2\rikeda\effect.h" />
     <ClInclude Include="include\kingdom2\rikeda\pax.h" />
+    <ClInclude Include="include\kingdom2\rikeda\saveram_gumibattle.h" />
     <ClInclude Include="include\kingdom2\sasa\event.h" />
+    <ClInclude Include="include\kingdom2\sugi\editsave.h" />
     <ClInclude Include="include\kingdom2\tozawa\camp_menu.h" />
     <ClInclude Include="include\kingdom2\tozawa\cmenu_comm.h" />
     <ClInclude Include="include\kingdom2\tozawa\cmenu_config.h" />
@@ -248,8 +252,10 @@
     <ClInclude Include="include\kingdom2\tozawa\menu_cur.h" />
     <ClInclude Include="include\kingdom2\tozawa\menu_item.h" />
     <ClInclude Include="include\kingdom2\tozawa\menu_sound.h" />
+    <ClInclude Include="include\kingdom2\tozawa\menu_sram.h" />
     <ClInclude Include="include\kingdom2\tozawa\menu_util.h" />
     <ClInclude Include="include\kingdom2\tozawa\party_info.h" />
+    <ClInclude Include="include\kingdom2\tozawa\puzzle_piece.h" />
     <ClInclude Include="include\kingdom2\tozawa\scroll_bar.h" />
     <ClInclude Include="include\kingdom2\tozawa\select.h" />
     <ClInclude Include="include\kingdom2\tozawa\sel_hist.h" />
@@ -262,6 +268,7 @@
     <ClInclude Include="include\kingdom2\yasui\libys\battlereport.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\beadsvm.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\binarc.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\episode.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\formram.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\math.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\minigame.h" />
@@ -320,6 +327,8 @@
     <ClInclude Include="include\kingdom2\yasui\libys\target.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\voice.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\weapon.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\worldflag.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\worldstate.h" />
     <ClInclude Include="include\module_mgr.h" />
     <ClInclude Include="main.h" />
   </ItemGroup>

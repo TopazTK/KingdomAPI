@@ -33,7 +33,6 @@ extern "C"
 			short Accessory[0x08];
 			short Item[0x08];
 			short ItemSlot[0x08];
-			short ItemSlot[0x08];
 			YS::ABILITY::EQUIP Ability[0x50];
 			kn::FriendSaveRam friendSaveRam;
 		};

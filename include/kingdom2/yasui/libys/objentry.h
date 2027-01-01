@@ -29,7 +29,8 @@ extern "C"
 
             static char* _new_get_mdlx(char* objentryEntry, char* buff)
             {
-                auto _fetchConfig = *reinterpret_cast<short*>(SAVERAM::SaveRam + 0x41A6);
+                auto _fetchSave = reinterpret_cast<char*>(SAVERAM::SaveRam);
+                auto _fetchConfig = *reinterpret_cast<short*>(_fetchSave + 0x41A6);
 
                 string _constructPath = _fetchConfig & 0x0200 ? "obj_2nd/%s.mdlx" : 
                                        (_fetchConfig & 0x0400 ? "obj_3rd/%s.mdlx" : "obj/%s.mdlx");
@@ -47,7 +48,8 @@ extern "C"
 
             static char* _new_get_apdx(char* objentryEntry, char* buff)
             {
-                auto _fetchConfig = *reinterpret_cast<short*>(SAVERAM::SaveRam + 0x41A6);
+                auto _fetchSave = reinterpret_cast<char*>(SAVERAM::SaveRam);
+                auto _fetchConfig = *reinterpret_cast<short*>(_fetchSave + 0x41A6);
 
                 string _encodedRegion = _fetchConfig & 0x0004 ? "jp" :
                                        (_fetchConfig & 0x0008 ? "es" :
@@ -93,7 +95,8 @@ extern "C"
 
             static char* _new_get_mset(char* objentryEntry, int objectID, char* buff)
             {
-                auto _fetchConfig = *reinterpret_cast<const uint16_t*>(SAVERAM::SaveRam + 0x41A6);
+                auto _fetchSave = reinterpret_cast<char*>(SAVERAM::SaveRam);
+                auto _fetchConfig = *reinterpret_cast<short*>(_fetchSave + 0x41A6);
 
                 char* _mdlxName = objentryEntry + 0x08;
                 char* _msetName = objentryEntry + 0x28;

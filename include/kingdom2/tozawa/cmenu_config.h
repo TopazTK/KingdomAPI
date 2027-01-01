@@ -375,7 +375,7 @@ extern "C"
 
 					if (i == Children.size() - 0x01)
 					{
-						m_Sel[i] = *(SAVERAM::SaveRam + 0x2498);
+						m_Sel[i] = SAVERAM::SaveRam->System.GameLevel;
 						break;
 					}
 

@@ -716,7 +716,7 @@ extern "C"
                     *reinterpret_cast<int*>(SAVERAM::SaveRam + 0x41A4) |= _fetchEntry.Toggles[m_Config[_fetchIndex]];
                 }
 
-                *(SAVERAM::SaveRam + 0x2498) = m_Config[0x00];
+                SAVERAM::SaveRam->System.GameLevel = m_Config[0x00];
 
                 if (m_Config[0x00] == 0x03)
                     YS::PLAYERPARAM::Apply(0x07);

@@ -61,6 +61,12 @@
     <Filter Include="axa\common">
       <UniqueIdentifier>{dee03cf0-e5cb-4a03-833d-59fa338af1f5}</UniqueIdentifier>
     </Filter>
+    <Filter Include="kingdom2\sugi">
+      <UniqueIdentifier>{0e618965-65b3-417c-897e-aa9ff4f5022b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="kingdom2\ovl_gumibattle">
+      <UniqueIdentifier>{be4e6cfd-aa97-4e7a-a74e-68b0b8b18913}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp" />
@@ -517,6 +523,33 @@
     </ClInclude>
     <ClInclude Include="include\kingdom2\yasui\libys\minigame.h">
       <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\wm_saveram.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\worldstate.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\worldflag.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\episode.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\tozawa\menu_sram.h">
+      <Filter>kingdom2\tozawa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\tozawa\puzzle_piece.h">
+      <Filter>kingdom2\tozawa</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\sugi\editsave.h">
+      <Filter>kingdom2\sugi</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\ovl_gumibattle\record.h">
+      <Filter>kingdom2\ovl_gumibattle</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\rikeda\saveram_gumibattle.h">
+      <Filter>kingdom2\rikeda</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
