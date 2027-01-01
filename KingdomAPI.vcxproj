@@ -184,6 +184,7 @@
     <ClInclude Include="include\kingdom2\common\win\taskwin.h" />
     <ClInclude Include="include\kingdom2\common\world.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\bgm.h" />
+    <ClInclude Include="include\kingdom2\harata\libdk\clock.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\commanddraw.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\counter_info.h" />
     <ClInclude Include="include\kingdom2\harata\libdk\exp.h" />
@@ -255,12 +256,15 @@
     <ClInclude Include="include\kingdom2\tozawa\unit_load.h" />
     <ClInclude Include="include\kingdom2\worldmap\libretto.h" />
     <ClInclude Include="include\kingdom2\worldmap\lockoncamera.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\ability.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\antiform.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\areainfo.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\battlereport.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\beadsvm.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\binarc.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\formram.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\math.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\minigame.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\objpart.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\btlobj.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\cachebuff.h" />
@@ -298,6 +302,7 @@
     <ClInclude Include="include\kingdom2\yasui\libys\mutex.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\obj.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\objentry.h" />
+    <ClInclude Include="include\kingdom2\yasui\libys\partram.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\party.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\player.h" />
     <ClInclude Include="include\kingdom2\yasui\libys\playercommand.h" />

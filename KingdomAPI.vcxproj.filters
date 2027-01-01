@@ -503,5 +503,20 @@
     <ClInclude Include="include\kingdom2\yasui\libys\math.h">
       <Filter>kingdom2\yasui\libys</Filter>
     </ClInclude>
+    <ClInclude Include="include\kingdom2\harata\libdk\clock.h">
+      <Filter>kingdom2\harata\libdk</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\partram.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\ability.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\formram.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
+    <ClInclude Include="include\kingdom2\yasui\libys\minigame.h">
+      <Filter>kingdom2\yasui\libys</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
